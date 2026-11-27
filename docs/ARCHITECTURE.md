@@ -78,9 +78,11 @@ is a summary of what the hook does rather than a request.
 Three layers, from advisory to absolute:
 
 1. **Instructions** — `CLAUDE.md`, rules, skills. Shape behaviour. Can be reasoned around.
-2. **Hooks** — `guard_bash`, `guard_secrets`. Deterministic, ship with the plugin, apply in
-   every project that has it enabled. Fail open by design: a guard that crashes must not be
-   able to halt all work.
+2. **Hooks** — `guard_bash` (Bash and PowerShell), `guard_secrets` (Read, Edit, Write,
+   NotebookEdit, Grep, Glob). Deterministic, ship with the plugin, apply in every project that
+   has it enabled. Fail open by design: a guard that crashes must not be able to halt all work.
+   When no working Python 3 is found, the hook says so through a `systemMessage` instead of
+   going quiet.
 3. **Permissions** — `permissions.deny` in a project's `.claude/settings.json`. Enforced by
    the client itself. Cannot be reached by the model at all.
 

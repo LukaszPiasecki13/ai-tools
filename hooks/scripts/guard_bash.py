@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from bisect import bisect_right
 
 # (compiled pattern, human-readable reason, suggested alternative)
 RULES: list[tuple[re.Pattern[str], str, str]] = [
@@ -86,13 +87,43 @@ _RM_TARGETS = "|".join(
 )
 DANGEROUS_RM_TARGETS = re.compile(_RM_PREFIX + "(?:" + _RM_TARGETS + ")")
 
-# Reading secrets through the shell would bypass the file-path guard.
-SECRET_READ = re.compile(
-    r"\b(cat|bat|less|more|head|tail|nl|strings|xxd|type|Get-Content)\b[^|;&]*"
-    r"(\.env(?!\.(example|sample|template|dist))\b"
-    r"|\.pem\b|\.p12\b|\.pfx\b|id_rsa\b|id_ed25519\b"
-    r"|credentials\.json\b|service-account[^\s]*\.json\b)"
+# PowerShell's recursive delete: `Remove-Item` and its aliases, with -Recurse and -Force (any
+# accepted abbreviation), on a target as broad as the `rm -rf` ones above.
+POWERSHELL_REMOVE = re.compile(
+    r"(?:^|[\s\"'({])(?:Remove-Item|ri|rm|rd|rmdir|del|erase)\s", re.IGNORECASE
 )
+POWERSHELL_RECURSE = re.compile(r"(?:^|\s)-r(?:e(?:c(?:u(?:r(?:s(?:e)?)?)?)?)?)?(?=[\s:\"']|$)", re.IGNORECASE)
+POWERSHELL_FORCE = re.compile(r"(?:^|\s)-fo(?:r(?:c(?:e)?)?)?(?=[\s:\"']|$)", re.IGNORECASE)
+POWERSHELL_BROAD_TARGET = re.compile(
+    r"^(?:[A-Za-z]:[\\/]?\*?|[\\/]\*?|~[\\/]?\*?|\$HOME[\\/]?\*?|\$env:USERPROFILE[\\/]?\*?"
+    r"|\*|\.[\\/]?\*?|\.\.[\\/]?\*?)$",
+    re.IGNORECASE,
+)
+_SEGMENT_SEPARATORS = re.compile(r"[|;&\n]")
+
+# Reading secrets through the shell would bypass the file-path guard. Each read command is
+# paired with a secret name in a bounded window after it, inside one pipeline segment, so the
+# check stays linear in the command length. A secret named more than SECRET_READ_WINDOW
+# characters after the command is not detected.
+SECRET_READ_WINDOW = 300
+SECRET_TARGET = re.compile(
+    # `.env` must not be the tail of a longer name such as `process.env`.
+    r"(?<![\w.])\.env(?!\.(example|sample|template|dist)\b)\b"
+    r"|\.pem\b|\.p12\b|\.pfx\b|id_rsa\b|id_ed25519\b"
+    r"|credentials\.json\b|service-account[^\s]{0,100}\.json\b",
+    re.IGNORECASE,
+)
+# The command may be a path (`/bin/cat`), quoted, or run through `bash -c "..."`; a leading
+# hyphen, dot or word character means it is part of another name (`git cat-file`).
+SECRET_READ = re.compile(
+    r"(?<![\w.-])(?:cat|bat|less|more|head|tail|nl|strings|xxd|type|Get-Content|gc|Select-String|sls)"
+    r"(?:\.exe)?(?=[\s<\"'])",
+    re.IGNORECASE,
+)
+# A copy reads only its source, so `Copy-Item .env.example .env` stays allowed.
+COPY_COMMAND = re.compile(r"(?<![\w.-])(?:Copy-Item|cpi)(?=\s)", re.IGNORECASE)
+COPY_PATH_PARAMETERS = {"-path", "-literalpath"}
+COPY_VALUE_PARAMETERS = {"-destination", "-filter", "-include", "-exclude", "-credential", "-stream"}
 
 # The project's virtual environment is mandatory; a bare `pip install` targets whatever
 # interpreter happens to be first on PATH.
@@ -119,6 +150,57 @@ def deny(reason: str, alternative: str) -> None:
     sys.exit(0)
 
 
+def segments(command: str) -> list[str]:
+    return [part for part in _SEGMENT_SEPARATORS.split(command) if part.strip()]
+
+
+def is_broad_powershell_delete(segment: str) -> bool:
+    if not (
+        POWERSHELL_REMOVE.search(segment) and POWERSHELL_RECURSE.search(segment) and POWERSHELL_FORCE.search(segment)
+    ):
+        return False
+    command = POWERSHELL_REMOVE.search(segment)
+    arguments = segment[command.end() :].split() if command else []
+    return any(POWERSHELL_BROAD_TARGET.match(arg.strip("'\"")) for arg in arguments if not arg.startswith("-"))
+
+
+def copy_item_source(segment: str) -> str | None:
+    """The file `Copy-Item` reads: the -Path/-LiteralPath value, else the first positional argument."""
+    match = COPY_COMMAND.search(segment)
+    if not match:
+        return None
+    tokens = segment[match.end() :].split()
+    positional = None
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        lowered = token.lower()
+        if lowered in COPY_PATH_PARAMETERS:
+            return tokens[index + 1].strip("'\"") if index + 1 < len(tokens) else None
+        if token.startswith("-"):
+            index += 2 if lowered in COPY_VALUE_PARAMETERS else 1
+            continue
+        if positional is None:
+            positional = token.strip("'\"")
+        index += 1
+    return positional
+
+
+def reads_secret(command: str) -> bool:
+    for segment in segments(command):
+        # Two linear scans, then the nearest read command before each secret name.
+        read_ends = [read.end() for read in SECRET_READ.finditer(segment)]
+        if read_ends:
+            for target in SECRET_TARGET.finditer(segment):
+                nearest = bisect_right(read_ends, target.start()) - 1
+                if nearest >= 0 and target.start() - read_ends[nearest] <= SECRET_READ_WINDOW:
+                    return True
+        source = copy_item_source(segment)
+        if source and SECRET_TARGET.search(source):
+            return True
+    return False
+
+
 def main() -> None:
     try:
         payload = json.load(sys.stdin)
@@ -139,7 +221,13 @@ def main() -> None:
             "delete the specific directory by its full relative path",
         )
 
-    if SECRET_READ.search(command):
+    if any(is_broad_powershell_delete(segment) for segment in segments(command)):
+        deny(
+            "recursive delete of a root, home or wildcard path",
+            "delete the specific directory by its full relative path",
+        )
+
+    if reads_secret(command):
         deny(
             "this reads a file that holds credentials",
             "read the variable names from the .env.example file, and keep the values in the environment",

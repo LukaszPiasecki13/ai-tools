@@ -10,13 +10,18 @@ gets switched off, and then it protects nothing.
 
 from __future__ import annotations
 
+import ast
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
-from conftest import HOOKS
+from conftest import HOOKS, ROOT, SCRIPTS
 
 
 def decision(script: str, payload: dict) -> str | None:
@@ -104,6 +109,127 @@ class GuardBash(unittest.TestCase):
             with self.subTest(payload=payload):
                 self.assertIsNone(decision("guard_bash.py", payload))
 
+    def assert_powershell(self, commands: list[str], denied: bool) -> None:
+        for command in commands:
+            with self.subTest(command=command):
+                result = decision("guard_bash.py", {"tool_name": "PowerShell", "tool_input": {"command": command}})
+                if denied:
+                    self.assertIsNotNone(result, "command should have been blocked")
+                else:
+                    self.assertIsNone(result, "command should not have been blocked")
+
+    def test_powershell_broad_delete_and_secret_read_denied(self):
+        self.assert_powershell(
+            [
+                "Remove-Item -Recurse -Force C:\\",
+                "Remove-Item * -Recurse -Force",
+                "Remove-Item -Path ~ -Recurse -Force",
+                "ri $HOME -r -fo",
+                "rm -Recurse -Force .",
+                "Remove-Item -LiteralPath 'D:\\' -Recurse -Force",
+                "gc .env",
+                "Get-Content backend\\.env",
+                "Copy-Item .env C:\\temp\\x.txt",
+                "Select-String API_KEY .env",
+            ],
+            denied=True,
+        )
+
+    def test_powershell_ordinary_commands_allowed(self):
+        self.assert_powershell(
+            [
+                "Remove-Item .\\node_modules -Recurse -Force",
+                "Remove-Item .\\src\\generated\\out -Recurse -Force",
+                "Remove-Item C:\\ -Recurse",
+                "Get-ChildItem -Recurse -Force",
+                "Get-Content README.md",
+                "Get-Content .env.example",
+                "Select-String TODO src\\app.py",
+                "Copy-Item .env.example .env",
+            ],
+            denied=False,
+        )
+
+    def test_powershell_aliases_and_case(self):
+        self.assert_powershell(
+            [
+                "GC .ENV",
+                "get-content .Env",
+                "TYPE .env",
+                "Write-Host start\nGet-Content .env",
+                "Get-Content .env | Select-Object -First 1",
+                "REMOVE-ITEM -RECURSE -FORCE C:\\",
+            ],
+            denied=True,
+        )
+
+    def test_secret_read_through_wrappers_and_paths_denied(self):
+        self.assert_powershell(
+            [
+                '/bin/cat .env',
+                'cat<.env',
+                "'cat' .env",
+                "cat.exe .env",
+                "/usr/bin/cat.exe .env",
+                "type.exe .env",
+                'bash -c "cat .env"',
+                "sh -c 'cat .env'",
+                'pwsh -c "gc .env"',
+                'powershell -Command "Get-Content .env"',
+                "sls API_KEY backend\\.env",
+                "cpi .env C:\\temp\\x",
+                "Copy-Item -Path .env -Destination C:\\temp\\x",
+                "Copy-Item -Destination C:\\temp\\x -Path .env",
+                "Copy-Item -Destination x .env",
+                'powershell -c "Remove-Item C:\\ -Recurse -Force"',
+                "Remove-Item $env:USERPROFILE -Recurse -Force",
+                "Remove-Item .. -Recurse -Force",
+                "Remove-Item / -Recurse -Force",
+                "rd C:\\ -r -fo",
+                "rmdir * -Recurse -Force",
+                "del . -Recurse -Force",
+                "erase ~ -Recurse -Force",
+            ],
+            denied=True,
+        )
+
+    def test_code_searches_and_example_files_allowed(self):
+        self.assert_powershell(
+            [
+                'Select-String -Path src\\*.ts -Pattern "process.env"',
+                'sls "process.env" src',
+                "Get-Content .env.example",
+                "Copy-Item .env.example .env",
+                "Copy-Item -Destination x -Path .env.example",
+                "cp .env.example .env",
+                "git add .env.example",
+                "cat file-with-process.env.md",
+                "git cat-file -p HEAD",
+            ],
+            denied=False,
+        )
+
+    def test_large_command_is_fast(self):
+        """Pattern cost must stay linear: a long heredoc or generated command cannot time the hook out."""
+        import time
+
+        def elapsed(command: str) -> float:
+            start = time.perf_counter()
+            decision("guard_bash.py", {"tool_input": {"command": command}})
+            return time.perf_counter() - start
+
+        baseline = elapsed("git status")
+        for command in (
+            "cat " * 25000,
+            "Get-Content " * 8500,
+            "rm -r " * 16000,
+            ".env " * 25000,
+            "service-account" * 6500,
+            "Copy-Item " * 10000,
+        ):
+            with self.subTest(size=len(command), start=command[:12]):
+                self.assertLess(elapsed(command) - baseline, 1.0)
+
 
 class GuardSecrets(unittest.TestCase):
     DENIED = [
@@ -146,9 +272,242 @@ class GuardSecrets(unittest.TestCase):
                 )
 
     def test_fails_open_on_unexpected_payload(self):
-        for payload in ({}, {"tool_input": {"file_path": None}}):
+        for payload in (
+            {},
+            {"tool_input": {"file_path": None}},
+            {"tool_name": "Grep", "tool_input": {"path": 42, "glob": ["x"]}},
+            {"tool_name": "Glob", "tool_input": None},
+            {"tool_name": "NotebookEdit", "tool_input": {"notebook_path": {"a": 1}}},
+        ):
             with self.subTest(payload=payload):
                 self.assertIsNone(decision("guard_secrets.py", payload))
+
+    def assert_denied(self, tool_name: str, tool_input: dict) -> None:
+        self.assertIsNotNone(
+            decision("guard_secrets.py", {"tool_name": tool_name, "tool_input": tool_input}),
+            f"{tool_name} {tool_input} should have been blocked",
+        )
+
+    def assert_allowed(self, tool_name: str, tool_input: dict) -> None:
+        self.assertIsNone(
+            decision("guard_secrets.py", {"tool_name": tool_name, "tool_input": tool_input}),
+            f"{tool_name} {tool_input} should not have been blocked",
+        )
+
+    def test_notebook_path_is_checked(self):
+        for path in (".env", "backend/.ENV", ".env.", ".env::$DATA"):
+            with self.subTest(path=path):
+                self.assert_denied("NotebookEdit", {"notebook_path": path, "new_source": "x"})
+        self.assert_allowed("NotebookEdit", {"notebook_path": "analysis.ipynb", "new_source": "x"})
+        self.assert_allowed("NotebookEdit", {"new_source": "x"})
+
+    def test_grep_glob_secret_targets_denied(self):
+        self.assert_denied("Grep", {"pattern": "API_KEY", "path": ".env"})
+        self.assert_denied("Grep", {"pattern": "API_KEY", "path": r"C:\proj\backend\.env"})
+        self.assert_denied("Grep", {"pattern": "API_KEY", "glob": ".env*"})
+        self.assert_denied("Glob", {"pattern": "**/.env*"})
+        self.assert_denied("Glob", {"pattern": "?env", "path": "config/.env"})
+        self.assert_allowed("Grep", {"pattern": "API_KEY", "path": ".env.example"})
+        self.assert_allowed("Grep", {"pattern": "API_KEY"})
+        self.assert_allowed("Glob", {"pattern": "**/*.py"})
+
+    def test_grep_pattern_text_is_not_a_path(self):
+        for pattern in (r"\.env", "credentials.json", "id_rsa", ""):
+            with self.subTest(pattern=pattern):
+                self.assert_allowed("Grep", {"pattern": pattern, "path": "src"})
+        # Searching a whole directory is allowed: the guard only blocks explicit secret targets.
+        self.assert_allowed("Grep", {"pattern": "API_KEY", "path": "."})
+
+    def test_glob_wildcards_resolve_to_secret_token(self):
+        self.assert_denied("Grep", {"pattern": "x", "glob": "*.pem"})
+        self.assert_denied("Glob", {"pattern": "**/id_rsa*"})
+        self.assert_denied("Glob", {"pattern": "**/.[e]nv"})
+        self.assert_denied("Glob", {"pattern": "**/*.{pem,key}"})
+        self.assert_allowed("Grep", {"pattern": "x", "glob": "src/**/*.py"})
+        self.assert_allowed("Glob", {"pattern": "**/*.{ts,tsx}"})
+
+    def test_brace_expansion_is_bounded(self):
+        """Many brace groups must not blow up the guard into a timeout, which would fail open."""
+        import time
+
+        start = time.perf_counter()
+        self.assert_denied("Glob", {"pattern": "{,x}" * 30 + ".env"})
+        self.assertLess(time.perf_counter() - start, 3.0)
+        self.assert_allowed("Glob", {"pattern": "src/{a,b}/**/*.{ts,tsx}"})
+
+    def test_long_padding_is_fast_and_still_denied(self):
+        """Quadratic normalization would outlast the hook timeout, and a timeout lets the call through."""
+        import time
+
+        padded = [
+            ("Read", {"file_path": "C:/proj/" + " " * 100000 + "x/../.env"}),
+            ("Read", {"file_path": ".env" + "." * 100000}),
+            ("Read", {"file_path": ".env" + " " * 100000}),
+            ("Grep", {"pattern": "x", "glob": "{" + " " * 100000 + "x,.env}"}),
+            ("Glob", {"pattern": "**/.env" + "." * 100000}),
+        ]
+        for tool_name, tool_input in padded:
+            with self.subTest(tool=tool_name):
+                start = time.perf_counter()
+                result = decision("guard_secrets.py", {"tool_name": tool_name, "tool_input": tool_input})
+                self.assertLess(time.perf_counter() - start, 3.0)
+                self.assertIsNotNone(result, "padding must not hide the secret file name")
+
+    def test_multi_segment_env_names_denied(self):
+        for path in (".env.production.local", "backend/.env.staging.local"):
+            with self.subTest(path=path):
+                self.assert_denied("Read", {"file_path": path})
+
+    def test_secret_name_case_and_suffix_normalization(self):
+        for path in (".Env", "ID_RSA", ".env.", ".env ", ".NPMRC", ".AWS/Credentials"):
+            with self.subTest(path=path):
+                self.assert_denied("Read", {"file_path": path})
+        self.assert_allowed("Read", {"file_path": ".env.EXAMPLE"})
+
+
+HOOKS_JSON = ROOT / "hooks" / "hooks.json"
+SCRIPT_REFERENCE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/hooks/scripts/([\w.]+\.py)")
+# Oldest Python the interpreter probe in hooks.json accepts; the hook scripts must parse under it.
+PROBE_MINIMUM = (3, 7)
+
+
+def hook_commands() -> dict[str, str]:
+    """Script name -> the shell command hooks.json runs it with."""
+    config = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))
+    commands = {}
+    for matchers in config["hooks"].values():
+        for matcher in matchers:
+            for hook in matcher["hooks"]:
+                match = SCRIPT_REFERENCE.search(hook["command"])
+                if match:
+                    commands[match.group(1)] = hook["command"]
+    return commands
+
+
+def find_git_bash() -> str | None:
+    """The bash Claude Code uses on Windows is Git Bash; `System32\\bash.exe` is WSL and is skipped."""
+    if os.name != "nt":
+        return shutil.which("bash")
+    candidates = []
+    found = shutil.which("bash")
+    if found and "system32" not in found.lower():
+        candidates.append(Path(found))
+    git = shutil.which("git")
+    if git:
+        for parent in Path(git).resolve().parents:
+            candidates += [parent / "usr" / "bin" / "bash.exe", parent / "bin" / "bash.exe"]
+    program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
+    candidates.append(Path(program_files) / "Git" / "usr" / "bin" / "bash.exe")
+    return next((str(path) for path in candidates if path.is_file()), None)
+
+
+def write_stub(directory: Path, name: str, body: str) -> None:
+    stub = directory / name
+    stub.write_text("#!/bin/sh\n" + body + "\n", encoding="utf-8", newline="\n")
+    stub.chmod(0o755)
+
+
+# Mimics the Microsoft Store `python3` alias: prints noise and exits 49 without running anything.
+BROKEN_ALIAS = 'echo "Python was not found; run without arguments to install"\necho noise >&2\nexit 49'
+
+
+@unittest.skipIf(find_git_bash() is None, "Git Bash (or bash outside Windows) is not installed")
+class HookCommand(unittest.TestCase):
+    """Runs the command strings from hooks.json the way Claude Code does: through bash."""
+
+    def run_command(self, script: str, payload: dict, path: str | None) -> subprocess.CompletedProcess[str]:
+        env = dict(os.environ, CLAUDE_PLUGIN_ROOT=ROOT.as_posix())
+        if path is not None:
+            env["PATH"] = path
+        return subprocess.run(
+            [find_git_bash(), "-c", hook_commands()[script]],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=60,
+        )
+
+    def test_hooks_json_matchers(self):
+        config = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))
+        matchers = {
+            (event, matcher["matcher"]): SCRIPT_REFERENCE.search(hook["command"]).group(1)
+            for event, entries in config["hooks"].items()
+            for matcher in entries
+            for hook in matcher["hooks"]
+        }
+        self.assertEqual(
+            matchers,
+            {
+                ("PreToolUse", "Bash|PowerShell"): "guard_bash.py",
+                ("PreToolUse", "Read|Edit|Write|NotebookEdit|Grep|Glob"): "guard_secrets.py",
+                ("PostToolUse", "Edit|Write"): "format_after_edit.py",
+            },
+        )
+        self.assertNotIn("onFailure", HOOKS_JSON.read_text(encoding="utf-8"))
+
+    def test_hook_command_skips_broken_python_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_stub(Path(tmp), "python3", BROKEN_ALIAS)
+            write_stub(Path(tmp), "python", f'exec "{Path(sys.executable).as_posix()}" "$@"')
+            result = self.run_command("guard_bash.py", {"tool_input": {"command": "git push --force"}}, tmp)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_hook_command_fails_open_when_script_is_missing(self):
+        """Python exits 2 for a missing script, and exit 2 would block the tool call."""
+        for root in ("/nonexistent/plugin/root", ""):
+            with self.subTest(root=root):
+                env = dict(os.environ, CLAUDE_PLUGIN_ROOT=root)
+                result = subprocess.run(
+                    [find_git_bash(), "-c", hook_commands()["guard_bash.py"]],
+                    input="{}",
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                    timeout=60,
+                )
+                self.assertNotEqual(result.returncode, 2, "exit 2 blocks the tool call")
+
+    def test_hook_command_blocks_via_working_python(self):
+        result = self.run_command("guard_bash.py", {"tool_input": {"command": "git push --force"}}, None)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+        quiet = self.run_command("guard_bash.py", {"garbage": True}, None)
+        self.assertEqual((quiet.returncode, quiet.stdout.strip()), (0, ""))
+
+    def test_hook_command_warns_when_no_python(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_stub(Path(tmp), "python3", BROKEN_ALIAS)
+            write_stub(Path(tmp), "python", BROKEN_ALIAS)
+            # An interpreter that starts but is too old fails the version probe.
+            write_stub(Path(tmp), "py", 'echo "Python 2.7.18"\nexit 1')
+            for script in hook_commands():
+                with self.subTest(script=script):
+                    result = self.run_command(script, {"tool_input": {"command": "git push --force"}}, tmp)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    message = json.loads(result.stdout)["systemMessage"]
+                    self.assertIn("inactive", message)
+                    self.assertIn("Python 3", message)
+
+    def test_hook_scripts_parse_at_probe_minimum(self):
+        for script in sorted(HOOKS.glob("*.py")):
+            with self.subTest(script=script.name):
+                ast.parse(script.read_text(encoding="utf-8"), feature_version=PROBE_MINIMUM)
+
+    def test_catalog_hooks_script_column(self):
+        sys.path.insert(0, str(SCRIPTS))
+        try:
+            from sync_copilot import build_catalog
+        finally:
+            sys.path.remove(str(SCRIPTS))
+        hooks_section = build_catalog().split("## Hooks", 1)[1]
+        # Cells are `event`, `matcher`, `script`; the matcher itself contains escaped pipes.
+        scripts = {
+            re.findall(r"`([^`]*)`", line)[2] for line in hooks_section.splitlines() if line.startswith("| `")
+        }
+        self.assertEqual(scripts, {"guard_bash.py", "guard_secrets.py", "format_after_edit.py"})
 
 
 class FormatAfterEdit(unittest.TestCase):

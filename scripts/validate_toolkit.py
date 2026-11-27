@@ -18,6 +18,7 @@ import json
 import py_compile
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -306,11 +307,14 @@ def check_hooks(report: Report) -> None:
         if not script.exists():
             report.error(config, f"references {script.relative_to(ROOT)}, which does not exist")
 
-    for script in sorted((ROOT / "hooks" / "scripts").glob("*.py")):
-        try:
-            py_compile.compile(str(script), doraise=True, cfile=str(Path("/tmp") / f"{script.stem}.pyc"))
-        except py_compile.PyCompileError as exc:
-            report.error(script, f"does not compile: {exc}")
+    # Bytecode goes to a throwaway directory: nothing is written next to the sources, and no
+    # fixed path such as /tmp has to exist (it does not on Windows).
+    with tempfile.TemporaryDirectory() as bytecode_dir:
+        for script in sorted((ROOT / "hooks" / "scripts").glob("*.py")):
+            try:
+                py_compile.compile(str(script), doraise=True, cfile=str(Path(bytecode_dir) / f"{script.stem}.pyc"))
+            except py_compile.PyCompileError as exc:
+                report.error(script, f"does not compile: {exc}")
 
 
 def check_pre_commit_hooks_manifest(report: Report) -> None:

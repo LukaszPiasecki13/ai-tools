@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,6 +127,12 @@ def catalog_table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(out) + "\n"
 
 
+def hook_script_name(command: str) -> str:
+    """The script a hook command runs; the command wraps it in an interpreter probe."""
+    match = re.search(r"hooks/scripts/([\w.]+)", command)
+    return match.group(1) if match else command
+
+
 def build_catalog() -> str:
     """Render docs/CATALOG.md - the inventory of every component, derived from the sources."""
     agents, commands, skills, rules = [], [], [], []
@@ -171,7 +178,7 @@ def build_catalog() -> str:
             for matcher in matchers:
                 for hook in matcher.get("hooks", []):
                     command = str(hook.get("command", ""))
-                    script = command.split("/")[-1].strip("\"'") if "/" in command else command
+                    script = hook_script_name(command)
                     hooks_rows.append([
                         f"`{event}`",
                         f"`{matcher.get('matcher', '*')}`",

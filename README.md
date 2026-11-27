@@ -73,16 +73,27 @@ Full inventory with descriptions and trigger conditions: [docs/CATALOG.md](docs/
 
 These are the part that does not depend on the model cooperating:
 
-- **`guard_bash`** blocks force pushes, `reset --hard`, `clean -f`, wholesale `checkout .`,
-  recursive deletes of root/home/wildcard paths, piping a downloaded script into a shell,
-  `DROP TABLE`, reading `.env` through `cat`, and `pip install` outside a virtual environment.
+- **`guard_bash`** (Bash and PowerShell) blocks force pushes, `reset --hard`, `clean -f`,
+  wholesale `checkout .`, recursive deletes of root/home/wildcard paths (`rm -rf`,
+  `Remove-Item -Recurse -Force`), piping a downloaded script into a shell, `DROP TABLE`,
+  reading `.env` through `cat`, `Get-Content`/`gc`, `Select-String` or `Copy-Item`, and
+  `pip install` outside a virtual environment.
 - **`guard_secrets`** blocks reads of `.env`, private keys, service-account files and
-  credential stores — `.gitignore` stops a commit, nothing else stops a read.
+  credential stores — `.gitignore` stops a commit, nothing else stops a read. It covers
+  `Read`, `Edit`, `Write`, `NotebookEdit`, and `Grep`/`Glob` when their path or glob names
+  such a file; wildcards that still spell the name out are caught (`**/.env*`, `*.pem`).
 - **`format_after_edit`** runs the project's own formatter after each edit, and **only** if
   that project already has the formatter configured.
 
 Every pattern has a deny case and an allow case in [tests/test_hooks.py](tests/test_hooks.py);
 a guard with false positives gets switched off, and then it protects nothing.
+
+The hooks need Python 3.7+ on `PATH` as `python3`, `python` or `py`; on Windows they run in
+Git Bash. Without a working interpreter they let every action through and show a warning that
+the guards are inactive. Known limits, all best-effort: a `Grep` over a whole directory can still return the
+contents of a `.env` inside it; a glob that hides the name (`.e*`) is not resolved; a shell
+command that names the secret file more than 300 characters after the read command, on a
+continuation line (`cat \` then a newline), or builds the name in a variable, is not caught.
 
 ## Layout
 

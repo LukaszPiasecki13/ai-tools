@@ -75,8 +75,13 @@ Use `${CLAUDE_SKILL_DIR}` for paths inside the skill, never a repo-relative path
 
 **Rules.** Always scope with `paths`. A rule without `paths` loads into every session forever.
 
-**Hooks.** Fail open on malformed input, never block on a formatting concern, and add both a
-deny case and an allow case to `tests/test_hooks.py` for every pattern you introduce.
+**Hooks.** Hooks fail open: malformed input or a crashing script lets the action through, and
+nothing blocks on a formatting concern. Each command in `hooks/hooks.json` probes
+`python3, python, py` in turn and runs the script with the first one that actually starts as
+Python 3.7+ (a Windows Store alias does not); with none, it prints a `systemMessage` saying the
+hook is inactive instead of failing silently. Hook scripts must keep parsing under the probe's
+minimum Python 3 version. Add both a deny case and an allow case to `tests/test_hooks.py` for
+every pattern you introduce.
 
 ## Communication style
 

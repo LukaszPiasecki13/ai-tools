@@ -25,15 +25,18 @@ jobs:
       - name: Run toolkit validation and hook tests
         run: python -m unittest discover -s tests -v
 
+      - name: Run knowledge-base skill script tests
+        run: python -m unittest discover -s skills/knowledge-base/scripts -p "test_*.py" -v
+
       - name: Check the Copilot mirror and catalog are in sync with their sources
         run: python scripts/sync_copilot.py --check
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install the Claude Code CLI
+        run: npm install --global @anthropic-ai/claude-code
+
       - name: Check the plugin manifest with the Claude Code CLI
-        continue-on-error: true
-        run: |
-          if command -v claude >/dev/null 2>&1; then
-            claude plugin validate .
-          else
-            echo "Claude Code CLI not present on the runner; skipping. "
-            echo "Run 'claude plugin validate .' locally before publishing a release."
-          fi
+        run: claude plugin validate .

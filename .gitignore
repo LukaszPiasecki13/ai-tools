@@ -10,3 +10,6 @@ venv/
 
 # Claude Code local state
 .claude/settings.local.json
+
+# SDLC task artifacts
+.tmp/
