@@ -24,7 +24,7 @@ Typed deliberately. Hidden from automatic model invocation, so they never fire o
 
 | Command | Arguments | Context | Purpose |
 |---|---|---|---|
-| `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in docs/technical/adr/ or docs/business/bdr/. |
+| `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
 | `/ai-tools:commit` | `[optional scope or note]` | — | Stage the right files and write a Conventional Commits message from the actual diff. |
 | `/ai-tools:fastapi-endpoint` | `[METHOD /path - what it does]` | — | Scaffold a FastAPI endpoint end to end |
 | `/ai-tools:onboard-project` | `[path to project, default: current directory]` | — | Set up a repository for this toolkit |

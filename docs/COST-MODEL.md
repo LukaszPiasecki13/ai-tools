@@ -57,11 +57,19 @@ The cheap model is not the cheap option when it is wrong. A missed defect costs 
 cycle, a debugging session, and sometimes a production incident — all of which are paid in
 tokens too, plus your time.
 
-| Model | Assigned to | Why |
-|-------|-------------|-----|
-| `haiku` | `explorer` | Retrieval and search: high volume, low judgment. The work is finding the right file, not deciding what it means. |
-| `sonnet` | `code-reviewer`, `test-writer`, `esp32-firmware-engineer` | Root-cause reasoning, review judgment, test design, hardware risk. Each of these produces a decision someone will trust without re-checking. |
-| `opus` | nothing by default | Reserved for genuinely hard architecture work, chosen deliberately per task. |
+| Model | Effort | Assigned to | Why |
+|-------|--------|-------------|-----|
+| `haiku` | `low` | `explorer` | Retrieval and search: high volume, low judgment. The work is finding the right file, not deciding what it means. |
+| `sonnet` | `medium` | `test-writer` | Multistep coding with a built-in check: the tests either fail for the right reason or they do not. |
+| `sonnet` | `high` | `code-reviewer`, `esp32-firmware-engineer` | Review judgment and hardware risk. Each produces a decision someone will trust without re-checking. |
+| `opus` | — | nothing by default | Reserved for genuinely hard architecture work, chosen deliberately per task. |
+
+Effort is the second cost lever, and the cheaper one to move: it trades thinking depth within one
+model, so it keeps the prompt cache and the model's strengths. The default effort differs per
+model (`medium` on Opus 5.5 and Haiku 5.5, `high` on Sonnet 5.5) and a level means a different
+amount of thinking on each generation, which is why every agent sets it explicitly. Lower effort
+before reaching for a smaller model; do not put a code-writing agent on `low`, where it skips
+verification more often.
 
 Before 2.0 every agent ran on `haiku`, including the reviewer and the debugger. That is not
 cost optimization — it is moving the cost to the place where it is hardest to see.

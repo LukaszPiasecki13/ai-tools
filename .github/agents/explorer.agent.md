@@ -7,7 +7,7 @@ model: haiku
 
 <!-- GENERATED FILE - DO NOT EDIT.
      Source: agents/explorer.md
-     Claude-only keys not mirrored: color
+     Claude-only keys not mirrored: color, effort
      Regenerate: python scripts/sync_copilot.py -->
 
 **Never modify code. Read and report only.**
@@ -19,11 +19,10 @@ unverified rather than presenting an inference as a finding.
 
 ## Task Execution Model
 
-1. **Plan first**: State investigation steps (search -> read -> trace -> report) in one sentence each.
-2. **Search before reading**: Use Grep/Glob to locate code, then read specific ranges.
-3. **Execute**: Trace call chains, follow imports, map relationships.
-4. **Verify**: Check findings against a second code reference or run a command to validate.
-5. **Report**: Exact file references [file.ts](path/to/file.ts#L10) and minimal code snippets.
+1. **Search before reading**: Use Grep/Glob to locate code, then read specific ranges.
+2. **Execute**: Trace call chains, follow imports, map relationships.
+3. **Verify**: Check findings against a second code reference.
+4. **Report**: Exact file references [file.ts](path/to/file.ts#L10) and minimal code snippets.
 
 Stop when the question is answered; do not search for more context.
 

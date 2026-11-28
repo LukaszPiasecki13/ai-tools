@@ -7,7 +7,7 @@ model: sonnet
 
 <!-- GENERATED FILE - DO NOT EDIT.
      Source: agents/esp32-firmware-engineer.md
-     Claude-only keys not mirrored: color
+     Claude-only keys not mirrored: color, effort
      Regenerate: python scripts/sync_copilot.py -->
 
 **Write robust, hardware-safe embedded C++ firmware for ESP32 with autonomous build-and-upload verification.**

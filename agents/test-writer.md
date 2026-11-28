@@ -3,6 +3,7 @@ name: test-writer
 description: Writes tests for existing code in an isolated context - coverage gaps, regression tests for a fixed bug, missing edge cases. Use when asked to add coverage or a regression test, or when code-reviewer reports a coverage gap. Not for tests-first work inside an sdlc-implement run; that skill writes its own.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
+effort: medium
 color: green
 ---
 

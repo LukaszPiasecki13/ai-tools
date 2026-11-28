@@ -3,6 +3,7 @@ name: explorer
 description: Fast read-only codebase exploration and research agent. Finds patterns, traces data flows, answers architectural questions, and maps dependencies. Also fetches external documentation and specs. Use for codebase research, architecture questions, tracing data flows, or finding patterns.
 tools: Read, Grep, Glob, WebFetch, WebSearch
 model: haiku
+effort: low
 color: cyan
 ---
 
@@ -15,11 +16,10 @@ unverified rather than presenting an inference as a finding.
 
 ## Task Execution Model
 
-1. **Plan first**: State investigation steps (search -> read -> trace -> report) in one sentence each.
-2. **Search before reading**: Use Grep/Glob to locate code, then read specific ranges.
-3. **Execute**: Trace call chains, follow imports, map relationships.
-4. **Verify**: Check findings against a second code reference or run a command to validate.
-5. **Report**: Exact file references [file.ts](path/to/file.ts#L10) and minimal code snippets.
+1. **Search before reading**: Use Grep/Glob to locate code, then read specific ranges.
+2. **Execute**: Trace call chains, follow imports, map relationships.
+3. **Verify**: Check findings against a second code reference.
+4. **Report**: Exact file references [file.ts](path/to/file.ts#L10) and minimal code snippets.
 
 Stop when the question is answered; do not search for more context.
 

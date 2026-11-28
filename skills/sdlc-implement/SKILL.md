@@ -79,7 +79,9 @@ its **consequence**, the **options** with consequences, and a **recommendation**
 marked `(Recommended)`) inside the `question` field itself, never only in text before the call.
 
 - **Model.** Run the main thread on Sonnet (`/model sonnet`); use Opus only when the user chooses
-  it. Record the model actually used in `Implementation metrics`.
+  it. Effort `medium` or higher: at `low`, Sonnet more often reports a change as done without
+  running the check that exercises it. Record the model and effort actually used in
+  `Implementation metrics`.
 - **Integrations.** Use Azure DevOps or memory integrations only when configured; otherwise report
   the limitation and rely on the accepted artifacts.
 - **Copilot mirror** (secondary): use `runSubagent` with the exact custom-agent name and the host's

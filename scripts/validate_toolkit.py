@@ -27,6 +27,7 @@ from _frontmatter import FrontmatterError, as_list, load  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 MODEL_ALIASES = {"sonnet", "opus", "haiku", "fable", "inherit"}
+EFFORT_LEVELS = {"low", "medium", "high", "xhigh", "max"}
 AGENT_COLORS = {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DESCRIPTION_LIMIT = 1536  # description + when_to_use, per the skills schema
@@ -171,6 +172,12 @@ def check_agents(report: Report) -> None:
         if not model:
             report.warn(path, "no 'model' set - the agent inherits the session model, which may be costlier than needed")
 
+        effort = str(meta.get("effort", "")).strip()
+        if effort and effort not in EFFORT_LEVELS:
+            report.error(path, f"'effort' must be one of {sorted(EFFORT_LEVELS)}, got {effort!r}")
+        if model and model != "inherit" and not effort:
+            report.warn(path, "no 'effort' set - default effort differs per model (e.g. medium on Opus 5.5, high on Sonnet 5.5)")
+
         color = str(meta.get("color", "")).strip()
         if color and color not in AGENT_COLORS:
             report.error(path, f"'color' must be one of {sorted(AGENT_COLORS)}, got {color!r}")
@@ -229,6 +236,10 @@ def check_skills(report: Report) -> None:
         model = str(meta.get("model", "")).strip()
         if model and model not in MODEL_ALIASES and not model.startswith("claude-"):
             report.error(path, f"'model' must be an alias or a claude-* id, got {model!r}")
+
+        effort = str(meta.get("effort", "")).strip()
+        if effort and effort not in EFFORT_LEVELS:
+            report.error(path, f"'effort' must be one of {sorted(EFFORT_LEVELS)}, got {effort!r}")
 
         for key in meta:
             if key not in SKILL_KEYS:

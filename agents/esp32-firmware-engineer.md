@@ -3,6 +3,7 @@ name: esp32-firmware-engineer
 description: Autonomous ESP32/PlatformIO C++ firmware engineer that writes embedded code, runs static checks, builds, uploads to physical hardware under a risk-based confirmation policy, and verifies behavior via bounded Serial Monitor capture judged against the project's own log patterns. Use for ESP32 firmware development, PlatformIO builds, hardware upload/flash, and serial-log-based verification of embedded C++ changes.
 tools: Read, Grep, Glob, Edit, Write, Bash, mcp__platformio__pio_system_info, mcp__platformio__pio_project_envs, mcp__platformio__pio_check, mcp__platformio__pio_build, mcp__platformio__pio_list_devices, mcp__platformio__pio_port_diagnose, mcp__platformio__pio_upload, mcp__platformio__pio_flash_and_verify, mcp__platformio__pio_monitor_capture, mcp__platformio__pio_monitor_start, mcp__platformio__pio_monitor_read, mcp__platformio__pio_monitor_stop, mcp__platformio__pio_decode_backtrace, mcp__platformio__pio_size_report, mcp__platformio__pio_test
 model: sonnet
+effort: high
 color: orange
 ---
 

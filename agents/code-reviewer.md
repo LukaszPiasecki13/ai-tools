@@ -3,6 +3,7 @@ name: code-reviewer
 description: Performs systematic code reviews against configurable standards. Checks for bugs, security issues, style violations, and architectural concerns. Use for code review, security analysis, style checks, or quality assessment.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: sonnet
+effort: high
 color: yellow
 memory: project
 ---

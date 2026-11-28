@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Record an architecture or business decision as a numbered ADR/BDR in docs/technical/adr/ or docs/business/bdr/.
+description: Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/).
 disable-model-invocation: true
 user-invocable: true
 argument-hint: "[decision title]"
@@ -15,8 +15,9 @@ Decision to record: **$ARGUMENTS**
 1. **Find the directory and the next number.** The `architecture-decisions` rule sets the
    convention: technical decisions go to `docs/technical/adr/NNNN-slug.md`, business ones to
    `docs/business/bdr/NNNN-slug.md`, numbered independently per directory and never reusing a
-   number. If the repo already has an ADR directory with a different layout (e.g. `docs/adr/`),
-   follow it. If none exists, ask where decisions should live before creating one.
+   number. Glob `docs/**/adr/` and `docs/**/bdr/` first: if the repo already has a different
+   layout (e.g. `docs/adr/`, or business decisions in `docs/business/adr/`), follow it, including
+   its numbering prefix. If none exists, ask where decisions should live before creating one.
 
 2. **Check for a superseded decision.** Grep existing ADRs for the same subject. If this
    decision replaces one, the new ADR says "Zastępuje ADR-NNNN" in `## Notatki` and the old

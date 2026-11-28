@@ -224,7 +224,7 @@ Każdy trigger uruchamia focused pass; tylko wysokie ryzyko podnosi tier do `ful
 | P-4 | sdlc-plan, Krok 3 focused pass (jeden na plan, z listą zatriggerowanych grup) | jak P-3 | jak P-3 | 12 | znaleziska do głównego wątku |
 | P-5 | sdlc-plan, Krok 3 fixer po R1 | jak P-2 | Sonnet | wg zakresu | poprawiony `03-plan.md` |
 | P-6 | sdlc-plan, Krok 3 R2 | jak P-3, nowe wywołanie | jak P-3 | 12 | znaleziska do głównego wątku |
-| I-0 | sdlc-implement, główny wątek (kod, testy, poprawki) | sesja usera | zalecany Sonnet; Opus tylko z wyboru usera | n.d. | kod, ledger, raport |
+| I-0 | sdlc-implement, główny wątek (kod, testy, poprawki) | sesja usera | zalecany Sonnet (effort co najmniej `medium`); Opus tylko z wyboru usera | n.d. | kod, ledger, raport |
 | I-1 | sdlc-implement, Phase 1, tylko gdy `{drift_check} check` zgłosi drift | `explorer` | Haiku | 8 | tabela rozbieżności dla zmienionych plików |
 | I-2 | sdlc-implement, Phase 4 R1 | `code-reviewer` | Sonnet | wg zakresu | znaleziska + macierz AC/DEC |
 | I-3 | sdlc-implement, Phase 4 focused pass (gdy trigger) | `code-reviewer` | Sonnet | wg zakresu | znaleziska |

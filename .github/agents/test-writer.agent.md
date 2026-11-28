@@ -7,7 +7,7 @@ model: sonnet
 
 <!-- GENERATED FILE - DO NOT EDIT.
      Source: agents/test-writer.md
-     Claude-only keys not mirrored: color
+     Claude-only keys not mirrored: color, effort
      Regenerate: python scripts/sync_copilot.py -->
 
 **Test behavior, not implementation. A test must fail when the behavior breaks, not when the internal structure changes.**

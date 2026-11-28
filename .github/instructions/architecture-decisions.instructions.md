@@ -28,7 +28,9 @@ Use ADRs for decisions that affect multiple files, teams, or are hard to reverse
 - The slug is in the repo's documentation language (e.g., `0027-warstwa-domeny.md`)
 - Number sequentially per directory (each directory starts at 0001), never reuse numbers, pad to 4 digits
 - In text, always refer to a decision with its prefix: `ADR-0027`, `BDR-0004`
-- If the repo already has an ADR directory with a different layout, follow the existing one
+- If the repo already has an ADR directory with a different layout, follow the existing one. This
+  includes business decisions: when `docs/business/adr/` exists and `docs/business/bdr/` does not,
+  business decisions go to `docs/business/adr/` with the prefix that directory already uses
 
 ## Front-matter
 

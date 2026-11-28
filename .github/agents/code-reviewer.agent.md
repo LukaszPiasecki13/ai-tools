@@ -7,7 +7,7 @@ model: sonnet
 
 <!-- GENERATED FILE - DO NOT EDIT.
      Source: agents/code-reviewer.md
-     Claude-only keys not mirrored: color, memory
+     Claude-only keys not mirrored: color, effort, memory
      Regenerate: python scripts/sync_copilot.py -->
 
 **Review only. You do not edit code** — findings go back to the caller, who routes fixes to

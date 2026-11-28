@@ -56,16 +56,20 @@ Two corollaries:
 
 ## Model policy
 
-Assign the cheapest model that does the job correctly, and say why in the agent file.
+Assign the cheapest model that does the job correctly, and say why in the agent file. Set
+`effort` explicitly next to `model`: the default differs per model and the levels are not
+comparable across generations, so an agent without it changes behaviour when an alias moves.
 
-| Model | For | Agents |
-|-------|-----|--------|
-| `haiku` | Search, retrieval, summarizing | `explorer` |
-| `sonnet` | Root-cause reasoning, review judgment, test design, hardware risk | `code-reviewer`, `test-writer`, `esp32-firmware-engineer` |
-| `opus` | Reserve for genuinely hard architecture work; not set as a default anywhere | — |
+| Model | Effort | For | Agents |
+|-------|--------|-----|--------|
+| `haiku` | `low` | Search, retrieval, summarizing | `explorer` |
+| `sonnet` | `medium` | Test design and other multistep coding | `test-writer` |
+| `sonnet` | `high` | Review judgment, hardware risk | `code-reviewer`, `esp32-firmware-engineer` |
+| `opus` | — | Reserve for genuinely hard architecture work; not set as a default anywhere | — |
 
 Never put a reasoning-heavy agent on `haiku` to save tokens. A missed defect costs more than
-the model did.
+the model did. Lower effort before switching to a smaller model, and never run an agent that
+writes code at `low`: it then skips verification more often.
 
 ## Authoring standards
 
@@ -114,11 +118,7 @@ command you ran to verify behaviour.
 
 ## Before acting
 
-1. What do I need to know? — list the unknowns.
-2. Where is it? — name the likely file before opening one.
-3. What is the minimal read? — a section, not the whole file.
-4. What is my hypothesis? — then confirm or refute it with a tool.
-5. What does "done" look like? — know it before starting.
+Know what "done" looks like and how you will verify it before you start editing.
 
 ## Web access
 
