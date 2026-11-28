@@ -40,8 +40,8 @@ procedurę etapu 1.
 4. Preflight:
    - dostęp do narzędzia subagentów (typy `general-purpose` i `Explore`) oraz do narzędzia pytań
      hosta; brak subagentów = STOP z opisem naprawy, bez fallbacku;
-   - Python 3 dostępny w powłoce (skrypty `drift_check.py` i `plan_lint.py`); brak = STOP z opisem
-     naprawy;
+   - Python 3 dostępny w powłoce (skrypty `drift_check.py`, `sdlc_state.py`, `plan_lint.py`); brak =
+     STOP z opisem naprawy;
    - `.tmp/` jest w `.gitignore` repo **przed** utworzeniem `{task_dir}`; jeśli nie, zapytaj usera,
      nie edytuj `.gitignore` sam.
 5. Utwórz `{task_dir}`, zapisz `00-problem.md` (pełny opis + `{repo_root}`) i `_context.md` według
@@ -58,10 +58,10 @@ Przeczytaj `_context.md` i wybierz wiersz; nie nadpisuj artefaktów.
 | `context_status: draft`, brak `01-context.md` | Krok 1 |
 | `context_status: draft`, jest `01-context.md`, brak `02-requirements.md` | Krok 2 |
 | `context_status: draft`, jest `02-requirements.md` | Gate C |
-| `context_status: accepted` i user prosi o odświeżenie (np. po driftcie z `sdlc-plan`) | ustaw `context_status: draft`; pogłębienie `C-2` zmienionych plików (lista z różnic driftu); Krok 2 tylko dla decyzji dotkniętych zmianą; Gate C z nowym snapshotem |
+| `context_status: accepted` i user prosi o odświeżenie (np. po driftcie z `sdlc-plan`) | `{sdlc_state} set context_status=draft --reason "odświeżenie po driftcie"`; pogłębienie `C-2` zmienionych plików (lista z różnic driftu); Krok 2 tylko dla decyzji dotkniętych zmianą; Gate C z nowym snapshotem |
 | `context_status: accepted` bez prośby o odświeżenie | nic do zrobienia; wskaż `sdlc-plan {task_dir}` |
 
-## Krok 1 - Discovery (`C-1`: jedno wywołanie, Haiku, cel około 20 tur)
+## Krok 1 - Discovery (`C-1`: jedno wywołanie, Sonnet, cel około 20 tur)
 
 Jedyny krok z prawem szerokiej eksploracji repo, ale tylko w granicach zadania. Model, typ i cel tur:
 contract, sekcja 6. Output: `{task_dir}/01-context.md`, **limit około 300 linii**.
@@ -115,6 +115,11 @@ pominięte: ...
 Zakazane w `01-context.md`: przegląd repo, kopie `CLAUDE.md`, rekomendacje projektowe, kod.
 Plik ma być dokładnym wejściem dla dialogu i planu, nie raportem z eksploracji.
 
+Mapa plików zawiera **pliki**, nie katalogi (katalog ukrywa, ile plików się zmienia; lint planu
+odrzuca go w mapie planu). Pewność oznaczaj uczciwie: fakt, którego nie potwierdziłeś w repo, to
+`[NEEDS CLARIFICATION: pytanie]`, nie domysł wpisany jako fakt; dialog każdy taki marker rozstrzyga, a po rozstrzygnięciu zastępujesz marker faktem w
+`01-context.md` i w `02-requirements.md` (Gate C odmówi, dopóki któryś został).
+
 **Pogłębienie (`C-2`, cel około 10 tur)** uruchamiasz **tylko na prośbę usera** (zgłoszoną w dialogu
 lub w Gate C) albo przy odświeżeniu po driftcie. To nowe wywołanie z listą konkretnych luk lub
 zmienionych plików; scala fakty do `01-context.md` bez przekraczania limitu.
@@ -126,8 +131,8 @@ Haiku, cel około 8 tur, zwraca fakt i źródło, maks. 100 słów).
 
 1. **Potwierdzenie tieru (jedyne w całym przepływie).** Przedstaw jednym zdaniem zaproponowany tier
    z uzasadnieniem i poproś o decyzję: zatwierdź albo zmień. Gate C pokazuje już potwierdzoną
-   wartość i o tier nie pyta. Wybór `trivial` w tym miejscu: zasady w contract, sekcja 5
-   ("Zmiana tieru po utworzeniu `{task_dir}`"), koniec etapu.
+   wartość i o tier nie pyta. Wybór `trivial` w tym miejscu: `{sdlc_state} set tier=trivial`
+   (zasady: contract, sekcja 5, "Zmiana tieru po utworzeniu `{task_dir}`"), koniec etapu.
 2. Zadawaj decyzje **po jednej**, bez limitu liczby, w kolejności od najbardziej wpływającej na
    resztę. Każde pytanie zawiera fakt z repo, rekomendację i konsekwencję alternatywy; użyj narzędzia
    pytań hosta (`AskUserQuestion` w Claude Code) z opcjami, jeśli decyzja ma skończony zbiór.
@@ -139,6 +144,9 @@ Haiku, cel około 8 tur, zwraca fakt i źródło, maks. 100 słów).
 5. Zapisz `02-requirements.md`: `DEC-NN` z uzasadnieniem (nie transkrypt) i `AC-NN` z perspektywy
    usera, każde weryfikowalne obserwacją. Każda pozycja zaczyna się od identyfikatora w osobnej
    linii (`- DEC-01: ...`, `- AC-01: ...`); `plan_lint.py` odczytuje je z początku linii.
+   Każdy `AC` kończy się `Sprawdzenie: ...` (co konkretnie zaobserwujesz: komenda, test, ekran);
+   `AC` bez tego nie przejdzie lintu ani Gate C. Pytania bez odpowiedzi zostają jako
+   `[NEEDS CLARIFICATION: ...]` i blokują Gate C.
 
 ## Gate C - akceptacja pakietu kontekstu (blokująca, jedyna w tym skillu)
 
@@ -147,18 +155,19 @@ Pokaż: potwierdzony tier, liczbę plików z mapy, triggery ryzyka, flagę UI, k
 `ui-verify` jest dostępny, a wiersz `app` ma URL i komendę startu; brak = zgłoś przed akceptacją.
 Zapytaj o jedną decyzję: **akceptuj pakiet** albo **wróć** (do dialogu lub pogłębienia).
 
-Po jawnej akceptacji wykonaj po kolei (status `accepted` zapisujesz **na końcu**, więc przerwanie w
-trakcie zostawia `draft`, a nie zaakceptowany kontekst bez snapshotu):
+Po jawnej akceptacji wykonaj po kolei:
 
-1. W `_context.md` ustaw `tier` (potwierdzony) i `ui`.
-2. Zapisz `Drift snapshot`:
+1. Zapisz `Drift snapshot`:
    `python "{drift_check}" "{task_dir}" snapshot` (`{drift_check}`: contract, sekcja 2; format i kody
    wyjścia: contract, sekcja 4). Kod `2` = STOP i pokaż komunikat.
+2. Zapisz stan jednym wywołaniem:
+   `python "{sdlc_state}" "{task_dir}" set tier=<potwierdzony> ui=<true|false> context_status=accepted`.
+   Skrypt odmawia, gdy brakuje snapshotu, `DEC`/`AC`, `Sprawdzenie:` przy `AC` albo został
+   `[NEEDS CLARIFICATION]`; przy kodzie `1` napraw wskazane braki (nie edytuj statusu ręcznie) i
+   powtórz. Przerwanie przed tym krokiem zostawia `draft`.
 3. Uzupełnij w `Plan metrics` klucze `context_*` z tabeli w contract, sekcja 4 (nieznane wartości:
-   `unknown`). Poproś o opcjonalne wklejenie kosztu z `/usage` (`tokens_usd`; zasady: contract,
-   sekcja 4).
-4. Ustaw `context_status: accepted`.
-5. Poinformuj: kolejny krok to `sdlc-plan {task_dir}`; można go zacząć w czystym kontekście
+   `unknown`).
+4. Poinformuj: kolejny krok to `sdlc-plan {task_dir}`; można go zacząć w czystym kontekście
    (`/clear`), bo cały stan jest w plikach.
 
-Bez jawnej akceptacji nie ustawiaj `context_status: accepted`.
+Bez jawnej akceptacji nie wywołuj `set ... context_status=accepted`.

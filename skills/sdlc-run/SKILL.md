@@ -24,25 +24,23 @@ pomysł -> sdlc-context -> Gate C -> sdlc-plan -> Gate P -> sdlc-implement -> ra
 | Wejście | Działanie |
 |---|---|
 | Opis pomysłu albo plik z opisem | nowy przebieg: krok 1 z `{opis}` |
-| `{task_dir}` | wznowienie: odczytaj `_context.md` i wybierz etap z tabeli "Stan -> następny etap" |
+| `{task_dir}` | wznowienie: `python "{sdlc_state}" "{task_dir}" show --format json` i wybór etapu wg `next_stage` |
 | `{task_dir}/03-plan.md` | to samo co `{task_dir}` (katalog nadrzędny) |
 | ID zadania lub inny układ katalogu | STOP: poproś o opis pomysłu albo `{task_dir}` |
 
 ## Stan -> następny etap
 
-Oceniaj wiersze od góry; pierwszy pasujący wygrywa. Pola: contract, sekcja 4.
+Etap wybiera skrypt, nie Ty: `{sdlc_state}` (contract, sekcja 2) zwraca `next_stage`. Kod `2` = STOP z
+komunikatem. Brak `{task_dir}` = nowy przebieg od `sdlc-context`.
 
-| Stan `_context.md` | Następny etap |
+| `next_stage` | Akcja |
 |---|---|
-| brak `{task_dir}` | `sdlc-context` z opisem pomysłu |
-| `implementation_status: completed` | koniec: pokaż raport (krok 4), niczego nie uruchamiaj |
-| `implementation_status: in-progress` lub `blocked` (bez `plan_status: draft`) | `sdlc-implement {task_dir}/03-plan.md` (wznowienie z ledgera) |
-| `implementation_status: blocked` i `plan_status: draft` | `sdlc-plan {task_dir}` (mini-Gate P: poprawka planu wysokiego ryzyka), potem `sdlc-implement` |
-| `context_status: draft` lub `tier: unconfirmed` | `sdlc-context {task_dir}` (dialog lub odświeżenie po driftcie) |
-| `tier: trivial` | koniec: rada "implementuj bezpośrednio", bez planu |
-| `plan_status: not-started` lub `draft` | `sdlc-plan {task_dir}` |
-| `plan_status: accepted` i `implementation_status: deferred` | `sdlc-implement {task_dir}/03-plan.md` |
-| `plan_status: accepted` i `implementation_status: not-started` | błąd procedury: STOP i zapytaj usera (contract, sekcja 4) |
+| `sdlc-context` | `sdlc-context {task_dir}` (dialog albo odświeżenie po driftcie) |
+| `sdlc-plan` | `sdlc-plan {task_dir}` (także mini-Gate P: poprawka planu wysokiego ryzyka, potem `sdlc-implement`) |
+| `sdlc-implement` | `sdlc-implement {task_dir}/03-plan.md` (wznowienie z ledgera) |
+| `implement-directly` | koniec: rada "implementuj bezpośrednio", bez planu |
+| `report` | koniec: pokaż raport (krok 4), niczego nie uruchamiaj |
+| `procedure-error` | STOP i zapytaj usera (plan zaakceptowany bez `deferred`; contract, sekcja 4) |
 
 ## Kroki
 
@@ -67,8 +65,9 @@ Oceniaj wiersze od góry; pierwszy pasujący wygrywa. Pola: contract, sekcja 4.
 
 ## Zasady
 
-- **Jeden zapis statusu:** statusy w `_context.md` zmieniają etapy zgodnie z contract, sekcja 4;
-  orkiestrator ich nie modyfikuje.
+- **Jeden zapis statusu:** statusy w `_context.md` zmieniają etapy wyłącznie przez
+  `{sdlc_state} set` (contract, sekcja 4); orkiestrator ich nie modyfikuje, a odmowy skryptu nie
+  obchodzi edycją pliku.
 - **Bramki użytkownika** (Gate C, Gate P, STOP `blocked`) nie są pomijane ani automatycznie
   akceptowane, także gdy user użył słów "end-to-end" albo "bez pytań".
 - **Przerwanie:** każdy etap wznawia się z tym samym `{task_dir}`; stan jest w plikach, nie w pamięci

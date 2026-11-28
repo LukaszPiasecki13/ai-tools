@@ -17,7 +17,8 @@ sdlc-implement (testy najpierw, kod, static checks + testy, review kodu, E2E, do
 
 - `sdlc-run` to orkiestrator całego przebiegu: od opisu pomysłu do raportu po testach. Sam niczego
   nie analizuje, nie planuje ani nie koduje; uruchamia etapy po kolei według stanu w `_context.md`
-  (tabela "Stan -> następny etap" w [SKILL.md](./SKILL.md)). Każdy etap działa też samodzielnie.
+  (`{sdlc_state} show` zwraca `next_stage`; mapowanie na akcje: [SKILL.md](./SKILL.md)). Każdy etap
+  działa też samodzielnie.
 - Orkiestrator kończy pracę raportem z `sdlc-implement`. Commita ani PR nie wykonuje; po raporcie może
   tylko zaproponować skille `commit` i `pr-description`.
 - Tier `trivial`: przebieg kończy się radą "implementuj bezpośrednio", bez planu. Zwykle dzieje się to
@@ -35,6 +36,8 @@ sdlc-implement (testy najpierw, kod, static checks + testy, review kodu, E2E, do
 | `{task_dir}` | `{repo_root}/.tmp/tasks/{slug}/{run_id}` |
 | `{rules_dirs}` | pierwszy istniejący katalog z listy: `{repo_root}\.claude\rules\ai-tools\`, `~\.claude\rules\ai-tools\`, `rules\` toolkitu |
 | `{drift_check}` | `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/drift_check.py` (z każdego skilla rodziny; w `sdlc-run`: `${CLAUDE_SKILL_DIR}/scripts/drift_check.py`) |
+| `{sdlc_state}` | `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/sdlc_state.py` (jak `{drift_check}`) |
+| `{test_guard}`, `{hygiene_check}` | `${CLAUDE_SKILL_DIR}/scripts/test_guard.py` i `hygiene_check.py` (tylko `sdlc-implement`) |
 
 Brak wszystkich katalogów reguł to **ostrzeżenie** w `_context.md`, nie STOP. Reguły `CLAUDE.md`
 repo obowiązują zawsze i nie są kopiowane do artefaktów. Do planu trafiają tylko wskaźniki do reguł
@@ -51,10 +54,11 @@ ma wiersz `head:` tylko dla `{repo_root}`; zmiany w innych repo wykrywają wiers
 | `00-problem.md` | sdlc-context, Krok 0 | context, plan | pełny opis zadania i `{repo_root}` |
 | `_context.md` | context, plan, implement | wszystkie etapy, `plan_lint.py` | manifest, `Drift snapshot`, metryki (sekcja 4) |
 | `01-context.md` | sdlc-context, Krok 1 | context (dialog), plan, implement | fakty z repo, w tym sekcja `Komendy weryfikacji`; limit około 300 linii |
-| `02-requirements.md` | sdlc-context, Krok 2; sdlc-implement (mini-Gate P) | plan, `plan_lint.py`, implement | `DEC-NN` i `AC-NN`, każdy od początku linii |
+| `02-requirements.md` | sdlc-context, Krok 2; sdlc-implement (mini-Gate P) | plan, `plan_lint.py`, implement | `DEC-NN` i `AC-NN`, każdy od początku linii; każdy `AC` ma `Sprawdzenie:` (obserwacja, która go dowodzi); marker `[NEEDS CLARIFICATION: pytanie]` oznacza otwarte pytanie i blokuje Gate C |
 | `03-plan.md` | sdlc-plan, Krok 1; sdlc-implement (mini-Gate P) | lint, reviewer, implement | plan wg [plan-template.md](../sdlc-plan/plan-template.md) |
 | `04-review-plan.md` | sdlc-plan (główny wątek); sdlc-implement (wpis `Poprawka N`) | implement | werdykt, znaleziska, otwarte punkty, historia |
 | `sdlc-implement-{slug}-{run_id}-state.md`, `-review.md` | sdlc-implement | sdlc-implement | ledger i raport review kodu |
+| `test-guard.json` | `{test_guard}` (sdlc-implement) | sdlc-implement, reviewer (przez wynik `check`) | hashe testów po czerwonym przebiegu, uzasadnione zmiany, lista testów failujących przed zmianą |
 
 Artefaktów nie kasujesz: `{task_dir}` jest trwałym zapisem pracy mimo nazwy `.tmp`. `.tmp/` musi być w
 `.gitignore` repo.
@@ -87,6 +91,15 @@ rules_dirs: {ścieżka katalogu reguł albo "ostrzeżenie: brak katalogu reguł"
 <!-- wiersze "klucz: wartość"; klucze i znaczenie: tabela "Plan metrics" poniżej -->
 ```
 
+**Pola `tier`, `ui` i statusy zmienia wyłącznie `{sdlc_state} set KEY=VALUE ... [--reason TEXT]`**, nie edycja ręczna.
+Skrypt odrzuca przejście spoza tabeli poniżej (ponowne otwarcie zaakceptowanego, jeszcze niezaczętego planu: `set plan_status=draft implementation_status=not-started`) i bramkę bez dowodu (Gate C: potwierdzone `tier` i `ui`,
+snapshot, `DEC`/`AC`, każdy `AC` ze `Sprawdzenie:`, brak `[NEEDS CLARIFICATION]`; Gate P: lint bez
+błędów, `werdykt: PASS`, żaden `BLOCKER` poza `RESOLVED`, żaden `MAJOR` w `OPEN`), nie zapisuje nic
+przy odmowie i dopisuje każdą zmianę do sekcji `## State log` ze znacznikiem czasu. Kody wyjścia: `0`
+zapisano, `1` odmowa (wypisuje powody; pokaż je userowi albo napraw), `2` błędne wejście.
+`{sdlc_state} show` zwraca statusy, `next_stage` i liczbę wpisów w logu. Początkowe wartości przy
+tworzeniu `{task_dir}` wpisuje `sdlc-context` z szablonu powyżej.
+
 | Pole | Wartości | Kto i kiedy zmienia |
 |---|---|---|
 | `tier` | `unconfirmed` -> `standard` \| `full` \| `trivial` | sdlc-context: zapis potwierdzonej wartości w Gate C; zmiany po utworzeniu katalogu opisuje sekcja 5 |
@@ -103,25 +116,23 @@ zaczyna od tego punktu, nie od nowa.
 
 ### Plan metrics
 
-Operacyjne dane pilotażu (5 przebiegów), nie deklaracja oszczędności. Tokeny i USD tylko z raportu
-hosta, ze źródłem; kosztu nie wnioskujesz z celów tur. Agent nie odczyta `/usage` sam (to komenda
-usera): w Gate C, Gate P i w raporcie końcowym `sdlc-implement` prosi o **opcjonalne** wklejenie
-kosztu z `/usage`; bez odpowiedzi zapisuje `unknown` i nie ponawia prośby.
+Operacyjne dane pilotażu, nie deklaracja oszczędności. Czasu etapów nie mierzymy. Tokeny i
+USD tylko z raportu hosta, ze źródłem; kosztu nie wnioskujesz z celów tur. Agent nie odczyta `/usage`
+sam, a etapy **nie proszą** o jego wklejenie: `tokens_usd` zostaje `unknown`, chyba że user poda
+wartość sam.
 
 | Klucz | Pisze | Wartość |
 |---|---|---|
-| `context_calls` | sdlc-context | liczba wywołań per ID i model, np. `C-1 haiku=1; C-3 haiku=2` |
+| `context_calls` | sdlc-context | liczba wywołań per ID i model, np. `C-1 sonnet=1; C-3 haiku=2` |
 | `context_user_touchpoints` | sdlc-context | liczba interakcji z userem |
-| `context_elapsed` | sdlc-context | czas w minutach albo `unknown` |
 | `plan_calls` | sdlc-plan | jak `context_calls`, dla ID `P-*` |
 | `plan_user_touchpoints` | sdlc-plan | liczba interakcji z userem |
-| `plan_elapsed` | sdlc-plan | czas w minutach albo `unknown` |
 | `lint_findings_first_run` | sdlc-plan | liczba błędów lintu w pierwszym przebiegu |
 | `lint_findings_after_fixes` | sdlc-plan | liczba błędów po naprawach |
 | `r1_findings_not_caught_by_lint` | sdlc-plan | liczba `BLOCKER`/`MAJOR` z R1, których lint nie mógł wykryć |
 | `review_rounds` | sdlc-plan | liczba pełnych review (R1, R2, ewentualnie R3) |
 | `plan_rework_attributed` | user po implementacji | `unknown` do czasu implementacji; liczba tylko z dowodem konkretnego błędu planu |
-| `tokens_usd` | oba etapy | wartość z `/usage` wklejona przez usera (źródło: `/usage`) albo `unknown` |
+| `tokens_usd` | oba etapy | wartość podana przez usera (źródło: `/usage`) albo `unknown`; etapy o nią nie proszą |
 | `model_notes` | oba etapy | odchylenia od modeli z sekcji 6 (np. host bez wyboru modelu) albo `brak` |
 
 ### Drift snapshot
@@ -144,8 +155,11 @@ Format wierszy (ścieżki bezwzględne):
 
 - `head: {repo} = {sha|unknown}` - informacyjnie.
 - `status: {repo} = {clean|N-changed|unknown}` - informacyjnie.
-- `file: {ścieżka} = {sha|MISSING}` - git blob SHA-1 surowych bajtów (jak
-  `git hash-object --no-filters`); plik nieistniejący = `MISSING`.
+- `file: {ścieżka} = {sha|dir:{sha}|MISSING}` - git blob SHA-1 surowych bajtów (jak
+  `git hash-object --no-filters`); katalog = `dir:` + skrót par (ścieżka, blob SHA) jego plików bez
+  ignorowanych przez `.gitignore`, więc dodanie, usunięcie lub zmiana pliku w katalogu to drift;
+  ścieżka nieistniejąca = `MISSING`. Ścieżki wewnątrz `{task_dir}` nie są śledzone (artefakty
+  przebiegu zmieniają się celowo).
 
 Kody wyjścia: `0` brak driftu (lub zapisano), `1` drift, `2` brak lub nieczytelne wejście (STOP).
 
@@ -175,14 +189,15 @@ modułu/warstwy.
 Zmiana tieru po utworzeniu `{task_dir}`:
 
 - Podniesienie (`standard` -> `full`, np. po błędzie lintu `tier`): user potwierdza, wykonawca
-  zapisuje nowy `tier` w `_context.md` i kontynuuje według kolumny `full`.
-- Obniżenie do `trivial`: zapisz `tier: trivial`, doradź implementację bezpośrednią, nie uruchamiaj
+  zapisuje go przez `{sdlc_state} set tier=full` i kontynuuje według kolumny `full`.
+- Obniżenie do `trivial`: `{sdlc_state} set tier=trivial`, doradź implementację bezpośrednią, nie uruchamiaj
   `sdlc-plan`; katalog zostaje (artefaktów nie kasujesz).
 
 ### Triggery ryzyka
 
-Źródło wartości: `sdlc-implement`, Phase 4 ("Risk triggers", "High-risk work"). Przy zmianie
-tamtej listy zaktualizuj tę tabelę.
+To jest **jedyne źródło** triggerów; `sdlc-context`, `sdlc-plan` i `sdlc-implement` odsyłają tutaj
+i nie powtarzają listy. Wysokie ryzyko to wiersze z `tak`: wymusza tier `full`, tryb A/B planu i
+obowiązkowy R2 w `sdlc-implement`. Trigger z `nie` wymaga tylko focused pass.
 
 | Trigger | Wysokie ryzyko (tier `full`, tryb A/B) | Grupa focused pass |
 |---|---|---|
@@ -215,8 +230,8 @@ Każdy trigger uruchamia focused pass; tylko wysokie ryzyko podnosi tier do `ful
 
 | ID | Krok | Typ | Model | Cel tur | Wynik |
 |---|---|---|---|---|---|
-| C-1 | sdlc-context, Krok 1 Discovery | `general-purpose` | Haiku | 20 | `01-context.md` |
-| C-2 | sdlc-context, Krok 2 pogłębienie (tylko na prośbę usera) | `general-purpose` | Haiku | 10 | scalone do `01-context.md` |
+| C-1 | sdlc-context, Krok 1 Discovery | `general-purpose` | Sonnet | 20 | `01-context.md` |
+| C-2 | sdlc-context, Krok 2 pogłębienie (tylko na prośbę usera) | `general-purpose` | Sonnet | 10 | scalone do `01-context.md` |
 | C-3 | sdlc-context, Krok 2 fact-check (opcjonalny) | `Explore` | Haiku | 8 | odpowiedź do 100 słów |
 | P-1 | sdlc-plan, Krok 1 autor | `general-purpose` | Sonnet | 25 | `03-plan.md` |
 | P-2 | sdlc-plan, Krok 2 fixer po lincie (maks. 2) | wznowiony P-1; fallback: nowy `general-purpose` | Sonnet | wg zakresu | poprawiony `03-plan.md` |
@@ -232,8 +247,12 @@ Każdy trigger uruchamia focused pass; tylko wysokie ryzyko podnosi tier do `ful
 | I-5 | sdlc-implement, Phase 6 E2E (gdy `ui: true`) | `general-purpose` wywołujący skill `ui-verify` | dziedziczony | wg checklisty | punch list w `{task_dir}` |
 
 Reviewerem jest zawsze nowe wywołanie, nigdy autor ani wznowiony subagent. `code-reviewer` nie ma
-narzędzi `Edit`/`Write`; prompt i tak zakazuje zapisu (także pamięci), a `04-review-plan.md`
-zapisuje główny wątek `sdlc-plan`.
+narzędzi `Edit`/`Write` ani pamięci trwałej (frontmatter bez `memory`, bo ta nadaje agentowi
+`Read`/`Write`/`Edit`); `04-review-plan.md` zapisuje główny wątek `sdlc-plan`.
+
+C-1 i C-2 pracują na Sonnecie, bo wypełniają tier, triggery ryzyka i flagę UI, czyli ocenę, której
+błąd kosztuje więcej niż tokeny (zasada toolkitu: agent rozumujący nie pracuje na Haiku); Haiku zostaje tam, gdzie wynikiem jest wyszukany fakt
+(C-3, I-1).
 
 **Fixer przez wznowienie (P-2, P-5).** Wznowiony autor ma w kontekście przeczytane pliki i ciepły
 cache promptu (cache subagenta żyje 5 minut), więc poprawka nie powtarza odczytów. Wznów P-1 z
@@ -288,6 +307,10 @@ Ta sama skala i format co w `agents/code-reviewer.md`; nie mapujesz między skal
 - `BLOCKER`/`MAJOR` bez limitu liczby; `MINOR`/`INFO` grupowane, maks. 5, z adnotacją o pominiętych.
 - Każde znalezisko ma dowód (plik/symbol/cytat), skutek i najmniejszą poprawkę; bez któregoś z nich
   główny wątek je odrzuca i zapisuje jako odrzucone.
+- `BLOCKER`/`MAJOR` w każdym review (planu i kodu) ma dodatkowo `Repro`: komenda lub test z zaobserwowanym wynikiem,
+  grep albo prześledzony łańcuch wywołań z cytatami. Bez reprodukcji reviewer zgłasza `UNCLEAR` z
+  opisem sprawdzenia, które rozstrzygnie sprawę; główny wątek `UNCLEAR` rozstrzyga sam tym
+  sprawdzeniem, zanim zleci poprawkę.
 - Statusy punktów: `OPEN`, `RESOLVED`, `ACCEPTED-BY-USER` (tylko `MAJOR`, `MINOR`, `INFO`).
 - `BLOCKER`, którego user nie chce naprawiać, kończy przebieg: plan wraca do zmian albo zadanie jest
   porzucane; nie przechodzi przez Gate P ani przez bramkę review kodu.

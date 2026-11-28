@@ -24,6 +24,8 @@ Plan contract - tables are recognised by their header cells, not by headings
     AC matrix   | AC | Step | Test | E2E |   Test/E2E may be n.d. but not both
 
 Requirements are read from lines that start with an id (- DEC-01: ..., - AC-01: ...).
+Every AC must say how it is checked ("Sprawdzenie: ..." in its block) and no
+[NEEDS CLARIFICATION] marker may remain; with --in-progress both are warnings.
 The manifest must have context_status: accepted, ui: true|false and a Drift snapshot
 with at least one head: and one file: line.
 """
@@ -65,6 +67,8 @@ _REQUIREMENT_DEF = re.compile(
     r"^\s*(?:[-*+]\s+|#{1,6}\s+|\|\s*)?(?:\*\*|`)?\s*((?:DEC|AC)-\d+)\b",
     re.MULTILINE,
 )
+_VERIFY = re.compile(r"(?i)\b(?:sprawdzenie|weryfikacja|verify|verification)\s*:\s*\S")
+_CLARIFICATION = re.compile(r"(?i)\[NEEDS CLARIFICATION")
 _TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 _SNAPSHOT_LINE = re.compile(r"^\s*(?P<kind>head|file)\s*:\s*\S.*=\s*\S+\s*$", re.MULTILINE)
 _STEP_ID = re.compile(r"S\d+")
@@ -180,6 +184,53 @@ def read_requirements(text: str) -> tuple[set[str], set[str]]:
     return {i for i in ids if i.startswith("DEC")}, {i for i in ids if i.startswith("AC")}
 
 
+def _table_header(lines: list[str], row: int) -> list[str]:
+    """Header cells of the table that contains lines[row], lower-cased."""
+    first = row
+    while first > 0 and lines[first - 1].lstrip().startswith("|"):
+        first -= 1
+    return [cell.strip(" `*").lower() for cell in lines[first].strip().strip("|").split("|")]
+
+
+def requirement_problems(text: str) -> list[str]:
+    """Open clarifications and acceptance criteria that do not say how to check them.
+
+    An AC block runs from its line to the next requirement id or heading (a heading-style
+    AC keeps the lines under its own heading). In a table, the AC row needs a non-empty
+    cell under a column named Sprawdzenie.
+    """
+    problems = []
+    if _CLARIFICATION.search(text):
+        problems.append("02-requirements.md still has a [NEEDS CLARIFICATION] marker; ask the user")
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        match = _REQUIREMENT_DEF.match(line)
+        if not match or not match[1].startswith("AC"):
+            continue
+        if line.lstrip().startswith("|"):
+            header = _table_header(lines, index)
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            column = next((i for i, name in enumerate(header) if name.startswith("sprawdzenie")), None)
+            ok = column is not None and column < len(cells) and cells[column] not in EMPTY_CELLS
+            ok = ok or bool(_VERIFY.search(line))
+        else:
+            block = [line]
+            for follower in lines[index + 1 :]:
+                if _REQUIREMENT_DEF.match(follower) or follower.lstrip().startswith("#"):
+                    break
+                block.append(follower)
+            ok = bool(_VERIFY.search("\n".join(block)))
+        if not ok:
+            problems.append(f"{match[1]} has no 'Sprawdzenie:' (the observation that proves it)")
+    return problems
+
+
+def check_requirements(report: Report, text: str, in_progress: bool) -> None:
+    """Legacy runs already in implementation get warnings; new plans get errors."""
+    for problem in requirement_problems(text):
+        report.add("warning" if in_progress else "error", "requirements", problem)
+
+
 def symbol_name(symbol: str) -> str | None:
     """Last identifier before any parameter list: `A.run(self)` -> `run`."""
     names = re.findall(r"[A-Za-z_$][\w$]*", symbol.split("(", 1)[0])
@@ -235,6 +286,10 @@ def check_snapshot(report: Report, context_text: str) -> None:
 def _check_path_state(
     report: Report, raw: str, path: Path, action: str, line: int, in_progress: bool = False
 ) -> None:
+    if path.is_dir():
+        # One directory row hides how many files change and slips past the tier file limit.
+        report.add("error", "file-map", f"lists a directory: {raw}; list each file instead", line)
+        return
     if action == "NEW":
         if path.exists():
             severity = "warning" if in_progress else "error"
@@ -470,11 +525,13 @@ def lint(
 ) -> Report:
     context_text = _read(task_dir / "_context.md")
     manifest = read_manifest(context_text)
-    decs, acs = read_requirements(_read(task_dir / "02-requirements.md"))
+    requirements = _read(task_dir / "02-requirements.md")
+    decs, acs = read_requirements(requirements)
     plan = _read(task_dir / "03-plan.md")
     root = repo_root or Path(manifest.get("repo_root") or Path.cwd())
 
     report = Report()
+    check_requirements(report, requirements, in_progress)
     lines = visible_lines(plan)
     tables = parse_tables(lines)
     tier = check_manifest(report, manifest, tier)

@@ -161,10 +161,92 @@ class TestExtend(DriftCase):
         self.assertEqual(1, len(result.drift))
         self.assertEqual(before, self.context())
 
+    def test_task_dir_artifacts_are_not_tracked(self) -> None:
+        own = self.task / "05-report.md"
+        text = CONTEXT_MAP.format(root=self.repo) + f"| {own} | raport | impl |\n"
+        (self.task / "01-context.md").write_text(text, encoding="utf-8")
+        tracked = drift_check.tracked_files(self.task, self.repo)
+        self.assertNotIn(own.resolve(), tracked)
+        self.assertIn(self.service.resolve(), tracked)
+
     def test_interface_table_paths_are_not_tracked(self) -> None:
         (self.task / "03-plan.md").write_text(PLAN_MAP, encoding="utf-8")
         tracked = drift_check.tracked_files(self.task, self.repo)
         self.assertNotIn((self.repo / "src" / "other.py").resolve(), tracked)
+
+
+DIR_MAP = """# Kontekst: demo
+## Mapa plików
+| Ścieżka (bezwzględna) | Rola w zadaniu | Etap |
+|---|---|---|
+| {root}/src | moduł | impl |
+"""
+
+
+class TestDirectories(DriftCase):
+    """A directory in a file map must be tracked by its content, not recorded as MISSING."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        (self.task / "01-context.md").write_text(DIR_MAP.format(root=self.repo), encoding="utf-8")
+
+    def recorded_value(self) -> str:
+        line = next(line for line in self.context().splitlines() if line.startswith("file:"))
+        return line.rsplit("=", 1)[1].strip()
+
+    def test_directory_is_recorded_by_content(self) -> None:
+        self.run_mode("snapshot")
+        value = self.recorded_value()
+        self.assertTrue(value.startswith("dir:"), value)
+
+    def test_unchanged_directory_has_no_drift(self) -> None:
+        self.run_mode("snapshot")
+        self.assertEqual([], self.run_mode("check").drift)
+
+    def test_changed_file_inside_directory_is_drift(self) -> None:
+        self.run_mode("snapshot")
+        self.service.write_text("class Service:\n    changed = True\n", encoding="utf-8")
+        self.assertEqual(1, len(self.run_mode("check").drift))
+
+    def test_added_file_inside_directory_is_drift(self) -> None:
+        self.run_mode("snapshot")
+        (self.repo / "src" / "new.py").write_text("x = 1\n", encoding="utf-8")
+        self.assertEqual(1, len(self.run_mode("check").drift))
+
+    def test_deleted_directory_is_drift(self) -> None:
+        self.run_mode("snapshot")
+        self.service.unlink()
+        (self.repo / "src").rmdir()
+        self.assertEqual(drift_check.MISSING, self.run_mode("check").drift[0]["current"])
+
+    def test_cache_directories_are_ignored(self) -> None:
+        self.run_mode("snapshot")
+        cache = self.repo / "src" / "__pycache__"
+        cache.mkdir()
+        (cache / "service.cpython-314.pyc").write_bytes(b"\x00")
+        self.assertEqual([], self.run_mode("check").drift)
+
+    def test_git_work_tree_respects_gitignore(self) -> None:
+        git = ["git", "-C", str(self.repo)]
+        if subprocess.run([*git, "init", "-q"], capture_output=True, check=False).returncode != 0:
+            self.skipTest("git unavailable")
+        (self.repo / ".gitignore").write_text("*.log\n", encoding="utf-8")
+        self.run_mode("snapshot")
+        (self.repo / "src" / "debug.log").write_text("noise\n", encoding="utf-8")
+        self.assertEqual([], self.run_mode("check").drift)
+        (self.repo / "src" / "new.py").write_text("x = 1\n", encoding="utf-8")
+        self.assertEqual(1, len(self.run_mode("check").drift))
+
+    def test_legacy_missing_for_existing_directory_is_info_not_drift(self) -> None:
+        path = (self.repo / "src").resolve()
+        text = self.context().replace(
+            "<!-- Gate C writes head:, status:, file: lines here -->",
+            f"file: {path} = MISSING",
+        )
+        (self.task / "_context.md").write_text(text, encoding="utf-8")
+        result = self.run_mode("check")
+        self.assertEqual([], result.drift)
+        self.assertTrue(any("re-run snapshot" in line for line in result.info), result.info)
 
 
 class TestCommandLine(DriftCase):

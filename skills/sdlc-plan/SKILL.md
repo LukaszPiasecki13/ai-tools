@@ -68,7 +68,9 @@ odnotowuje je w `Historia` jako odrzucone.
    - `implementation_status: in-progress`, `blocked` (bez `plan_status: draft`) lub `completed`:
      STOP, plan jest w realizacji.
    - `plan_status: accepted`: STOP, wskaż `sdlc-implement`; zmiany planu tylko na jawną decyzję usera
-     (wtedy ustaw `plan_status: draft`).
+     i tylko przy `implementation_status: deferred`:
+     `{sdlc_state} set plan_status=draft implementation_status=not-started --reason "..."`
+     (jedno wywołanie; samo `plan_status=draft` skrypt odrzuca).
    - `plan_status: draft` i istnieje `03-plan.md` (wznowienie): nie pisz planu od nowa; zacznij od
      Kroku 2 (lint), a Krok 3 wykonaj ponownie na bieżącej wersji planu. `04-review-plan.md` zostaje,
      nowa runda dopisuje się do `Historia`.
@@ -93,7 +95,7 @@ Kolumna `Bramka` w `Kroki` i komendy w `Testy` pochodzą z sekcji `Komendy weryf
 sekcji = w planie `brak` i punkt w `Otwarte punkty`. Każdy test wskazany w macierzy `AC` ma wiersz w
 tabeli `Testy` (lint to sprawdza).
 
-Po zapisaniu `03-plan.md` główny wątek ustawia w `_context.md` `plan_status: draft`.
+Po zapisaniu `03-plan.md` główny wątek wywołuje `{sdlc_state} set plan_status=draft`.
 
 Jeśli `ui: true`, ostatnim krokiem planu jest checklista E2E dla `ui-verify`; w przeciwnym razie
 plan ma `E2E: n.d.`.
@@ -126,7 +128,8 @@ python "${CLAUDE_SKILL_DIR}/scripts/plan_lint.py" "{task_dir}" --format json
 Kody wyjścia: `0` brak błędów, `1` są błędy, `2` brak lub nieczytelny artefakt wejściowy (STOP,
 pokaż komunikat userowi).
 
-Lint sprawdza: ścieżki z mapy plików (`MODIFY`/`DELETE` istnieją, `NEW` nie istnieje), obecność
+Lint sprawdza: wymagania (każdy `AC` ma `Sprawdzenie:`, brak `[NEEDS CLARIFICATION]`), ścieżki z
+mapy plików (pliki, nie katalogi; `MODIFY`/`DELETE` istnieją, `NEW` nie istnieje), obecność
 symboli z tabeli interfejsów we wskazanych plikach, pełne macierze `DEC`/`AC` -> krok -> test/E2E w
 obu kierunkach (bez duplikatów, zgodne z kolumnami `DEC`/`AC` tabeli `Kroki`), nazwy testów z
 macierzy `AC` względem tabeli `Testy`, brak numerów linii, pola manifestu (`context_status:
@@ -140,7 +143,7 @@ bezwzględnych).
   sekcja 6) z wklejonym wyjściem lintu i zakresem ograniczonym do wskazanych fragmentów, potem
   ponowny lint. To nie jest runda review. Po dwóch nieudanych naprawach STOP i pokaż userowi wynik.
 - **Błąd w obszarze `tier`** (liczba plików ponad limit `standard`): zapytaj usera, czy podnieść
-  tier do `full` (zasady: contract, sekcja 5), zapisz decyzję w `_context.md`.
+  tier do `full` (zasady: contract, sekcja 5), zapisz decyzję: `{sdlc_state} set tier=full`.
 - **Ostrzeżenia** nie blokują; przekaż je reviewerowi.
 
 Review LLM startuje dopiero po lincie bez błędów. Jedyny wyjątek: sekcja A w trybie A/B (opis
@@ -150,8 +153,10 @@ wyżej).
 
 Review obejmuje wywołania `P-3` (R1), `P-4` (focused pass), `P-5` (fixer) i `P-6` (R2); typ, model
 i cele tur: contract, sekcja 6. Reviewerem jest zawsze `code-reviewer` (Sonnet) w obu tierach,
-uruchamiany z promptem do review **planu**: brak kodu do oceny, nie zapisuje niczego (także pamięci),
-zwraca znaleziska w skali z contract, sekcja 8.
+uruchamiany z promptem do review **planu**: brak kodu do oceny, nie zapisuje niczego, zwraca
+znaleziska w skali z contract, sekcja 8. Znalezisko `UNCLEAR` (reviewer nie ma dowodu) główny wątek
+rozstrzyga wskazanym sprawdzeniem przed konsolidacją: staje się znaleziskiem z dowodem albo trafia do
+`Historia` jako odrzucone.
 
 **Zakres R1:** `03-plan.md`, `02-requirements.md`, `01-context.md`, `_context.md`, wynik lintu,
 pliki z mapy planu, cytowane ADR. R1 sprawdza **tylko to, czego lint nie widzi**:
@@ -212,21 +217,18 @@ każdy `BLOCKER` był `RESOLVED`, a każdy `MAJOR` był `RESOLVED` albo `ACCEPTE
 
 | Opcja | Skutek |
 |---|---|
-| 1. Zaakceptuj i implementuj teraz | `plan_status: accepted`, `implementation_status: deferred`, uzupełnij metryki. Zaproponuj `/clear`; jeśli user odmówi, uruchom `sdlc-implement {task_dir}/03-plan.md` w tej samej sesji |
-| 2. Zaakceptuj i odłóż | te same statusy i metryki; podaj ścieżkę planu i komendę `sdlc-implement` |
-| 3. Wróć do zmian | `plan_status: draft`, zapisz, co poprawić w `Historia`, wróć do Kroku 1 (tylko wskazane fragmenty), potem Kroki 2 i 3 |
+| 1. Zaakceptuj i implementuj teraz | `{sdlc_state} set plan_status=accepted implementation_status=deferred`, uzupełnij metryki. Zaproponuj `/clear`; jeśli user odmówi, uruchom `sdlc-implement {task_dir}/03-plan.md` w tej samej sesji |
+| 2. Zaakceptuj i odłóż | to samo wywołanie i metryki; podaj ścieżkę planu i komendę `sdlc-implement` |
+| 3. Wróć do zmian | zapisz, co poprawić w `Historia` (`plan_status` zostaje `draft`), wróć do Kroku 1 (tylko wskazane fragmenty), potem Kroki 2 i 3 |
 
+Skrypt sam sprawdza lint, `werdykt: PASS` i brak otwartych `BLOCKER`/`MAJOR`; odmowa (kod `1`) to
+brak dowodu, który trzeba uzupełnić, a nie przeszkoda do obejścia ręczną edycją. W poprawce
+wysokiego ryzyka (`implementation_status: blocked`) wywołaj tylko `set plan_status=accepted`.
 `implementation_status: deferred` jest celowe także w opcji 1: przejście na `in-progress` należy do
-`sdlc-implement`. Nie oznaczaj planu jako zaakceptowanego przed jawną zgodą.
+`sdlc-implement`. Nie wywołuj `set ... accepted` przed jawną zgodą.
 
 ## Metryki
 
 Uzupełnij `Plan metrics` w `_context.md` kluczami `plan_*`, `lint_*`, `r1_*`, `review_*`,
-`tokens_usd` i `model_notes` z tabeli w contract, sekcja 4. Wartości, których nie znasz, zapisz jako
-`unknown`.
-
-- Tokeny i USD tylko z `/usage` wklejonego przez usera: w Gate P poproś o to raz, opcjonalnie
-  (contract, sekcja 4); brak odpowiedzi = `unknown`.
-- Kosztu nie wnioskuj z celów tur.
-- Po pięciu naturalnych przebiegach porównaj tiery i rozmiar zadań.
-- Nie deklaruj oszczędności bez porównywalnych danych i nie uruchamiaj zadań wyłącznie dla benchmarku.
+`tokens_usd` i `model_notes` z tabeli w contract, sekcja 4; nieznane wartości to `unknown`
+(także `tokens_usd`: nie proś o `/usage`, nie wnioskuj kosztu z celów tur).

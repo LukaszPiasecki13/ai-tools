@@ -15,12 +15,17 @@ Only plans produced by `sdlc-context` -> `sdlc-plan` are supported; other layout
 (Phase 0, step 1).
 
 Paths used below: `{drift_check}` = `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/drift_check.py`,
-`{plan_lint}` = `${CLAUDE_SKILL_DIR}/../sdlc-plan/scripts/plan_lint.py`.
+`{sdlc_state}` = `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/sdlc_state.py`,
+`{plan_lint}` = `${CLAUDE_SKILL_DIR}/../sdlc-plan/scripts/plan_lint.py`,
+`{test_guard}` = `${CLAUDE_SKILL_DIR}/scripts/test_guard.py`,
+`{hygiene_check}` = `${CLAUDE_SKILL_DIR}/scripts/hygiene_check.py`.
+Every status change in `_context.md` goes through `python "{sdlc_state}" "{task_dir}" set KEY=VALUE
+[--reason TEXT]`; a refusal (exit `1`) lists what is missing and is never worked around by editing
+the file.
 
 ## Non-negotiable rules
 
-1. **Validate before acting.** Accepted status, complete review evidence and no unresolved
-   `BLOCKER` (Phase 0). A `BLOCKER` can never be accepted by the user (contract, section 8).
+1. **Validate before acting** (Phase 0). A `BLOCKER` can never be accepted by the user (contract, section 8).
 2. **The plan is a contract, not gospel.** The repo may have drifted. Verify paths, signatures and
    decisions against current files; optional snippets are guidance, never authority over current
    code.
@@ -28,19 +33,23 @@ Paths used below: `{drift_check}` = `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/dri
    question tool (`AskUserQuestion` in Claude Code), then amend the plan through Phase 2a
    (mini-Gate P). Never edit accepted `02-requirements.md`/`03-plan.md` outside Phase 2a.
 4. **Context hygiene.** The main thread holds the plan and target files. Reviews, the drift
-   follow-up and E2E run in fresh subagents. Pass paths and evidence pointers; never paste plan code,
-   diffs or target file contents into subagent prompts.
+   follow-up and E2E run in fresh subagents that receive paths, never pasted plan code, diffs or
+   file contents. Keep only findings, matrices and concise evidence in the report.
 5. **Reuse the producer's facts.** `01-context.md` already holds the ADR index, conventions and
    `Komendy weryfikacji`. Re-check only cited symbols, target paths and ADRs that changed; do not
    re-explore the repository.
-6. **Deterministic checks before LLM review.** Tests, formatter, lint and typecheck are green
-   (Phase 3) before any reviewer starts. A reviewer never spends tokens on what a tool can report.
+6. **Deterministic checks before LLM review** (Phase 3): a reviewer never spends tokens on what a
+   tool can report. "Green" means no failure beyond the test baseline recorded before the first
+   edit (Phase 0 step 11); an earlier failure is reported, never counted as the task's result and
+   never hidden by it.
 7. **Evidence-first review gate.** Fresh, read-only `code-reviewer` contexts. R1 for every task, a
    focused risk pass alongside R1 when triggered. Fresh full-scope R2 after any `BLOCKER`/`MAJOR`
    fix and always for high-risk work (Phase 4); skip it only for an ordinary R1 with no
-   `BLOCKER`/`MAJOR` and no code changes. The implementer fixes only unambiguous `BLOCKER`/`MAJOR`.
-   Full-scope reviews are capped at R1 plus one R2 for the whole run, including edits after the
-   gate; more needs explicit user approval. Never start R3 silently.
+   `BLOCKER`/`MAJOR` and no code changes. The implementer fixes only unambiguous `BLOCKER`/`MAJOR`
+   that carry a reproduction (contract, section 8); an `UNCLEAR` is settled by running the check
+   the reviewer names, before any fix. Full-scope reviews are capped at R1 plus one R2 for the
+   whole run, including edits after the gate; more needs explicit user approval. Never start R3
+   silently and never fall back to self-review.
 8. **Portable commands only.** Run commands from `Komendy weryfikacji` and the plan's `Bramka`
    column, or from repo instructions, CI and manifests with a recorded source. Never assume a
    language, framework, path layout or test tool.
@@ -51,20 +60,16 @@ Paths used below: `{drift_check}` = `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/dri
     entries for their own sake.
 11. **`Accepted` ADRs bind the implementation.** Code that contradicts one is a rule-3 STOP, not
     something to adapt around silently.
-12. **"Good code" checklist** applies only when the repository has no more specific standard: SOLID,
-    small single-responsibility functions, DI over hardcoded dependencies, DRY, no dead code/unused
-    imports, clear naming. Report violations only when they create concrete maintainability risk.
-13. **Repo files carry no process artifacts.** The run's bookkeeping stays in `{task_dir}` (ledger,
-    review report, `Historia`); it never leaks into code comments, test names or comments,
-    documentation or ADR bodies. Forbidden there: `DEC-NN`/`AC-NN`, plan step IDs (`S0`, `S13`),
-    review finding IDs (`F-6`, `S-01`, `RV-12`), the slug/run id, references to `{task_dir}` or the
-    plan, phrases such as "user decision", "approved", "per plan", "pending approval", and dates of
-    the work session ("verified 2026-11-07"; git history has them). Write the fact, not the story of
-    how it was reached: a comment says why the code is the way it is, a doc describes the current
-    state. A date stays only when it is data (certificate validity, `last_reviewed` metadata).
-    Allowed: identifiers the repo itself defines and tracks (ADR-NNNN, BDR-NNNN, ticket keys it
-    uses). Enforced three times: at write time (Phase 2), by R1 (Phase 4) and by the sweep in
-    Phase 6.
+12. **"Good code" checklist** (SOLID, small functions, DI, DRY, no dead code) only when the repository
+    has no more specific standard; report violations only for concrete maintainability risk.
+13. **Repo files carry no process artifacts.** The run's bookkeeping stays in `{task_dir}`; it never
+    leaks into code comments, test names, documentation or ADR bodies. Forbidden there: `DEC-NN`/
+    `AC-NN`, plan step and finding IDs (`S13`, `F-6`, `RV-12`), the slug/run id, references to
+    `{task_dir}` or the plan, narration such as "user decision", "per plan", "pending approval", and
+    dates of the work session. Write the fact, not the story of how it was reached. A date stays only
+    when it is data (certificate validity, `last_reviewed`); identifiers the repo itself tracks
+    (ADR-NNNN, BDR-NNNN, ticket keys) are allowed. Enforced at write time (Phase 2) and by the
+    `hygiene_check` sweep (Phase 6).
 
 ---
 
@@ -73,10 +78,8 @@ Paths used below: `{drift_check}` = `${CLAUDE_SKILL_DIR}/../sdlc-run/scripts/dri
 Claude Code is primary: `Glob`/`Read` for discovery, `Edit`/`Write` for files, `Agent` for fresh
 subagents with the exact `subagent_type`, `AskUserQuestion` for decisions.
 
-Every question to the user must be self-contained (contract, section 7, rule 8): the user may see
-only the question dialog, so put the **problem** (the finding's content, not just `F-6`/`R2`/`MAJOR`),
-its **consequence**, the **options** with consequences, and a **recommendation** (first option,
-marked `(Recommended)`) inside the `question` field itself, never only in text before the call.
+Every question to the user is self-contained (contract, section 7, rule 8), written into the
+`question` field itself.
 
 - **Model.** Run the main thread on Sonnet (`/model sonnet`); use Opus only when the user chooses
   it. Effort `medium` or higher: at `low`, Sonnet more often reports a change as done without
@@ -86,7 +89,7 @@ marked `(Recommended)`) inside the `question` field itself, never only in text b
   the limitation and rely on the accepted artifacts.
 - **Copilot mirror** (secondary): use `runSubagent` with the exact custom-agent name and the host's
   native file/question tools.
-- If a required subagent fails or returns incomplete output, set `implementation_status: blocked`,
+- If a required subagent fails or returns incomplete output, run `{sdlc_state} set implementation_status=blocked --reason "<why>"`,
   record the reason in the ledger and ask; never fall back to self-review.
 
 ---
@@ -120,7 +123,7 @@ marked `(Recommended)`) inside the `question` field itself, never only in text b
    | `not-started` | any | STOP: the plan was never accepted through Gate P |
    | `deferred` | none | new run: continue with step 5 |
    | `deferred` or `in-progress` | exists | ask whether to resume; on approval keep its baseline and report, continue from the phase recorded in it |
-   | `blocked` | exists | show the recorded reason; if it was a high-risk amendment, require `plan_status: accepted` again (Gate P done, which counts as the user's confirmation); otherwise ask for the decision; then set `in-progress` and continue from the phase recorded in the ledger |
+   | `blocked` | exists | show the recorded reason; if it was a high-risk amendment, require `plan_status: accepted` again (Gate P done, which counts as the user's confirmation); otherwise ask for the decision; then `set implementation_status=in-progress --reason "<decision>"` and continue from the phase recorded in the ledger |
    | `in-progress` or `blocked` | none | STOP: state without evidence |
    | `completed` | any | STOP: ask before any duplicate implementation |
 
@@ -167,6 +170,14 @@ Blocked reason: none
     fails, STOP. If a planned target path is already modified or untracked at baseline, STOP and ask
     rather than mixing changes. Leave unrelated baseline changes untouched and exclude them from
     review.
+11. **Test baseline.** Before the first edit, run the unit and integration commands of the touched
+    modules (ledger `Commands`) and pipe the ids of failing tests (one per line) to
+    `python "{test_guard}" "{task_dir}" baseline`. Record the command, pass/fail counts and the
+    failing ids in the ledger section `Baseline`. No failing tests: run the command with empty input (`< /dev/null`) and record "none". One task
+    directory holds one baseline; with several repos, copy each repo's failing list into the ledger
+    before recording the next (a second `baseline` is refused without `--force`).
+    If the command cannot run before the change (missing database, service), record why and ask
+    the user how to establish the baseline; do not skip it silently.
 
 ---
 
@@ -193,7 +204,7 @@ section `Pre-flight drift found`.
 
 ## Phase 2 — Tests first, then code
 
-Before the first write, set `implementation_status: in-progress` in `_context.md`. Re-check the
+Before the first write, run `{sdlc_state} set implementation_status=in-progress`. Re-check the
 baseline before each write; never overwrite a path that was already changed at baseline.
 
 1. **Tests first (default).** For every `AC` whose plan `Testy` row is a unit or integration test,
@@ -202,8 +213,10 @@ baseline before each write; never overwrite a path that was already changed at b
    section `Tests-first`.
    - Exceptions, each with a recorded reason: UI/E2E-only `AC`, migrations/schema whose test needs
      the migrated database, a repository without a test framework, config/docs-only changes.
-   - After the red run, change a test only when the test itself is wrong, and record why; R1 checks
-     these records.
+   - Freeze the tests right after their red run: `python "{test_guard}" "{task_dir}" snapshot
+     <test files or dirs>`. After the red run, change a test only when the test itself is wrong:
+     `test_guard accept <file> --reason "<why the test was wrong>"` records the new hash and the
+     reason. A test edited, weakened or deleted without `accept` fails the Phase 3 gate.
 2. **Code, step by step.** Implement the plan's `Kroki` in order. After each step run its `Bramka`
    and keep it green before the next step. Trace each change to its `DEC`/`AC` in the ledger
    (`Files written`), never in repo files (rule 13); do not add comments that merely repeat the plan
@@ -217,8 +230,9 @@ Update the ledger sections `Files written` and `Tests-first` as you go.
 
 Use when rule 3 or Phase 1 surfaces a genuine new decision.
 
-1. STOP. Set `implementation_status: blocked`, write `Blocked reason` in the ledger, and ask the user
-   with the repo fact, your recommendation and the consequence of the alternative.
+1. STOP. `{sdlc_state} set implementation_status=blocked --reason "<the question>"`, write
+   `Blocked reason` in the ledger, and ask the user with the repo fact, your recommendation and the
+   consequence of the alternative.
 2. After the decision, write it down: append the next free `DEC-NN` (and `AC-NN` if needed) to
    `02-requirements.md` and update the affected rows of `03-plan.md` (file map, steps, matrices,
    tests).
@@ -230,12 +244,12 @@ Use when rule 3 or Phase 1 surfaces a genuine new decision.
    result) and record it in the ledger section `Amendments`, with the phase to resume from.
 6. Close the amendment by risk (high-risk triggers: contract, section 5):
    - **Not high-risk (mini-Gate P):** show the user the changed `DEC`/`AC`/steps and ask for
-     confirmation. After it, set `implementation_status: in-progress` and continue from the recorded
-     phase. `plan_status` stays `accepted`.
-   - **High-risk:** set `plan_status: draft`, keep `implementation_status: blocked`, and hand over to
-     `sdlc-plan {task_dir}`, which reviews the amended plan and repeats Gate P. Stop here. On
-     resume (Phase 0 step 4, `blocked` row) Gate P counts as the confirmation: set `in-progress` and
-     continue from the recorded phase.
+     confirmation. After it, `{sdlc_state} set implementation_status=in-progress --reason "..."` and
+     continue from the recorded phase. `plan_status` stays `accepted`.
+   - **High-risk:** `{sdlc_state} set plan_status=draft`, keep `implementation_status: blocked`, and
+     hand over to `sdlc-plan {task_dir}`, which reviews the amended plan and repeats Gate P. Stop
+     here. On resume (Phase 0 step 4, `blocked` row) Gate P counts as the confirmation: set
+     `in-progress` and continue from the recorded phase.
 
 ---
 
@@ -250,9 +264,17 @@ Run on the full task delta, with the ledger commands, before any reviewer starts
    touched packages.
 3. Fix failures directly and re-run until green. Never claim green from a partial run; never defer
    a tool failure to a review round.
+4. **Test guard.** `python "{test_guard}" "{task_dir}" check`: exit `1` lists tests changed or
+   deleted since their red run without a recorded reason. Restore the test, or, when the test was
+   wrong, `accept` it with the reason; then re-run step 2.
+5. **Baseline comparison.** Pipe the ids of the tests still failing to
+   `python "{test_guard}" "{task_dir}" compare`: exit `1` means a failure that is new since the
+   baseline, which is yours to fix. Failures listed as pre-existing stay out of the task, but go in
+   the ledger and in the final report as "failing before the change"; the run is never described as
+   "all green" while any remain.
 
 Record exact commands and results (pass/fail counts) in the ledger section `Deterministic checks`;
-R1 receives this summary.
+R1 receives this summary together with the output of `test_guard check` (the recorded changes).
 
 ---
 
@@ -267,19 +289,19 @@ finding, the orchestrator does not look it up elsewhere.
 
 Run a fresh, read-only `code-reviewer` subagent (contract, section 6, `I-2`). R1 reviews the full
 task delta against the accepted plan, every `AC`/`DEC`, test adequacy, relevant contracts and ADRs,
-and checks that every test changed after its red run has a recorded reason. It also reports process
-artifacts in repo files (rule 13) as `MINOR`, citing file and line. Return an `AC`/`DEC`
+and judges whether each reason `test_guard` recorded for a changed test is sound. Process artifacts
+in repo files (rule 13) are the `hygiene_check` sweep's job (Phase 6), not the reviewer's. Return an `AC`/`DEC`
 coverage matrix (`satisfied` / `gap` / `unclear` / `N/A` with evidence or reason); every `gap` is a
 finding. Findings use the scale in contract, section 8. Do not edit files.
 
-**Risk triggers (single source; the trigger table in [contract.md](../sdlc-run/contract.md) mirrors this list, so update both).** Before R1, trigger a focused pass when the delta touches security boundaries (auth, tenant/sensitive-data isolation, untrusted input/injection, secrets/tokens/crypto, dependencies with known vulnerability or supply-chain risk) or architecture boundaries (public contracts, migrations/schema, new modules/layers, cross-repo integration, Accepted ADRs). Run one fresh `code-reviewer` subagent (`I-3`) with only the triggered focus, in parallel with R1; for security triggers, instruct it to apply `security-checklist` and the `security-scan` finding format. Deduplicate findings by root cause; retain the highest severity.
+**Risk triggers.** The trigger table in [contract.md](../sdlc-run/contract.md), section 5, is the only list; do not restate it here. Before R1, run a focused pass when the delta touches any trigger there: one fresh `code-reviewer` subagent (`I-3`) with only the triggered focus, in parallel with R1; for the security group, instruct it to apply `security-checklist` and the `security-scan` finding format. Deduplicate findings by root cause; retain the highest severity.
 
-**High-risk work** (mandatory R2) is the narrower subset: security boundaries, auth, migrations/schema, or public-contract changes. Other triggers alone (new module/layer, cross-repo integration, Accepted ADR) require the focused pass but not R2 unless a BLOCKER/MAJOR was fixed.
+**High-risk work** (mandatory R2) is the trigger rows marked `tak` in that table. The other triggers require the focused pass but not R2 unless a BLOCKER/MAJOR was fixed.
 
-Reviewers must not write anywhere in the working tree, including project-memory files; instruct them to return durable conventions in the report and let the orchestrator decide whether to record them.
+`code-reviewer` has no write tools and no memory; its report returns durable conventions and the orchestrator decides whether to record them. Tell it that a BLOCKER/MAJOR needs a `Repro` (contract, section 8).
 
-If R1 or a triggered focused pass fails or cannot cover its required scope, set
-`implementation_status: blocked` with the reason and ask; do not proceed on a partial review.
+If R1 or a triggered focused pass fails or cannot cover its required scope, run
+`{sdlc_state} set implementation_status=blocked --reason "<why>"` and ask; do not proceed on a partial review.
 
 ### Resolve R1 findings before R2
 
@@ -305,21 +327,24 @@ does not edit files. Update the report and ledger with its matrix and findings.
 R2 also checks relevant architecture docs and ADRs for genuine discrepancies, returning `DOC UPDATE CANDIDATES` or `none`; it must not edit docs.
 
 If R2 finds a `BLOCKER`/`MAJOR`, a required `AC`/`DEC` remains `unclear`, or R2 is
-`LIMITED`/incomplete: set `implementation_status: blocked` with the reason, stop before Phase 6 and
-ask via `AskUserQuestion`. Do not self-review as fallback or open R3 without explicit user approval.
-Options: fix manually, authorize one additional bounded cycle, or accept a `MAJOR` as documented
+`LIMITED`/incomplete: `{sdlc_state} set implementation_status=blocked --reason "<why>"`, stop before Phase 6 and
+ask via `AskUserQuestion` (rule 7: no R3, no self-review). Options: fix manually, authorize one additional bounded cycle, or accept a `MAJOR` as documented
 risk (a `BLOCKER` can never be accepted; contract, section 8). Proceed only when the gate is clear.
 
 ---
 
 ## Phase 6 — Final confirmation and E2E
 
-1. **Hygiene sweep (rule 13).** Search every added or changed file of the task delta (excluding
-   baseline paths) for process artifacts: the plan's `DEC-`/`AC-` ids, its step ids, review finding
-   ids, the slug and run id, `{task_dir}` paths, the phrases listed in rule 13, and session dates.
-   Remove them or rewrite the line as a plain fact. Edits that only touch comments, docs or ADR
-   text do not count as code edits for step 3 and do not reopen review, but step 2 still applies.
-   Record the sweep result in the ledger.
+1. **Hygiene sweep (rule 13).** Run `python "{hygiene_check}" "{task_dir}" <every added or changed
+   file of the task delta, excluding baseline paths>`. Each hit is a candidate: remove it or
+   rewrite the line as a plain fact, unless it is an identifier the repo itself tracks or data
+   (a certificate date). Re-run until it reports `0 hit(s)` or every remaining hit is justified in
+   the ledger. The script covers ids, run identity, `{task_dir}` paths, process phrases and session
+   dates; you still read the changed comments and docs for narration it cannot match. Edits that
+   only touch comments, docs or ADR text do not count as code edits for step 3 and do not reopen
+   review, but step 2 still applies. A sweep edit inside a frozen test file needs
+   `test_guard accept <file> --reason "process-artifact cleanup"`, or Phase 3 will flag it. Record
+   the sweep result in the ledger.
 2. **Final deterministic run.** If any code or test changed after the last full Phase 3 run (the
    sweep included), re-run Phase 3 once over the whole delta; otherwise the last Phase 3 results are
    final (say so in the ledger).
@@ -335,8 +360,8 @@ risk (a `BLOCKER` can never be accepted; contract, section 8). Proceed only when
      App: URL, start command and login from the `app` row of `{task_dir}/01-context.md`. Write the
      punch list to `{task_dir}/sdlc-implement-{plan_key}-e2e.md`. Return at most 150 words: verdict
      per checklist item and console errors."
-   - If the subagent, the skill or browser tooling is unavailable, set `implementation_status:
-     blocked`, report that E2E could not be executed and do not mark any dependent `AC` as
+   - If the subagent, the skill or browser tooling is unavailable, `{sdlc_state} set
+     implementation_status=blocked --reason "E2E not executable"`, report that E2E could not be executed and do not mark any dependent `AC` as
      `satisfied`. Link the punch list in `{review_report}`.
 
 Record pass/fail counts in the ledger.
@@ -356,31 +381,25 @@ If found: edit only the specific section, keep the edit scoped (~200 words), and
 1. Treat `{review_report}` as the canonical review record. Include the baseline, R1/R2 `AC`/`DEC`
    matrices, risk-pass trigger or skip reason, findings and their confirmed/rejected/duplicate/fixed
    status, tests-first records, deterministic check commands/results, amendments, verdict and
-   limitations. Append actual calls/models, touchpoints, duration, review/rework counts and
-   `tokens_usd` to a separate `Implementation metrics` section in `_context.md`; do not modify
-   `Plan metrics`. For `tokens_usd`, ask once, optionally, for the cost from `/usage`; no answer =
-   `unknown` (contract, section 4).
-2. On successful completion, set `implementation_status: completed`. Keep the state ledger short and
-   link to the review report.
+   limitations, and the tests failing before the change. Append actual calls/models, touchpoints,
+   and review/rework counts to a separate `Implementation metrics` section in `_context.md`; do not
+   modify `Plan metrics`. Leave `tokens_usd` as `unknown` unless the user volunteered it; do not
+   ask for `/usage` (contract, section 4).
+2. On successful completion, `{sdlc_state} set implementation_status=completed`. Keep the state
+   ledger short and link to the review report.
 3. If a memory integration is configured, append verified reusable conventions/test commands only. Otherwise record that memory was unavailable; do not claim a memory update.
 4. Final message to the user, in Polish, no filler:
    - table `runda | reviewer | BLOCKER/MAJOR | rozwiązanie`
    - `AC`/`DEC` coverage and R2 status, including skip reason when applicable
-   - tests-first exceptions, static checks and test results (commands and pass counts)
+   - tests-first exceptions, static checks and test results (commands and pass counts), plus the
+     tests that were already failing before the change (never "all green" while any remain)
    - docs changed or "brak zmian"; report path and changed files
    - explicit: working tree not committed, remaining `MINOR`/`INFO`, risks, or blocked reason
    - direct question: `git diff` review now, or commit it yourself?
 
 ---
 
-## Token discipline
+## Output discipline
 
-- Drift is a script, not a subagent; an `explorer` runs only for files the script reports.
-- The main thread holds plan and target files; R1, the focused pass, R2 and E2E run in fresh
-  subagent contexts that receive paths, not content. Keep only findings, matrices and concise
-  evidence in the report.
-- Reuse `01-context.md` (ADR index, conventions, commands); read only `Stan aktualny` and
-  `Otwarte punkty` of `04-review-plan.md`.
-- Deterministic checks run before reviews, so no review round is spent on tool-detectable errors.
-- No progress narration between phases; act, then report the delta.
-- Do not paste full file diffs into the chat response — the ledger and the final Phase 8 table are the record; the response summarizes, it doesn't repeat file contents.
+No progress narration between phases; act, then report the delta. Do not paste file diffs into the
+chat: the ledger and the Phase 8 table are the record.

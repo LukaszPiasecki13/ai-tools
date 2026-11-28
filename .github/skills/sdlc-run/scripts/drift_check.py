@@ -22,10 +22,14 @@ extend    runs check, then appends file: lines for tracked paths not recorded ye
 Snapshot lines (one per line, absolute paths):
     head: {repo} = {sha | unknown}                     informational
     status: {repo} = {clean | N-changed | unknown}     informational
-    file: {path} = {blob sha | MISSING}                drift = any value differs
+    file: {path} = {blob sha | dir:{sha} | MISSING}    drift = any value differs
 
 The file hash is the git blob SHA-1 of the raw bytes (same as
 `git hash-object --no-filters`), so it is deterministic outside a repository too.
+A directory gets dir:{sha}: SHA-1 over sorted "relative path, blob SHA" pairs of its files
+(git ls-files without ignored files in a work tree; a walk skipping caches elsewhere), so an
+added, removed or edited file inside it is drift. An older snapshot that recorded an existing
+directory as MISSING is reported as info, not drift.
 
 Exit codes: 0 no drift (or written), 1 drift found, 2 unusable input.
 """
@@ -45,6 +49,9 @@ from pathlib import Path
 SECTION = "## Drift snapshot"
 MISSING = "MISSING"
 UNKNOWN = "unknown"
+DIR_PREFIX = "dir:"
+# Skipped only outside a git work tree; inside one, .gitignore decides.
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".tmp", ".mypy_cache", ".pytest_cache", ".ruff_cache"}
 PATH_HEADERS = {"path", "ścieżka", "sciezka"}
 
 _REPO_ROOT = re.compile(r"^\s*(?:[-*]\s+)?`?repo_root`?\s*:\s*(?P<value>.+?)\s*$", re.MULTILINE)
@@ -72,6 +79,36 @@ def blob_sha(path: Path) -> str:
         return MISSING
     data = path.read_bytes()
     return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+
+
+def _dir_files(directory: Path) -> list[str]:
+    """Relative paths of the files a directory holds, ignoring what git or caches would.
+
+    Inside a git work tree: tracked and untracked files that .gitignore does not exclude
+    (deleted tracked files are dropped). Elsewhere: a walk that skips SKIP_DIRS.
+    """
+    listed = _git(directory, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    if listed is not None:
+        names = {name for name in listed.split("\0") if name}
+        return sorted(name for name in names if (directory / name).is_file())
+    found: list[str] = []
+    for current, dirs, files in os.walk(directory):
+        dirs[:] = [name for name in dirs if name not in SKIP_DIRS]
+        base = Path(current)
+        found += [(base / name).relative_to(directory).as_posix() for name in files]
+    return sorted(found)
+
+
+def digest(path: Path) -> str:
+    """Blob SHA for a file, dir:{sha} over (relative path, blob SHA) pairs for a directory."""
+    if path.is_file():
+        return blob_sha(path)
+    if not path.is_dir():
+        return MISSING
+    tree = hashlib.sha1(usedforsecurity=False)
+    for name in _dir_files(path):
+        tree.update(f"{name}\0{blob_sha(path / name)}\n".encode())
+    return DIR_PREFIX + tree.hexdigest()
 
 
 def _git(repo: Path, *args: str) -> str | None:
@@ -149,6 +186,7 @@ def tracked_files(task_dir: Path, root: Path) -> list[Path]:
     context_map, plan_map = task_dir / "01-context.md", task_dir / "03-plan.md"
     if not context_map.is_file():
         raise InputError(f"missing {context_map}")
+    own = task_dir.resolve()
     seen: dict[str, Path] = {}
     for source in (context_map, plan_map):
         if not source.is_file():
@@ -156,6 +194,8 @@ def tracked_files(task_dir: Path, root: Path) -> list[Path]:
         for raw in table_paths(_read(source)):
             path = Path(raw)
             resolved = (path if path.is_absolute() else root / path).resolve()
+            if resolved == own or own in resolved.parents:
+                continue  # the run's own artifacts change by design; tracking them is false drift
             seen.setdefault(_key(resolved), resolved)
     return list(seen.values())
 
@@ -199,7 +239,7 @@ def snapshot(task_dir: Path, result: Result) -> None:
     root = repo_root_of(text)
     head, status = repo_state(root)
     lines = [f"head: {root} = {head}", f"status: {root} = {status}"]
-    lines += [f"file: {path} = {blob_sha(path)}" for path in tracked_files(task_dir, root)]
+    lines += [f"file: {path} = {digest(path)}" for path in tracked_files(task_dir, root)]
     context_path.write_text(_replace_section(text, "\n".join(lines)), encoding="utf-8")
     result.written = lines
 
@@ -211,7 +251,12 @@ def check(task_dir: Path, result: Result) -> None:
     if not entries["file"]:
         raise InputError("Drift snapshot has no file: lines; run 'snapshot' at Gate C first")
     for raw, expected in entries["file"].items():
-        current = blob_sha(Path(raw))
+        current = digest(Path(raw))
+        if expected == MISSING and current.startswith(DIR_PREFIX):
+            # Snapshots written before directories were hashed recorded every directory as
+            # MISSING; the real pre-change content is unknown, so this is not evidence of drift.
+            result.info.append(f"directory {raw} recorded as MISSING by an older snapshot; re-run snapshot to track it")
+            continue
         if current != expected:
             result.drift.append({"path": raw, "recorded": expected, "current": current})
     for repo, expected in entries["head"].items():
@@ -227,7 +272,7 @@ def extend(task_dir: Path, result: Result) -> None:
     check(task_dir, result)
     if result.drift:
         return
-    added = [f"file: {raw} = {blob_sha(Path(raw))}" for raw in result.unrecorded]
+    added = [f"file: {raw} = {digest(Path(raw))}" for raw in result.unrecorded]
     if added:
         context_path = task_dir / "_context.md"
         text = _read(context_path)

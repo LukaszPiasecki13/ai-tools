@@ -40,7 +40,8 @@ REQUIREMENTS = """# Requirements
 - DEC-02: Report is a separate module
 ### AC-01
 User sees at most `limit` rows. Relates to DEC-01.
-- AC-02: Report renders
+Sprawdzenie: the report has `limit` rows.
+- AC-02: Report renders. Sprawdzenie: the report page opens.
 """
 
 PLAN = """# Plan
@@ -109,6 +110,52 @@ class LintCase(unittest.TestCase):
         self.assertEqual([], self.messages(report), "unexpected errors")
 
 
+class TestRequirements(LintCase):
+    def test_ac_without_a_way_to_check_it_is_an_error(self) -> None:
+        requirements = REQUIREMENTS.replace("Sprawdzenie: the report has `limit` rows.", "")
+        errors = self.messages(self.lint(requirements=requirements))
+        self.assertTrue(any("AC-01 has no 'Sprawdzenie:'" in e for e in errors), errors)
+        self.assertFalse(any("AC-02" in e for e in errors), errors)
+
+    def test_empty_sprawdzenie_does_not_count(self) -> None:
+        requirements = REQUIREMENTS.replace("Sprawdzenie: the report page opens.", "Sprawdzenie:")
+        self.assertTrue(any("AC-02 has no" in e for e in self.messages(self.lint(requirements=requirements))))
+
+    def test_open_clarification_is_an_error(self) -> None:
+        requirements = REQUIREMENTS + "- DEC-03: Retention [NEEDS CLARIFICATION: how long?]\n"
+        errors = self.messages(self.lint(requirements=requirements))
+        self.assertTrue(any("NEEDS CLARIFICATION" in e for e in errors), errors)
+
+    def test_in_progress_downgrades_both_to_warnings(self) -> None:
+        requirements = REQUIREMENTS.replace("Sprawdzenie: the report page opens.", "") + "[NEEDS CLARIFICATION]\n"
+        self.lint(requirements=requirements)
+        report = plan_lint.lint(self.task, in_progress=True)
+        self.assertEqual([], [e for e in self.messages(report) if "requirements" in e])
+        warnings = [w for w in self.messages(report, "warning") if w.startswith("requirements")]
+        self.assertEqual(2, len(warnings), warnings)
+
+
+class TestRequirementBlocks(unittest.TestCase):
+    def test_sprawdzenie_in_a_later_section_does_not_count(self) -> None:
+        text = "- AC-01: a\n\n## Notatki\nSprawdzenie: cokolwiek\n"
+        self.assertEqual(1, len(plan_lint.requirement_problems(text)))
+
+    def test_sprawdzenie_after_the_next_requirement_does_not_count(self) -> None:
+        text = "- AC-01: a\n- DEC-01: b\nSprawdzenie: x\n"
+        self.assertEqual(1, len(plan_lint.requirement_problems(text)))
+
+    def test_table_with_a_sprawdzenie_column_is_accepted(self) -> None:
+        text = "| ID | Opis | Sprawdzenie |\n|---|---|---|\n| AC-01 | a | run foo |\n| AC-02 | b | |\n"
+        problems = plan_lint.requirement_problems(text)
+        self.assertEqual(1, len(problems), problems)
+        self.assertIn("AC-02", problems[0])
+
+    def test_heading_style_ac_keeps_its_own_body(self) -> None:
+        text = "### AC-01\nUser sees rows.\nSprawdzenie: count rows\n### AC-02\nNo check here.\n"
+        problems = plan_lint.requirement_problems(text)
+        self.assertEqual(["AC-02"], [p.split()[0] for p in problems])
+
+
 class TestHappyPath(LintCase):
     def test_consistent_plan_has_no_errors(self) -> None:
         report = self.lint()
@@ -167,6 +214,12 @@ class TestFileMap(LintCase):
         report = self.lint(plan)
         self.assertClean(report)
         self.assertTrue(any("parent directory" in w for w in self.messages(report, "warning")))
+
+    def test_directory_in_file_map_is_an_error(self) -> None:
+        # A directory row hides how many files change and slips past the standard-tier limit.
+        plan = PLAN.replace("| src/service.py | MODIFY |", "| src | MODIFY |")
+        errors = self.messages(self.lint(plan))
+        self.assertTrue(any("lists a directory: src" in e for e in errors), errors)
 
     def test_unknown_action_is_an_error(self) -> None:
         plan = PLAN.replace("| MODIFY |", "| TOUCH |")
