@@ -440,6 +440,7 @@ class HookCommand(unittest.TestCase):
             matchers,
             {
                 ("PreToolUse", "Bash|PowerShell"): "guard_bash.py",
+                ("PreToolUse", "Bash"): "quiet_run_hook.py",
                 ("PreToolUse", "Read|Edit|Write|NotebookEdit|Grep|Glob"): "guard_secrets.py",
                 ("PostToolUse", "Edit|Write"): "format_after_edit.py",
             },
@@ -507,7 +508,191 @@ class HookCommand(unittest.TestCase):
         scripts = {
             re.findall(r"`([^`]*)`", line)[2] for line in hooks_section.splitlines() if line.startswith("| `")
         }
-        self.assertEqual(scripts, {"guard_bash.py", "guard_secrets.py", "format_after_edit.py"})
+        self.assertEqual(
+            scripts, {"guard_bash.py", "guard_secrets.py", "quiet_run_hook.py", "format_after_edit.py"}
+        )
+
+
+def rewrite(payload: dict, env: dict | None = None) -> str | None:
+    """Run quiet_run_hook.py and return the rewritten command, or None when left untouched."""
+    result = subprocess.run(
+        [sys.executable, str(HOOKS / "quiet_run_hook.py")],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        timeout=30,
+        env=dict(os.environ, **(env or {})),
+    )
+    if result.returncode != 0:
+        raise AssertionError(f"quiet_run_hook.py exited {result.returncode}: {result.stderr[:400]}")
+    if not result.stdout.strip():
+        return None
+    output = json.loads(result.stdout)["hookSpecificOutput"]
+    # Rewriting must never double as a permission decision.
+    if "permissionDecision" in output:
+        raise AssertionError("quiet_run_hook.py must not decide permissions")
+    return output["updatedInput"]["command"]
+
+
+class QuietRunHook(unittest.TestCase):
+    """Rewrite cases are the 'deny' half here; the untouched cases matter just as much."""
+
+    REWRITTEN = [
+        "pytest",
+        "pytest -x tests/unit -k 'slow and not db'",
+        "pytest tests/*.py",
+        "python -m pytest -q",
+        "python3 -m unittest discover -s tests",
+        "py -3 -m pytest",
+        ".venv/Scripts/python.exe -m pytest",
+        "uv run pytest",
+        "poetry run mypy src",
+        "ruff check .",
+        "mypy src",
+        "npm test",
+        "npm run test:unit",
+        "npm run lint",
+        "pnpm build",
+        "yarn typecheck",
+        "npx vitest run",
+        "npx tsc --noEmit",
+        "npx eslint src",
+        "pio test -e native",
+        "pio run",
+        "cargo test",
+        "go test ./...",
+        "dotnet test",
+        "./gradlew test",
+        "./gradlew clean build",
+        "mvn test",
+        "mvn -q verify",
+        "make test",
+        "cd backend && pytest",
+        'cd "my project" && npm test',
+        "CI=1 npm test",
+    ]
+
+    UNTOUCHED = [
+        "git status",
+        "echo pytest",
+        "ls && pytest",
+        "pytest | tail -20",
+        "pytest > out.txt",
+        "pytest; echo done",
+        "pytest &",
+        "pytest $(cat targets)",
+        "pytest --pdb",
+        "pytest --collect-only",
+        "npm run dev",
+        "npm start",
+        "npx jest --watch",
+        "tsc -w",
+        "npx tsc --watch --noEmit",
+        "./gradlew bootRun",
+        "mvn spring-boot:run",
+        "pio run -t monitor",
+        "npx vitest",
+        "ng test",
+        "pytest --help",
+        "AI_TOOLS_RAW=1 pytest",
+        "AI_TOOLS_QUIET_RUN=0 npm test",
+        "pytest\nrm -rf build",
+        "pytest 'unterminated",
+        "",
+    ]
+
+    def test_verbose_runs_are_routed_through_the_filter(self):
+        for command in self.REWRITTEN:
+            with self.subTest(command=command):
+                rewritten = rewrite({"tool_input": {"command": command}})
+                self.assertIsNotNone(rewritten, command)
+                self.assertTrue(rewritten.startswith("set -o pipefail; " + command + " 2>&1 | "), rewritten)
+                self.assertIn("quiet_run.py", rewritten)
+
+    def test_other_commands_are_left_alone(self):
+        for command in self.UNTOUCHED:
+            with self.subTest(command=command):
+                self.assertIsNone(rewrite({"tool_input": {"command": command}}))
+
+    def test_background_runs_and_global_opt_out_are_left_alone(self):
+        self.assertIsNone(rewrite({"tool_input": {"command": "pytest", "run_in_background": True}}))
+        self.assertIsNone(rewrite({"tool_input": {"command": "pytest"}}, env={"AI_TOOLS_QUIET_RUN": "0"}))
+
+    def test_other_tool_input_fields_are_kept(self):
+        result = subprocess.run(
+            [sys.executable, str(HOOKS / "quiet_run_hook.py")],
+            input=json.dumps({"tool_input": {"command": "pytest", "timeout": 600000, "description": "run"}}),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        updated = json.loads(result.stdout)["hookSpecificOutput"]["updatedInput"]
+        self.assertEqual((updated["timeout"], updated["description"]), (600000, "run"))
+
+    def test_fails_open_on_unexpected_payload(self):
+        for payload in ("not json", "[]", '{"tool_input": "x"}', '{"tool_input": {"command": 5}}'):
+            with self.subTest(payload=payload):
+                result = subprocess.run(
+                    [sys.executable, str(HOOKS / "quiet_run_hook.py")],
+                    input=payload,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual((result.returncode, result.stdout.strip()), (0, ""))
+
+    def run_rewritten(self, runner_body: str) -> subprocess.CompletedProcess[str]:
+        """Run the rewritten `pytest` command in bash against a fake pytest on PATH."""
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "fake.py").write_text(runner_body, encoding="utf-8")
+            launcher = Path(tmp, "pytest")
+            launcher.write_text(f"#!/bin/sh\nexec {shlex_quote(sys.executable)} "
+                                f"{shlex_quote(Path(tmp, 'fake.py').as_posix())}\n", encoding="utf-8")
+            launcher.chmod(0o755)
+            rewritten = rewrite({"tool_input": {"command": "pytest"}})
+            env = dict(os.environ, PATH=tmp + os.pathsep + os.environ.get("PATH", ""))
+            return subprocess.run([find_git_bash(), "-c", rewritten], capture_output=True, text=True,
+                                  env=env, timeout=60)
+
+    NOISE = "import sys\nfor i in range(200): print('line', i)\n"
+
+    @unittest.skipUnless(find_git_bash(), "needs bash (Git Bash on Windows)")
+    def test_failure_keeps_the_runners_exit_code_and_the_failure_lines(self):
+        result = self.run_rewritten(self.NOISE + "print('FAILED t.py::test_x - boom')\n"
+                                    "print('=== 1 failed, 199 passed in 1.00s ===')\nsys.exit(1)\n")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("status FAILED", result.stdout)
+        self.assertIn("FAILED t.py::test_x - boom", result.stdout)
+        self.assertLess(len(result.stdout.splitlines()), 40)
+
+    @unittest.skipUnless(find_git_bash(), "needs bash (Git Bash on Windows)")
+    def test_unrecognised_failure_is_still_a_failure(self):
+        """A runner whose output matches no pattern must not turn a non-zero exit into success."""
+        result = self.run_rewritten(self.NOISE + "print('something we have no pattern for')\nsys.exit(3)\n")
+        self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+        self.assertIn("status UNKNOWN", result.stdout)
+
+    @unittest.skipUnless(find_git_bash(), "needs bash (Git Bash on Windows)")
+    def test_stray_error_line_does_not_make_a_green_run_fail(self):
+        result = self.run_rewritten(self.NOISE + "print('ERROR connecting to cache (retrying)')\n"
+                                    "print('=== 200 passed in 1.00s ===')\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("status PASSED", result.stdout)
+
+    @unittest.skipUnless(find_git_bash(), "needs bash (Git Bash on Windows)")
+    def test_missing_runner_reports_127(self):
+        rewritten = rewrite({"tool_input": {"command": "pytest"}})
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, PATH=tmp)  # no pytest, and no python either: use absolute paths below
+            result = subprocess.run([find_git_bash(), "-c", rewritten], capture_output=True, text=True,
+                                    env=env, timeout=60)
+        self.assertEqual(result.returncode, 127, result.stdout + result.stderr)
+
+
+def shlex_quote(value: str) -> str:
+    import shlex
+
+    return shlex.quote(value)
 
 
 class FormatAfterEdit(unittest.TestCase):

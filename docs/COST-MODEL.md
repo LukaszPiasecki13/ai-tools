@@ -19,27 +19,79 @@ mechanism decision in [CLAUDE.md](../CLAUDE.md) matters more than the writing.
 
 ## Measured cost of this toolkit
 
-**Rules** — paid only when a file of that type is touched:
+Measured from the component files by `scripts/context_cost.py`; `sync_copilot.py` rewrites the
+block below and CI fails when it is stale, so these figures cannot drift from the files.
+
+<!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
+
+**Always on — about 1 633 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 18 model-invoked skills and 4 agents, which is how the model decides to use them. The 10 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
+
+**Rules** — paid once per session, per file type touched:
 
 | Rule | ~tokens |
-|------|--------:|
-| `architecture-decisions` | 385 |
-| `error-handling-patterns` | 660 |
-| `security-checklist` | 682 |
-| `powershell-coding-standards` | 910 |
-| `typescript-coding-standards` | 927 |
-| `python-coding-standards` | 1 845 |
-| `cpp-embedded-coding-standards` | 1 984 |
+|---|---:|
+| `architecture-decisions` | 605 |
+| `knowledge-base` | 654 |
+| `security-checklist` | 684 |
+| `powershell-coding-standards` | 865 |
+| `typescript-coding-standards` | 970 |
+| `error-handling-patterns` | 1 402 |
+| `cpp-embedded-coding-standards` | 2 024 |
+| `python-coding-standards` | 2 882 |
 
-A Python backend session touching `.py` files pays roughly **3 200 tokens** (python + errors +
-security). The same session never pays for the TypeScript, PowerShell or embedded rules.
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
+
+**Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
+
+| Component | Kind | Listing ~tokens | Body ~tokens |
+|---|---|---:|---:|
+| `sdlc-implement` | skill | 99 | 6 655 |
+| `sdlc-plan` | skill | 116 | 3 428 |
+| `sdlc-context` | skill | 113 | 2 460 |
+| `ui-verify` | skill | 86 | 2 328 |
+| `diagnosing-bugs` | skill | 43 | 2 189 |
+| `knowledge-base` | skill | 127 | 2 044 |
+| `jira-board-extractor` | skill | 54 | 2 017 |
+| `react-patterns` | skill | 78 | 1 979 |
+| `angular-patterns` | skill | 75 | 1 718 |
+| `esp32-serial-monitor` | skill | 106 | 1 509 |
+| `/ai-tools:security-scan` | command | 0 | 1 093 |
+| `sdlc-run` | skill | 125 | 1 028 |
+| `/ai-tools:fastapi-endpoint` | command | 0 | 963 |
+| `/ai-tools:onboard-project` | command | 0 | 922 |
+| `/ai-tools:commit` | command | 0 | 848 |
+| `api-design` | skill | 52 | 789 |
+| `domain-modeling` | skill | 41 | 774 |
+| `/ai-tools:token-audit` | command | 0 | 773 |
+| `git-workflows` | skill | 56 | 668 |
+| `/ai-tools:pr-description` | command | 0 | 642 |
+| `/ai-tools:react-feature` | command | 0 | 618 |
+| `/ai-tools:adr` | command | 0 | 574 |
+| `database-design` | skill | 58 | 544 |
+| `/ai-tools:setup-ai-tools` | command | 0 | 506 |
+| `grilling` | skill | 40 | 416 |
+| `/ai-tools:toolkit-validate` | command | 0 | 277 |
+| `grill-with-docs` | skill | 30 | 16 |
+| `grill-me` | skill | 15 | 6 |
+
+**Agents** — the body is the agent's own system prompt, paid in its separate context:
+
+| Agent | Model | Listing ~tokens | Prompt ~tokens |
+|---|---|---:|---:|
+| `code-reviewer` | sonnet | 58 | 1 418 |
+| `esp32-firmware-engineer` | sonnet | 109 | 2 555 |
+| `explorer` | haiku | 73 | 524 |
+| `test-writer` | sonnet | 79 | 540 |
+
+**Scripts — 0 tokens.** 17 scripts (about 60 004 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+
+<!-- END GENERATED: context-cost -->
 
 This is exactly why `scripts/install.py` detects the stack and installs a subset: installing
-all seven rules everywhere would put ~7 400 tokens of standards in front of every project,
-most of it irrelevant.
+every rule everywhere would put all of the rules table in front of every project, most of it
+irrelevant.
 
-**Skills** — about 21 000 tokens across all 27 skills and commands, of which a typical session loads one
-or none. Moving framework detail out of rules and into skills was the single largest saving in
+Moving framework detail out of rules and into skills was the single largest saving in
 version 2.0:
 
 | | Before (2.0) | After | Change |
@@ -50,6 +102,41 @@ version 2.0:
 Nothing was deleted. The Angular and React material moved into `angular-patterns` and
 `react-patterns`, where it loads only when the task is actually about that framework — and
 where editing a React component no longer drags in RxJS operator tables.
+
+## Deterministic tools: the fifth tier
+
+The four tiers above decide what the model *reads*. The cheaper move is to take work away from
+the model altogether. A procedure the model re-derives in every session — list the changes,
+map them to areas, look for a PR template, read a 2 000-line test log for the one failing
+assertion — costs its output on every turn that follows, and gives a slightly different answer
+each time. A script does it once, deterministically, and the model reads a short report.
+
+| Mechanism | What the model pays | Example |
+|-----------|--------------------|---------|
+| `` !`script` `` in a skill | The script's output, once, injected before the model starts | `git_context.py` in `/commit`, `/pr-description` |
+| Script the skill tells the model to run | One tool call plus the output | `plan_lint.py`, `drift_check.py`, `test_guard.py` |
+| PreToolUse hook that condenses output | The condensed output instead of the raw one | `quiet_run_hook.py` on test/lint/build commands |
+| Script that measures | Nothing during work; read when you audit | `transcript_audit.py` (`/ai-tools:token-audit`) |
+
+Why the output size matters more than it looks: a tool result enters the context once and is
+then re-read from the prompt cache on **every later turn** until compaction. A 5 000-token test
+log read on turn 10 of a 60-turn session is paid for roughly 50 times. `/ai-tools:token-audit`
+reports this as `carried` tokens, measured from your own transcripts, which is how to find the
+next candidate instead of guessing.
+
+Rules every tool in this toolkit follows (and the audit's checklist for new ones):
+
+1. **One call does the whole procedure** and prints only what the next decision needs.
+2. **Say what was left out and where to get it.** Output cut silently makes the model probe for
+   the rest. A public report against one output-compression hook
+   ([rtk-ai/rtk#582](https://github.com/rtk-ai/rtk/issues/582)) measured total cost going *up*
+   18%: input shrank, but the model wrote more to make sense of output it did not expect.
+3. **Exit 0 when a report was printed**, so `` !`...` `` injection never aborts a command.
+4. **Standard library, `pathlib`, UTF-8 output**, Python 3.7+ for hooks — it has to run on the
+   user's Windows machine as is.
+5. **A test for every script**, and a skill or `CLAUDE.md` line that makes the model call it.
+
+See [ADR-006](adr/adr-006-deterministic-tools-before-model.md) for the decision and its limits.
 
 ## Model policy
 
@@ -95,3 +182,5 @@ Use the same pattern for any task that needs to read a lot and report a little.
    standards.
 6. **Do not pay twice.** If a rule already states something, a skill should reference it, not
    restate it.
+7. **Script the mechanical part.** If a step has one right answer that a parser can find, a
+   script finds it; the model's tokens go to the part that needs judgment.

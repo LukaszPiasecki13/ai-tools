@@ -90,15 +90,27 @@ Secrets are covered by all three, because the failure is unrecoverable: once a c
 in a transcript it must be rotated. `.gitignore` is not part of this picture — it prevents a
 commit and does nothing about a read.
 
+## Deterministic tools
+
+Enforcement is one use of a script; the other is removing work from the model. Skills inject the
+output of a script into their own prompt (`` !`python3 "${CLAUDE_SKILL_DIR}/scripts/..."` ``), so the
+model starts with the facts instead of gathering them, and one hook condenses test, lint and build
+output on its way back. Both are stdlib-only Python that prints a report and exits 0, and both
+fall back to doing nothing when no interpreter is found. The validator checks every
+`${CLAUDE_SKILL_DIR}` reference and that skill scripts import nothing outside the standard library.
+The decision and its limits are in [ADR-006](adr/adr-006-deterministic-tools-before-model.md); the
+cost reasoning is in [COST-MODEL.md](COST-MODEL.md).
+
 ## Generated artifacts
 
-Three files/directories in this repository are output, never input:
+These files and directories in this repository are output, never input:
 
 | Generated | From | By |
 |-----------|------|----|
 | `.github/instructions/*.instructions.md` | `rules/*.md` (`paths` → `applyTo`) | `sync_copilot.py` |
 | `.github/agents/`, `.github/skills/`, `.github/copilot-instructions.md` | `agents/`, `skills/`, `CLAUDE.md` | `sync_copilot.py` |
 | `docs/CATALOG.md` | every component's frontmatter | `sync_copilot.py` |
+| the block between the GENERATED markers in `docs/COST-MODEL.md` | file sizes of every component | `sync_copilot.py` via `context_cost.py` |
 
 Each carries a "DO NOT EDIT" banner naming its source, and CI fails when any has drifted.
 A generated inventory cannot go stale; a hand-written one always does.

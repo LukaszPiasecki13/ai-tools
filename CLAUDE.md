@@ -49,6 +49,8 @@ Two corollaries:
   context, not enforcement.
 - Framework-specific guidance belongs in a **skill**, not a rule. Angular detail loaded while
   editing a React file is pure waste.
+- A step with one right answer that a parser can find belongs in a **script**, not in the
+  model's turns. See "Scripts before the model" below.
 
 ## Model policy
 
@@ -76,6 +78,16 @@ write is not a reviewer.
 **Skills.** `description` decides whether the skill is ever used: name the trigger words a
 real prompt would contain. `description` + `when_to_use` must stay under 1536 characters.
 Use `${CLAUDE_SKILL_DIR}` for paths inside the skill, never a repo-relative path.
+
+**Scripts before the model.** If a skill has the model run the same commands, collect the same
+facts or read the same files every time, write a script (stdlib-only Python, in the skill's
+`scripts/`) that does it in one call and prints only what the next decision needs; inject it with
+`` !`python3 "${CLAUDE_SKILL_DIR}/scripts/x.py" ...` `` (probe `python3`, `python`, `py -3`, and
+fall back to a plain `echo`, never a non-zero exit, which aborts the skill). Rules: a script reports,
+the model decides; say what was left out and where to get it; exit 0 whenever a report was printed;
+UTF-8 output and `pathlib` for Windows; a test in `tests/`. The validator rejects a missing
+`${CLAUDE_SKILL_DIR}` target and a non-standard-library import. `/ai-tools:token-audit` finds the next
+candidate from real transcripts; the reasoning is in `docs/adr/adr-006-deterministic-tools-before-model.md`.
 
 **Rules.** Always scope with `paths`. A rule without `paths` loads into every session forever.
 

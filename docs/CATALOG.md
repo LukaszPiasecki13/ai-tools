@@ -32,6 +32,7 @@ Typed deliberately. Hidden from automatic model invocation, so they never fire o
 | `/ai-tools:react-feature` | `[feature name - what it does]` | — | Scaffold a React feature slice |
 | `/ai-tools:security-scan` | `[optional path or base branch]` | fork | Audit the current changes against the OWASP security checklist in an isolated subagent. |
 | `/ai-tools:setup-ai-tools` | — | — | Automated setup for new repository |
+| `/ai-tools:token-audit` | `[--here] [--project TEXT] [--days N] [--min-sessions N]` | — | Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts. |
 | `/ai-tools:toolkit-validate` | — | — | Validate this toolkit |
 
 
@@ -85,4 +86,5 @@ Deterministic enforcement — these run regardless of what the model decides.
 |---|---|---|---|
 | `PreToolUse` | `Bash\|PowerShell` | `guard_bash.py` | Checking command safety |
 | `PreToolUse` | `Read\|Edit\|Write\|NotebookEdit\|Grep\|Glob` | `guard_secrets.py` | Checking for credential files |
+| `PreToolUse` | `Bash` | `quiet_run_hook.py` | Checking whether to condense test output |
 | `PostToolUse` | `Edit\|Write` | `format_after_edit.py` | Formatting |

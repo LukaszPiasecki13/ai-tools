@@ -4,43 +4,36 @@ description: Stage the right files and write a Conventional Commits message from
 disable-model-invocation: true
 user-invocable: true
 argument-hint: "[optional scope or note]"
-allowed-tools: Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git add:*) Bash(git commit:*)
+allowed-tools: Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git add:*) Bash(git commit:*) Bash(git restore --staged:*) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *) Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *)
 ---
 
 # Commit
 
-Current state:
+Everything mechanical is already collected below by `scripts/git_context.py`: the changes,
+the project areas they fall into, files that must never be staged, a type hint, the recent
+message style and the diff itself. Do not re-run `git status`, `git diff` or `git log` to
+get what this report already shows; read a file or run `git diff -- <path>` only for what it
+marks as truncated or untracked.
 
-!`git status --short`
-
-Staged changes:
-
-!`git diff --cached --stat`
-
-Unstaged changes:
-
-!`git diff --stat`
-
-Recent messages (match their style):
-
-!`git log --oneline -10 2>/dev/null || echo "(no commits yet)"`
+!`python3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" commit 2>/dev/null || python "${CLAUDE_SKILL_DIR}/scripts/git_context.py" commit 2>/dev/null || py -3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" commit 2>/dev/null || echo "(git_context.py did not run: no Python 3 found. Gather the same facts yourself: git status --short, git diff --cached, git diff, git log --oneline -10)"`
 
 ## Process
 
-1. **Detect project area** — Analyze changed files to determine the top-level area they belong
-   to (in a monorepo typically `backend/`, `frontend/`, `firmware/`, `docs/`; otherwise the
-   top-level directory that holds the change). If changes span multiple areas, flag it and
-   suggest splitting into separate commits. The area opens the subject line.
+1. **Stop on `DO NOT STAGE`.** If the report lists one, tell the user which file and why before
+   anything else. A file marked `ALREADY STAGED` must be unstaged (`git restore --staged <path>`)
+   before committing; never commit it "for now".
 
-2. **Read the actual diff** — `git diff` and `git diff --cached`. Write the message from what
-   the code does, never from the file names alone.
+2. **Area.** `layout:` says whether the repository is split into areas. If it is, the area of
+   the change opens the subject line. When `areas touched` names more than one area, propose
+   separate commits rather than bundling them.
 
-3. **Decide what belongs in this commit.** If the working tree contains two unrelated changes,
-   say so and propose splitting into separate commits rather than bundling them. Never stage
-   a file the user did not change in this session without pointing it out.
+3. **Read the diff in the report**, not just the file list. Write the message from what the
+   code does. When the report says the diff is truncated or lists untracked files, read those
+   paths before writing.
 
-4. **Never stage** `.env`, credentials, key material, local settings (`settings.local.json`),
-   build output, or anything matched by `.gitignore`. If `git status` shows one, stop and say so.
+4. **Decide what belongs in this commit.** If the changes are two unrelated pieces of work,
+   say so and propose a split. Never stage a file the user did not change in this session
+   without pointing it out.
 
 5. **Write the message** in Conventional Commits form, preceded by the detected area:
 
@@ -52,12 +45,13 @@ Recent messages (match their style):
    <footer: BREAKING CHANGE: ... / refs #123>
    ```
 
-   **Area:** always first, followed by `/` and a space: `backend/`, `frontend/`, `firmware/`,
-   `docs/` (auto-detected; use the project's own top-level directories if they differ).
-   Omit it only when the repo has no such split (single-package repo).
+   **Area:** first, followed by `/` and a space, as the report's `layout:` line detected it
+   (`backend/`, `frontend/`, `firmware/`, `docs/`, or the project's own top-level directories).
+   Omit it when the report says `single package`.
    **Scope:** optional, in parentheses after the type, from `$ARGUMENTS` or inferred
    (e.g., `security`, `auth`, `ui`).
-   **Types:** `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, `chore`.
+   **Types:** `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, `chore`. A
+   `type hint` in the report is derived from the paths alone; confirm it against the diff.
    Omit the body only when the subject genuinely says everything.
 
    **Examples:**
