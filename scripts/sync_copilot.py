@@ -13,6 +13,9 @@ projects them into two generated outputs:
 2. `docs/CATALOG.md` - the inventory of every component, so a hand-maintained list
    cannot go stale.
 
+3. The measured block in `docs/COST-MODEL.md` (see `scripts/context_cost.py`), so the cost
+   figures follow the components instead of being counted by hand.
+
 Everything listed above is generated output. Edit the source, re-run this script; never edit
 a generated file directly, because the next run overwrites it.
 
@@ -31,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _frontmatter import as_list, load  # noqa: E402
+from context_cost import COST_MODEL, updated_cost_model  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "docs" / "CATALOG.md"
@@ -41,6 +45,11 @@ MIRROR_DIRS = [
 ]
 
 TRUTHY = {"true", "yes", "on", "1"}
+
+
+def is_cache(path: Path) -> bool:
+    """Bytecode that running the tests leaves next to skill scripts; never part of the mirror."""
+    return "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}
 
 
 def truthy(value: object) -> bool:
@@ -245,7 +254,7 @@ def build() -> dict[Path, bytes]:
         expected[ROOT / ".github" / "skills" / skill_dir.name / "SKILL.md"] = render_skill(source).encode("utf-8")
         # Supporting files (scripts, reference docs) are copied verbatim.
         for extra in sorted(skill_dir.rglob("*")):
-            if extra.is_dir() or extra.name == "SKILL.md":
+            if extra.is_dir() or extra.name == "SKILL.md" or is_cache(extra):
                 continue
             relative = extra.relative_to(skill_dir)
             expected[ROOT / ".github" / "skills" / skill_dir.name / relative] = extra.read_bytes()
@@ -257,6 +266,10 @@ def build() -> dict[Path, bytes]:
 
     expected[CATALOG] = build_catalog().encode("utf-8")
 
+    cost_model = updated_cost_model()
+    if cost_model is not None:
+        expected[COST_MODEL] = cost_model.encode("utf-8")
+
     return expected
 
 
@@ -265,13 +278,17 @@ def current() -> dict[Path, bytes]:
     for directory in MIRROR_DIRS:
         if directory.is_dir():
             for path in sorted(directory.rglob("*")):
-                if path.is_file():
+                if path.is_file() and not is_cache(path):
                     found[path] = path.read_bytes()
     instructions = ROOT / ".github" / "copilot-instructions.md"
     if instructions.exists():
         found[instructions] = instructions.read_bytes()
     if CATALOG.exists():
         found[CATALOG] = CATALOG.read_bytes()
+    # Only the marked block of the cost model is generated. Without the markers the file is
+    # entirely hand-written, and listing it here would get it deleted as "stale".
+    if COST_MODEL.exists() and updated_cost_model() is not None:
+        found[COST_MODEL] = COST_MODEL.read_bytes()
     return found
 
 
@@ -287,7 +304,7 @@ def main() -> int:
 
     if args.check:
         if not stale and not changed:
-            print(f"OK: Copilot mirror and catalog are in sync ({len(expected)} files)")
+            print(f"OK: Copilot mirror, catalog and cost model are in sync ({len(expected)} files)")
             return 0
         for path in changed:
             print(f"DRIFT  {path.relative_to(ROOT)}")

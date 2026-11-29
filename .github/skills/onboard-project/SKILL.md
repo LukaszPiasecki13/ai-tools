@@ -16,47 +16,38 @@ Target: `$ARGUMENTS` (default: the current working directory).
 
 ## 1. Detect the stack — evidence only
 
-Read, don't assume:
+`scripts/project_profile.py` has already read the manifests, lockfiles, `platformio.ini`,
+Makefile, CI workflows and quality-gate configs. Its report:
 
-| Signal | File |
-|--------|------|
-| Python packaging and deps | `pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock` |
-| Python framework | imports of `fastapi`, `django`, `flask` in the source tree |
-| Migrations | `alembic.ini`, `alembic/versions/`, `*/migrations/` |
-| Node package manager | `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb` |
-| Frontend framework | `package.json` dependencies: `@angular/core` vs `react` |
-| Build/test scripts | `package.json` `scripts`, `pyproject.toml` `[tool.pytest.ini_options]`, `Makefile` |
-| Firmware | `platformio.ini` |
-| Existing quality gates | `.pre-commit-config.yaml`, `eslint.config.*`, `.ruff.toml`, CI workflows |
+!`python3 "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" "$ARGUMENTS" 2>/dev/null || python "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" "$ARGUMENTS" 2>/dev/null || py -3 "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" "$ARGUMENTS" 2>/dev/null || echo "(project_profile.py did not run: no Python 3 found. Read pyproject.toml, package.json, lockfiles, platformio.ini, Makefile and CI workflows yourself.)"`
 
-Record the **exact commands** the project already uses for install, run, test, lint and
-typecheck. These go into `CLAUDE.md` verbatim — a wrong command there costs more than no
-command at all.
+Work from the report instead of re-opening those files. Every fact names the file it came
+from; read a file yourself only for what the report cannot know (a framework imported but not
+declared, a convention in the README).
+
+- **Commands.** Prefer `declared` commands (the project defines them) and CI steps (the project
+  runs them). A `derived` command is an inference from the tooling present: run it before it
+  goes into `CLAUDE.md` — a wrong command there costs more than no command at all.
+- **Nothing recognised?** Ask the user what the project is; do not guess a stack.
 
 ## 2. Install the rules the stack actually needs
 
-Rules ship with this toolkit in its `rules/` directory. Install only the matching ones:
-
-| Stack detected | Rules |
-|----------------|-------|
-| Any Python | `python-coding-standards`, `error-handling-patterns`, `security-checklist` |
-| Any TS/JS | `typescript-coding-standards`, `error-handling-patterns`, `security-checklist` |
-| PowerShell | `powershell-coding-standards`, `security-checklist` |
-| ESP32 / PlatformIO | `cpp-embedded-coding-standards` |
-| Project keeps ADRs | `architecture-decisions` |
-
-Run the toolkit's installer rather than copying by hand:
+The report's `recommended rules` line uses the same detection as the toolkit's installer.
+Run the installer rather than copying by hand; it writes into the project's `.claude/rules/`:
 
 ```bash
-python <toolkit>/scripts/install.py --rules --target <project-path>
+python "${CLAUDE_SKILL_DIR}/../../scripts/install.py" --target <project-path> --dry-run
+python "${CLAUDE_SKILL_DIR}/../../scripts/install.py" --target <project-path>
 ```
 
-It writes into the project's `.claude/rules/`. Installing a rule for a stack the project does
-not have wastes context on every session — that is the whole reason this step is selective.
+`--only rule-a,rule-b` overrides detection when the user wants a different set. Installing a
+rule for a stack the project does not have wastes context on every session — that is the
+whole reason this step is selective.
 
 ## 3. Write `CLAUDE.md`
 
-Start from `templates/project/CLAUDE.md.template` in the toolkit. Keep it **under 200 lines** —
+Start from the toolkit's `templates/project/CLAUDE.md.template`
+(`${CLAUDE_SKILL_DIR}/../../templates/project/CLAUDE.md.template`). Keep it **under 200 lines** —
 past that, adherence drops and every session pays the tokens.
 
 It should contain only:
@@ -72,7 +63,8 @@ directory trees, or anything derivable by reading the repo.
 
 ## 4. Install permission settings
 
-Copy `templates/project/settings.json` to the project's `.claude/settings.json`, then adjust
+Copy `templates/project/settings.json` to the project's `.claude/settings.json` (or add
+`--settings` to the installer command above), then adjust
 `permissions.deny` to the project's real secret paths. `.gitignore` prevents commits;
 `permissions.deny` is what prevents reads.
 

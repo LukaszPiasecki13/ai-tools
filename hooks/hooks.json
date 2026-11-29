@@ -22,6 +22,17 @@
             "statusMessage": "Checking for credential files..."
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" -c \"import sys; sys.exit(sys.version_info < (3, 7))\" </dev/null >/dev/null 2>&1 || continue; \"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/quiet_run_hook.py\"; rc=$?; [ \"$rc\" -eq 2 ] && rc=1; exit \"$rc\"; done; echo '{\"systemMessage\": \"ai-tools test-output condenser inactive: no working Python 3.7+ found (tried python3, python, py)\"}'",
+            "timeout": 10,
+            "statusMessage": "Checking whether to condense test output..."
+          }
+        ]
       }
     ],
     "PostToolUse": [

@@ -19,6 +19,23 @@ Claude Code uses the forked `code-reviewer` agent configured above. In the gener
 mirror, launch `code-reviewer` as a Local subagent; if that cannot be done, report the scan as
 limited rather than claiming an isolated review.
 
+## Pattern prescan
+
+`scripts/security_prescan.py` has already matched the changed lines against deterministic
+patterns (credentials, string-built SQL, shell and eval sinks, raw HTML, unsafe
+deserialization, disabled TLS verification, weak hashes, browser token storage, JWT
+verification off, CORS wildcard, debug mode, error detail returned to the client):
+
+!`python3 "${CLAUDE_SKILL_DIR}/scripts/security_prescan.py" "$ARGUMENTS" 2>/dev/null || python "${CLAUDE_SKILL_DIR}/scripts/security_prescan.py" "$ARGUMENTS" 2>/dev/null || py -3 "${CLAUDE_SKILL_DIR}/scripts/security_prescan.py" "$ARGUMENTS" 2>/dev/null || echo "(security_prescan.py did not run: no Python 3 found. Scan the diff for every check below by reading it.)"`
+
+Use it as the starting list, not the result:
+
+- **Confirm or dismiss every candidate** by reading the surrounding code. Report confirmed ones
+  as findings; mention dismissed ones only when the reason is not obvious.
+- **A clean prescan proves nothing about the checks it lists as not checkable by pattern.**
+  Authorization, object-level access, validation and rate limiting are found by reading.
+- Do not re-grep for the patterns it already covers; spend the reading on data flow.
+
 ## Scope
 
 Start from the diff, then follow each change outward to the boundary it affects. A safe-looking

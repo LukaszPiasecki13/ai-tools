@@ -360,6 +360,76 @@ def check_pre_commit_hooks_manifest(report: Report) -> None:
             report.error(manifest, f"entry references {script_token}, which does not exist")
 
 
+SKILL_SCRIPT_REFERENCE = re.compile(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:py|ps1|sh))")
+# Modules a skill or hook script may import. Anything else is a dependency the user would have
+# to install, and these scripts have to run on a fresh clone and in a project they know nothing of.
+STDLIB = set(getattr(sys, "stdlib_module_names", ())) | {"__future__"}
+OPTIONAL_IMPORT_EXEMPT = {
+    # Documented as needing third-party packages (see each skill's SKILL.md); never injected by a skill.
+    "skills/jira-board-extractor/extract_board.py",
+    "skills/jira-board-extractor/jira_board_toolkit.py",
+    "skills/esp32-serial-monitor/esp32_serial.py",
+}
+
+
+def imported_modules(source: str) -> set[str]:
+    import ast
+
+    modules: set[str] = set()
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return modules
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            modules.add(node.module.split(".")[0])
+    return modules
+
+
+def check_imports(report: Report, scripts: list[Path], toolkit_modules: set[str]) -> None:
+    """Error on an import that is neither standard library nor another script of this toolkit."""
+    if len(STDLIB) <= 1:  # sys.stdlib_module_names needs Python 3.10; skip rather than guess
+        return
+    for script in scripts:
+        if script.relative_to(ROOT).as_posix() in OPTIONAL_IMPORT_EXEMPT:
+            continue
+        outside = imported_modules(script.read_text(encoding="utf-8", errors="ignore")) - STDLIB - toolkit_modules
+        if outside:
+            report.error(script, f"imports non-standard-library module(s) {sorted(outside)}; "
+                                 "toolkit scripts must run without installing anything")
+
+
+def check_skill_scripts(report: Report) -> None:
+    """Scripts a skill points at must exist, and the ones that ship in a skill must be stdlib-only."""
+    # A script may import another script of this toolkit (sdlc_state loads plan_lint at call time).
+    toolkit_modules = {p.stem for p in (ROOT / "skills").rglob("*.py")} | \
+        {p.stem for p in (ROOT / "scripts").glob("*.py")} | {p.stem for p in (ROOT / "hooks" / "scripts").glob("*.py")}
+    own = [p for folder in (ROOT / "hooks" / "scripts", ROOT / "scripts") for p in sorted(folder.glob("*.py"))]
+    check_imports(report, own, toolkit_modules)
+
+    for skill_dir in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+        source = skill_dir / "SKILL.md"
+        if not source.exists():
+            continue
+        text = source.read_text(encoding="utf-8", errors="ignore")
+        for match in SKILL_SCRIPT_REFERENCE.finditer(text):
+            target = (skill_dir / match.group(1)).resolve()
+            if not target.exists():
+                report.error(source, f"references ${{CLAUDE_SKILL_DIR}}/{match.group(1)}, which does not exist")
+
+        scripts = [p for p in sorted(skill_dir.rglob("*.py")) if "__pycache__" not in p.parts]
+        check_imports(report, scripts, toolkit_modules)
+
+        for script in scripts:
+            try:
+                with tempfile.TemporaryDirectory() as bytecode_dir:
+                    py_compile.compile(str(script), doraise=True, cfile=str(Path(bytecode_dir) / "x.pyc"))
+            except py_compile.PyCompileError as exc:
+                report.error(script, f"does not compile: {exc}")
+
+
 def strip_code_blocks(text: str) -> str:
     """Blank out fenced code blocks so illustrative snippets are not linted as prose."""
     out, fenced = [], False
@@ -410,6 +480,7 @@ def main() -> int:
     check_skills(report)
     check_rules(report)
     check_hooks(report)
+    check_skill_scripts(report)
     check_pre_commit_hooks_manifest(report)
     check_links_and_secrets(report)
 

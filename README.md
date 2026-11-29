@@ -62,12 +62,30 @@ repository": load it as a plugin rather than opening both repositories side by s
 | | Count | |
 |---|---|---|
 | **Agents** | 4 | `explorer`, `code-reviewer`, `test-writer`, `esp32-firmware-engineer` |
-| **Commands** | 9 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `fastapi-endpoint`, `react-feature`, `toolkit-validate` |
+| **Commands** | 10 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `fastapi-endpoint`, `react-feature`, `toolkit-validate`, `token-audit` |
 | **Skills** | 18 | API and database design, React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
 | **Rules** | 8 | Python, TypeScript, PowerShell, embedded C++, security, error handling, ADRs, knowledge base |
-| **Hooks** | 3 | destructive-command guard, credential-read guard, format-on-edit |
+| **Hooks** | 4 | destructive-command guard, credential-read guard, test-output condenser, format-on-edit |
 
 Full inventory with descriptions and trigger conditions: [docs/CATALOG.md](docs/CATALOG.md).
+
+## Scripts instead of model turns
+
+The cheapest token is the one the model never reads. Mechanical work runs as stdlib-only Python
+and the model gets a short report ([ADR-006](docs/adr/adr-006-deterministic-tools-before-model.md),
+[cost model](docs/COST-MODEL.md)):
+
+| Script | Used by | Replaces |
+|---|---|---|
+| `git_context.py` | `/commit`, `/pr-description` | status/diff/log calls, area and do-not-stage detection, PR template and risk flags |
+| `project_profile.py` | `/onboard-project` | reading manifests, lockfiles, Makefile and CI to find the stack and exact commands |
+| `security_prescan.py` | `/security-scan` | grepping for secrets, string-built SQL, shell/eval sinks, raw HTML, disabled TLS verification |
+| `quiet_run.py` + hook | every test, lint, typecheck, build command | thousands of log lines: the model gets the failures, their locations and the summary; the full log stays on disk |
+| `transcript_audit.py` | `/token-audit` | guessing: ranks tool output by the tokens it costs over the rest of the session and lists recurring command sequences worth scripting |
+
+Run `/ai-tools:token-audit --here` in a project after a week of work to see where its tokens go.
+The test-output condenser can be bypassed per command with `AI_TOOLS_RAW=1 pytest` or turned off
+with `AI_TOOLS_QUIET_RUN=0`.
 
 ## The hooks
 
@@ -82,6 +100,14 @@ These are the part that does not depend on the model cooperating:
   credential stores — `.gitignore` stops a commit, nothing else stops a read. It covers
   `Read`, `Edit`, `Write`, `NotebookEdit`, and `Grep`/`Glob` when their path or glob names
   such a file; wildcards that still spell the name out are caught (`**/.env*`, `*.pem`).
+- **`quiet_run_hook`** (Bash) is not a guard but a condenser: it appends a filter to recognised
+  test, lint, typecheck and build commands so only the failures and the summary reach the model.
+  It changes nothing about what runs, never decides permissions, and leaves piped, redirected,
+  background and watch-mode commands alone.
+  **Not yet verified in a live session:** how Claude Code applies permission rules to the rewritten
+  pipeline. If a project allows only named commands and you are prompted for the appended
+  `python .../quiet_run.py` step, add an allow rule for it (`Bash(python3 *quiet_run.py *)`, and the
+  `python` / `py` variants) or set `AI_TOOLS_QUIET_RUN=0`.
 - **`format_after_edit`** runs the project's own formatter after each edit, and **only** if
   that project already has the formatter configured.
 
