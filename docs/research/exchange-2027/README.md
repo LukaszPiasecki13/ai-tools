@@ -22,14 +22,21 @@ mostly not published yet, so most dates below are the **2026 pattern** and are l
 | Length | ~15 weeks incl. exams | ~18 weeks incl. exams | 18 weeks (16 teaching + 2 exam) | 13 teaching weeks + 2 exam weeks |
 | English-taught biology that fits you | Some (marine/coastal, conservation) | Strong in marine; details unverified | **Thin**: ~10 relevant of 142 English courses | **Strongest**: ocean science, ecology, health |
 | Courses across faculties? | Yes (health may be restricted) | Yes, with a restriction list | Yes, if online registration succeeds | Yes, if places and prerequisites allow |
-| Student housing | **Not guaranteed** | **Guaranteed** if you apply by the deadline | **Not guaranteed** | **Guaranteed** and expected |
-| English test | IELTS 6.0 / TOEFL 70 / Duolingo 110, or a B2 letter | **unverified** | TOEFL 90 / IELTS 6.5 for English courses (partner sheet) | Possibly; no score published |
+| Student housing | **Not guaranteed** | Guaranteed if you apply by 1 May, **but disputed** | **Not guaranteed** | **Guaranteed** and expected |
+| English test | IELTS 6.0 / TOEFL 70 / Duolingo 110, or a B2 letter | **unverified** | TOEFL 90 / IELTS 6.5 for English courses (**unverified**) | Possibly; no score published |
+| Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | ?; apply by 1 May | GPA 2.8/4.0; nominate by 30 April, apply by 20 May | none published |
 
 **Suggestion** (my judgement, not a CF rule): for your interests, rank **HKUST first**. It has the
 widest English-taught marine, ecology and health catalogue, guaranteed housing, two spots, and a
-term that sits inside the CF fall semester. **Wellington** is second for marine biology, but its
-Trimester 2 starts around 5 July 2027 and may clash with the end of your second year. **Newcastle**
-is third. Pick **Fudan** only if China itself is the priority; for biology it is the weakest of the four.
+term that sits inside the CF fall semester. **Wellington** is second for marine biology, but it has
+three open risks:
+
+- Trimester 2 starts around 5 July 2027, which may clash with the end of your second year.
+- You probably need the full 60-point maximum to reach 30 EC.
+- Sources disagree on whether housing is guaranteed.
+
+**Newcastle** is third: its Semester 2 marine and ecology courses assume prior ecology, which your
+background may cover.  Pick **Fudan** only if China itself is the priority; for biology it is the weakest of the four.
 You may list up to three choices.
 
 ## What CF and the University of Groningen require (from the info session, 12 Nov 2026)
@@ -77,7 +84,9 @@ Source: [UON Information Guide 2026–2027 for Study Abroad and Exchange](https:
   - "Some health courses are also restricted."
   - Courses with an enrolment rule need a **prerequisite waiver**, which UON requests from the
     course coordinator for you. This is the route for 2000/3000-level ecology courses.
-  - Teaching is at the Callaghan and Newcastle City campuses. You may take one online course per semester.
+  - Teaching is at the Callaghan and Newcastle City campuses (Central Coast is not recommended).
+- **Entry and deadline.** Undergraduates need a minimum GPA of 2.0/4.0 or equivalent. The Semester 2
+  application deadline is 30 April, after CF nominates you.
 - **Housing.** On-campus housing is **not guaranteed**, "places are limited and highly competitive".
   - Apply as early as possible, even before your offer.
   - The off-campus support contact is `accommodationsupport@newcastle.edu.au`.
@@ -91,10 +100,10 @@ Source: [UON Information Guide 2026–2027 for Study Abroad and Exchange](https:
 
 | Code | Title | Why it fits | Evidence |
 |---|---|---|---|
-| MARI3300 | Estuarine and coastal ecology | Marine + ecology | Handbook page lists Semester 2 at Callaghan (2024 timetable) ([page](https://www.newcastle.edu.au/course/MARI3300)) |
+| MARI3300 | Estuarine and coastal ecology | Marine + ecology | Handbook page lists Semester 2 at Callaghan (2024 timetable) ([page](https://www.newcastle.edu.au/course/MARI3300)). Assumed knowledge: ENVS2004 Ecology plus MARI2320 or MARI2500. Includes a compulsory field trip, so a prerequisite waiver is likely |
 | ENVS3003 | Conservation Biology | Ecology | [2025 S2 Callaghan outline](https://www.newcastle.edu.au/course/course-outlines/2025/ENVS3003-2025-S2-CALLAGHAN.pdf) |
 | ENVS2009 | Catchment and Water Resource Management | Earth systems | [2025 S2 outline](https://www.newcastle.edu.au/course/course-outlines/2025/ENVS2009-2025-S2-ALL.pdf) |
-| MARI2300 | Marine Biology | Marine | **Semester 1 only**, so not available in your term ([page](https://www.newcastle.edu.au/course/MARI2300)) |
+| MARI2300 | Marine Biology | Marine | Semester 1 in the 2024 timetable, so probably not in your term ([page](https://www.newcastle.edu.au/course/MARI2300)) |
 
 Human health: I found no Semester 2 course that is open to exchange students. Remember that
 health courses may be restricted.
@@ -113,7 +122,12 @@ VUW pages and partner universities' guidance. Treat the whole section as **parti
   - ⚠️ **Timing risk.** A 5 July start probably overlaps the end of your second year at CF
     (block 2b exams and resits in late June / early July). Check CF's 2026/27 calendar before
     ranking Wellington.
+  - ⚠️ **BoEx deadline.** Approval can take 6 weeks, and you get no EC without it before the start.
+    For Wellington, that means submitting the course approval form by **late May 2027**.
 - **Load.** Exchange students enrol in **45–60 points**; 60 is a strict maximum.
+  - Several sources (search excerpts, incl. a VUW law page) put 60 VUW points = 30 ECTS.
+  - So you would likely need the **full 60 points** to fill a 30 EC minor; 45 points ≈ 22.5 EC.
+    Confirm with CF.
   - 300-level marine courses are 20 points each.
   - 100/200-level courses are usually 15 points (**unverified**).
 - **Switching faculties.** Most courses are open ([restrictions page](https://www.wgtn.ac.nz/international/applying/study-abroad-exchange-restrictions)).
@@ -123,9 +137,15 @@ VUW pages and partner universities' guidance. Treat the whole section as **parti
   - all Teaching (TCHG) courses
   - many Law (LAWS) courses
   - some limited-entry courses
-- **Housing.** University accommodation is **guaranteed for exchange students who apply by the
-  accommodation deadline** (partner guidance gives 1 May). Placement is competitive, so you may
-  not get your first choice.
+  - some courses that are closed to one-trimester students, e.g. GEOG 325 (search excerpt).
+    Check whether any marine field course you pick is one of them.
+- **Housing.** The sources **disagree**:
+  - [Edinburgh's partner guidance](https://edinburgh-global.ed.ac.uk/study-and-work-away-service/study-exchanges/where-can-i-go/partner-guidance/victoria-university)
+    and search excerpts of VUW's own page say accommodation is guaranteed for exchange students
+    who apply by **1 May**. Placement is competitive, so you may not get your first choice.
+  - The [NUS partner sheet (2025)](https://www.nus.edu.sg/gro/docs/default-source/prog/sep/pu/nz/sep_new_zealand_wellington.pdf)
+    says on-campus housing "is limited and not guaranteed".
+  - Ask CF or VUW before relying on a room.
 - **Application.** VUW's Trimester 2 application deadline is 1 May, after CF nominates you.
 - **Fees.** No tuition to VUW on exchange.
 - **English requirement, visa, living costs:** **not retrieved**. Ask CF or check after nomination.
@@ -157,6 +177,8 @@ Details:
   - One credit = one 45-minute class hour per week.
   - Almost all English-taught courses are **2 credits**, so you would take **5 or more courses**.
     How CF counts that towards 30 EC is a question for the coordinator.
+- **Entry and deadlines.** Minimum GPA 2.8/4.0. For the fall semester: nomination by 30 April,
+  application by 20 May, application processing 20 March – 10 June.
 - **Switching faculties.** "Yes. As long as the courses can be registered online successfully."
   - Closed to exchange students: MBA, LLM and medical courses, and special faculty programmes.
   - Chinese-taught courses need **HSK 4**.
@@ -166,7 +188,8 @@ Details:
   - You book online yourself, about one month after admission.
   - Rates: Main Building single RMB 120/day, double RMB 80/day. Supplementary Building single
     in a shared apartment RMB 65/day. Plus a RMB 800 prepaid reservation, a RMB 200 deposit and utilities.
-  - Fallback: Unijia International Student Village, 15 min walk, RMB 120–220/day.
+  - Fallback: Unijia International Student Village, 15 min walk: single RMB 180–220/day,
+    double RMB 120/day.
 - **English.** For English-taught courses, a 2024–25 Fudan sheet (via a partner) gives **TOEFL iBT 90
   or IELTS 6.5** (no band below 6.0). Older sheets say 80 / 6.0. Treat this as **unverified**.
 - **Visa and insurance.** An **X2** student visa for one semester. Chinese compulsory health
@@ -212,9 +235,12 @@ Sources: HKUST's [inbound regular-term page](https://studyabroad.hkust.edu.hk/no
   - Postgraduate courses are usually closed.
   - Some courses are limited to HKUST majors, e.g. "For OST students only".
   - One partner's School of Humanities and Social Science (SHSS) fact sheet warns that seats in
-    other schools are not guaranteed and often fill up.
-  - Registration is late July / early August, and timetables are final about a week before.
-- **Housing.** **Guaranteed and expected**: a shared double room in a student hall. Bedding is not provided.
+    other schools are not guaranteed and often fill up (search excerpt, **unverified**).
+  - Registration is late July / early August, and timetables are final about a week before. This
+    comes from the [School of Engineering exchange page](https://seng.hkust.edu.hk/academics/undergraduate/exchange/inbound/regular-term-exchange-program)
+    and may differ by school.
+- **Housing.** **Guaranteed and expected**: "a double (or a triple room with double occupation)" in a
+  student hall. Bedding is not provided.
 - **Costs per term (HKUST table, Spring 2027).**
   - UG exchange fee HKD 17,000, which covers housing, the student visa where applicable and the
     compulsory insurance.
@@ -239,12 +265,13 @@ Sources: HKUST's [inbound regular-term page](https://studyabroad.hkust.edu.hk/no
 | Ecology | ENVR 2010 | Environmental Science Fundamentals | none stated |
 | Ecology | OCES 1030 | Environmental Science | written for students without a science background |
 | Ecology | ENVR 1150 | Climate Change Impacts and Extreme Weather Events | none stated |
-| Health | LIFS 1020 | Biology of Human Health | excludes HKDSE Biology holders; others may need instructor approval |
-| Health | LIFS 1010 | Introduction to Biological Sciences | covers human organs, ecology, conservation |
+| Health | LIFS 1020 | Biology of Human Health | excludes LIFS 1010 and LIFS 2060 and HKDSE Biology holders; non-HKDSE students may need instructor approval |
+| Health | LIFS 1010 | Introduction to Biological Sciences | covers human organs, ecology, conservation; **take either this or LIFS 1020, not both**; instructor approval likely |
 | Health | ENVR 1030 | Environment and Health | "for UG students of all backgrounds" |
-| Health | LIFS 4550 | Biochemistry of Nutrition | no prerequisite listed (**unverified**: read from a summary) |
+| Health | LIFS 4550 | Biochemistry of Nutrition | no prerequisite listed; 4000-level |
 
-Closed or hard for you: OCES 2005 (majors only), OCES 4204/4301/4203 (year 3–4 majors only), and
+Watch the exclusions: LIFS 1020 excludes LIFS 2060 (Biodiversity), so you would need to choose
+between them. Closed or hard for you: OCES 2005 (majors only), OCES 4204/4301/4203 (year 3–4 majors only), and
 courses that need university chemistry, physics or programming (OCES 2002, 2003, 3301).
 
 ## Questions to bring to the CF exchange team (Q&A, 10 December)
@@ -252,18 +279,19 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 1. **Which of the four are central MFE places and which are CF agreements?** It changes who
    nominates you and possibly the deadlines.
 2. **How many host credits count as 30 EC** at each partner? For example 40 UON units,
-   60 VUW points, 15 HKUST credits, and ? Fudan credits.
+   60 VUW points (if 1 point = 0.5 EC), 15 HKUST credits, and ? Fudan credits.
 3. **Wellington's Trimester 2 starts around 5 July 2027.** Can I leave before CF's year-2 resits,
    and does CF accept a minor that ends in early November?
 4. **Can the CEFR B2 letter for Newcastle come from CF,** and is the Netherlands on UON's list?
-5. **Will Marco Polo grant amounts be known before 3 January?**
-6. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
+5. **Is Wellington housing really guaranteed?** Partner sheets disagree.
+6. **Will Marco Polo grant amounts be known before 3 January?**
+7. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
    third-year minor, or does it expect a minimum level?
 
 ## Gaps in this note
 
-- Wellington's own pages could not be read; its English requirement, living costs and course
-  trimesters are unconfirmed.
+- Wellington's own pages could not be read; its English requirement, living costs, course
+  trimesters, restriction list and housing guarantee are unconfirmed.
 - No partner has published 2027 term dates yet, except Wellington.
 - Term-by-term course offerings for 2027 are not out yet. Newcastle's and HKUST's appear in the
   handbook/class schedule, Fudan's list around July/August 2027.
