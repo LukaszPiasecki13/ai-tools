@@ -18,30 +18,41 @@ mostly not published yet, so most dates below are the **2026 pattern** and are l
 |---|---|---|---|---|
 | Marco Polo spots | **1** | **1** | **1** | **2** |
 | Host term that matches the CF fall minor | Semester 2 | Trimester 2 | Fall semester | Fall term |
-| Approx. dates | mid-Aug – late Nov *(2026 pattern)* | ~5 Jul – early Nov 2027 | early Sep – early Jan *(2025/26 pattern)* | late Aug – 19 Dec *(2026 pattern)* |
+| Approx. dates | mid-Aug – late Nov *(2026 pattern)* | ~5 Jul – early Nov 2027 | 30 Aug – 9 Jan *(2026/27 calendar)* | late Aug – 19 Dec *(2026 pattern)* |
 | Length | ~15 weeks incl. exams | ~18 weeks incl. exams | 18 weeks (16 teaching + 2 exam) | 13 teaching weeks + 2 exam weeks |
-| English-taught biology that fits you | Some (marine/coastal, conservation); most assume 2nd-year ecology | Strong in marine; BIOL 271 ran in Trimester 2 in 2025 | **Thin**: ~10 relevant of 142 English courses | **Strongest**: ocean science, ecology, health |
+| English-taught biology that fits you | Some (marine/coastal, conservation); assume 2nd-year ecology (advisory only) | Strong in marine; BIOL 271 ran in Trimester 2 in 2025 | **Thin**: ~10 relevant of 142 English courses | **Strongest**: ocean science, ecology, health |
 | Courses across faculties? | Yes (health may be restricted) | Yes, with a restriction list | Yes, if online registration succeeds | Yes, if places and prerequisites allow |
-| Student housing | **Not guaranteed** | **Not confirmed**: current VUW page states no guarantee; older partner pages said guaranteed | **Not guaranteed** | **Guaranteed** and expected |
+| Student housing | **Not guaranteed** | **Disputed**: VUW pages and partner sheets differ | **None on campus**: private housing only | **Guaranteed** and expected |
 | English test | IELTS 6.0 (each band 6.0) / TOEFL 70 / Duolingo 110, or a B2 letter | IELTS 6.0, no band below 5.5 | TOEFL iBT 90 / IELTS 6.5 (no band below 6.0) | Proof not normally required; expected level IELTS 6.0 / TOEFL iBT 80 |
-| Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | GPA not found; nominate by 15 Apr, apply by 1 May 2027 | GPA 2.8/4.0; nominate by 30 April, apply by 20 May | HKUST application window early Feb – 31 Mar; expects 2 completed years of study |
+| Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | GPA not found; nominate by 15 Apr, apply by 1 May 2027 | **GPA 3.0/4.0**; nominate by 10 Apr, apply by 21 Apr | HKUST application window early Feb – 31 Mar *(2026 pattern)*; expects 2 completed years of study |
 
 **Suggestion** (my judgement, not a CF rule): for your interests, rank **HKUST first**. It has the
-widest English-taught marine, ecology and health catalogue, guaranteed housing, two spots, and a
-term that sits inside the CF fall semester. All of this is confirmed on HKUST's 2026–27
-information sheet.
+widest English-taught marine, ecology and health catalogue, guaranteed housing and two spots.
+Its term (1 Sep – 19 Dec in 2026) starts a few days before UG's 6 Sep 2027 start and ends well
+before UG's semester 2 (7 Feb 2028). HKUST's 2026–27 information sheet confirms the housing
+guarantee and which schools are open to exchange students. The catalogue comparison is my own
+reading.
 
 **Wellington** is second for marine biology, but only if CF lets you go. It has three risks:
 
-- **Confirmed clash.** Trimester 2 starts around 5 July 2027. The UG calendar lists the last
-  2026/27 exams (resits) up to **9 July 2027**.
+- **Confirmed overlap with the UG resit window.**
+  - VUW orientation is 28 June and classes start 5 July 2027.
+  - UG's last 2026/27 exams run to **9 July 2027**.
+  - This only matters if you have a resit.
 - You need the full 60-point maximum to reach 30 EC (1 VUW point = 0.5 ECTS).
-- Housing is not confirmed as guaranteed.
+- Housing guarantee is disputed between sources.
 
 If CF says you cannot miss the July resit window, put **Newcastle** second instead.
 
-**Newcastle** is otherwise third. Its Semester 2 marine and ecology courses assume 2nd-year ecology,
-so you would need prerequisite waivers; your ecology coursework may justify them. Pick **Fudan** only if China itself is the priority; for biology it is the weakest of the four.
+**Newcastle** is otherwise third. Its Semester 2 marine and ecology courses list 2nd-year ecology as
+*assumed knowledge*. UON says assumed knowledge does not stop you enrolling (only a formal
+requisite does), and your ecology coursework covers much of it. Its real drawbacks:
+
+- housing is not guaranteed;
+- fewer relevant courses than HKUST;
+- one spot.
+
+Pick **Fudan** only if China itself is the priority. For biology it is the weakest of the four, and it has no on-campus housing and the highest GPA bar (3.0).
 You may list up to three choices.
 
 ## What CF and the University of Groningen require (from the info session, 12 Nov 2026)
@@ -102,12 +113,14 @@ Source: [UON Information Guide 2026–2027 for Study Abroad and Exchange](https:
 - **Visa and insurance.** A student visa needs a Confirmation of Enrolment plus Overseas Student
   Health Cover, about **A$430–480 per semester** through UON.
 - **Biology courses that fit you.** All need checking in the [UON handbook](https://www.newcastle.edu.au/course)
-  for 2027 Semester 2.
+  for 2027 Semester 2. UON's glossary: "Not having the assumed knowledge will not stop you from
+  enrolling". Only a *requisite* (enrolment rule) blocks you, and that is what the prerequisite
+  waiver form is for.
 
 | Code | Title | Why it fits | Evidence |
 |---|---|---|---|
-| MARI3300 | Estuarine and coastal ecology | Marine + ecology | Handbook page lists Semester 2 at Callaghan (2024 timetable) ([page](https://www.newcastle.edu.au/course/MARI3300)). Assumed knowledge: ENVS2004 Ecology plus MARI2320 or MARI2500. Includes a compulsory field trip, so a prerequisite waiver is likely |
-| ENVS3003 | Conservation Biology (10 units) | Ecology | [2025 S2 Callaghan outline](https://www.newcastle.edu.au/course/course-outlines/2025/ENVS3003-2025-S2-CALLAGHAN.pdf). Assumed knowledge: ENVS2006 and ENVS2004 Ecology, so a waiver is likely needed |
+| MARI3300 | Estuarine and coastal ecology | Marine + ecology | Handbook page lists Semester 2 at Callaghan (2024 timetable) ([page](https://www.newcastle.edu.au/course/MARI3300)). Assumed knowledge (advisory, does not block enrolment): ENVS2004 Ecology plus MARI2320 or MARI2500. Includes a compulsory field trip |
+| ENVS3003 | Conservation Biology (10 units) | Ecology | [2025 S2 Callaghan outline](https://www.newcastle.edu.au/course/course-outlines/2025/ENVS3003-2025-S2-CALLAGHAN.pdf). Assumed knowledge (advisory): ENVS2006 and ENVS2004 Ecology |
 | ENVS2009 | Catchment and Water Resource Management | Earth systems | [2025 S2 outline](https://www.newcastle.edu.au/course/course-outlines/2025/ENVS2009-2025-S2-ALL.pdf) |
 | MARI2300 | Marine Biology | Marine | Semester 1 in the 2024 timetable, so probably not in your term ([page](https://www.newcastle.edu.au/course/MARI2300)) |
 
@@ -126,11 +139,13 @@ partner pages disagree, the current VUW page wins.
   - Study break and exams run to early November (about 5–6 Nov).
   - Sources: [Universities NZ 2027 calendar](https://www.universitiesnz.ac.nz/sites/default/files/uni-nz/documents/2027%20Semester%20dates.pdf)
     and the [VUW partner page](https://www.wgtn.ac.nz/international/agents/study-abroad-and-exchange-partners).
-  - ⚠️ **Confirmed timing clash.** The UG central calendar
+  - VUW international orientation is **28 June 2027** (VUW partner page, search excerpt).
+  - ⚠️ **Overlap with the UG resit window.** The UG central calendar
     ([rug.nl](https://www.rug.nl/education/academic-calendar?lang=en)) for 2026/27 gives:
-    end of semester 2 on **18 June 2027**, last exams (resits) on **9 July 2027**.
-    - A 5 July start overlaps that resit window by at least a week.
-    - It is fine only if you pass everything first time, or CF lets you resit remotely or later.
+    end of semester 2 on **18 June 2027**, "Last exams" on **9 July 2027** ("Resits are scheduled
+    until mid July 2027").
+    - Arriving for orientation on 28 June overlaps that window by about two weeks.
+    - It matters only if you have a resit, unless CF lets you resit remotely or later.
     - Your exact GRL resit dates are in your programme schedule.
   - ⚠️ **BoEx deadline.** Approval can take 6 weeks, and you get no EC without it before the start.
     For Wellington, that means submitting the course approval form by **late May 2027**.
@@ -139,7 +154,8 @@ partner pages disagree, the current VUW page wins.
     60 points with 30 ECTS.
   - So you need the **full 60 points** for a 30 EC minor; 45 points = 22.5 EC. CF's BoEx makes the
     final conversion.
-  - Marine courses are **20 points** each (BIOL 271, 370, 371, 372), so 60 points = 3 courses.
+  - 300-level marine courses (BIOL 370–372) are **20 points** each. BIOL 271 is listed at 20 points
+    in the major's programme excerpt (not re-confirmed). So 60 points ≈ 3 courses.
 - **Switching faculties.** Most courses are open ([restrictions page](https://www.wgtn.ac.nz/international/applying/study-abroad-exchange-restrictions)).
   Closed or restricted courses include:
   - all Nursing (NURS) and Midwifery (MIDW) courses
@@ -149,23 +165,29 @@ partner pages disagree, the current VUW page wins.
   - some limited-entry courses
   - some courses that are closed to one-trimester students, e.g. GEOG 325 (search excerpt).
     Check whether any marine field course you pick is one of them.
-- **Housing: not confirmed as guaranteed.**
+- **Housing: disputed.**
   - VUW's current [partner page](https://www.wgtn.ac.nz/international/agents/study-abroad-and-exchange-partners)
     does not mention a guarantee. It says you can apply for accommodation before you are
     nominated or accepted, and that early applications are considered in the first round.
+  - VUW's [study-abroad page](https://www.wgtn.ac.nz/international/study-options/study-abroad)
+    says accommodation "is guaranteed for Study Abroad students". That may cover fee-paying study
+    abroad only, not exchange.
   - Partner-university pages from about 2024 ([Edinburgh](https://edinburgh-global.ed.ac.uk/study-and-work-away-service/study-exchanges/where-can-i-go/partner-guidance/victoria-university))
     said "guaranteed if you apply by 1 May".
   - The [NUS sheet (2025)](https://www.nus.edu.sg/gro/docs/default-source/prog/sep/pu/nz/sep_new_zealand_wellington.pdf)
     and a [University of Texas page](https://utdirect.utexas.edu/apps/abroad/student/pgm_list/detail/nlogon/970/)
     say it is **not guaranteed**.
-  - Plan as if it is not guaranteed. Apply for a hall as soon as hall applications open
-    (1 April for Trimester 2). Contact: `accommodation@vuw.ac.nz`.
+  - Plan as if it is not guaranteed and apply as soon as hall applications open.
+    - One general VUW page says 1 April for Trimester 2, another says 1 August. **Unverified**,
+      so ask.
+    - Contact: `accommodation@vuw.ac.nz`.
 - **Application.** For Trimester 2, 2027: applications open **1 April 2027**, CF nominates you by
   **15 April 2027**, and you apply by **1 May 2027** (VUW partner page).
 - **Fees.** No tuition to VUW on exchange.
 - **English.** Exchange students fall under VUW's
   [standard undergraduate requirement](https://www.wgtn.ac.nz/international/applying/entry-requirements/english-language/standard-undergraduate):
-  IELTS Academic **6.0 overall, no band below 5.5** (or Cambridge C1/C2 169, no skill below 162).
+  IELTS Academic **6.0 overall, no band below 5.5** (or Cambridge C1/C2 169, no skill below 162;
+  TOEFL iBT 80 is also listed according to a search excerpt).
   - Older partner sheets mention that a home-university letter could replace a test; not confirmed for 2027.
 - **Visa, living costs:** not researched. VUW sends this after nomination.
 - **Biology courses that fit you.** VUW was the first university in New Zealand to offer a marine
@@ -183,42 +205,50 @@ Sources:
 
 - Fudan's own [incoming courses page](https://ogp.fudan.edu.cn/16092/list.htm) and its **Fall 2026
   undergraduate English-taught course list** (an .xlsx, parsed for this note).
-- A Fudan 2025–26 exchange fact sheet (Department of Chinese, which repeats the university-wide
-  rules) via the [University of Cologne](https://chinastudien.phil-fak.uni-koeln.de/sites/sinologie/Textdateien/Veranstaltungen/Fact_Sheet_for_Incoming_Exchange_Student__Fudan__2025_.pdf).
+- **Fudan's 2026–27 university-level exchange fact sheet** (Office of Global Partnerships), via
+  a [partner mirror (HSE)](https://studyabroad.hse.ru/mirror/pubs/share/1182796240). This is the
+  primary source below.
+- A 2025–26 fact sheet of Fudan's Department of Chinese via the
+  [University of Cologne](https://chinastudien.phil-fak.uni-koeln.de/sites/sinologie/Textdateien/Veranstaltungen/Fact_Sheet_for_Incoming_Exchange_Student__Fudan__2025_.pdf).
+  Used only where the 2026–27 sheet is silent; its rules can differ from the university's.
 
 Details:
 
 - **Term.**
-  - Fall 2025: classes 1 Sep 2025 – 6 Jan 2026, exams 25 Dec – 5 Jan.
-  - Fall 2026: exam dates in the course list fall between ~21 and 31 Dec 2026.
-  - Expect early September to early January in 2027. That is 18 weeks.
-- **Load.** 6–15 Fudan credits (2–8 courses), **10 on average**.
+  - Fall 2026 semester: **30 August 2026 – 9 January 2027** (2026–27 sheet). Exam dates in the
+    course list fall between ~21 and 31 Dec 2026.
+  - Expect a similar late August to early January span in 2027: 18 weeks, 16 teaching + 2 exam.
+- **Load.** 6–15 Fudan credits (2–8 courses), **10 on average** (Department of Chinese 2025–26
+  sheet; the 2026–27 sheet does not state a load).
   - One credit = one 45-minute class hour per week.
   - Almost all English-taught courses are **2 credits**, so you would take **5 or more courses**.
     How CF counts that towards 30 EC is a question for the coordinator.
-- **Entry and deadlines.** Minimum GPA 2.8/4.0. For the fall semester: nomination by 30 April,
-  application by 20 May, application processing 20 March – 10 June.
-- **Switching faculties.** "Yes. As long as the courses can be registered online successfully."
-  - Closed to exchange students: MBA, LLM and medical courses, and special faculty programmes.
-  - Chinese-taught courses need **HSK 4** (department sheet) or **HSK 5** (2025–26 university
-    sheet). Not relevant unless you speak Chinese.
+- **Entry and deadlines (2026–27 sheet).**
+  - ⚠️ **Minimum GPA 3.0 on a 4.0 scale** (or equivalent). This is the highest bar of the four, so
+    check how CF converts your grades.
+  - Fall: nomination by **10 April**, application by **21 April**.
+  - You choose one programme. "General Advanced" (undergraduate courses) is the right one;
+    the others are the Chinese Language Program and "Senior Advanced", which is master-level EMA
+    courses.
+- **Switching faculties.** Courses from different schools are allowed. The 2025–26 department sheet
+  says: "As long as the courses can be registered online successfully."
+  - Closed to exchange students: MBA, LLM and medical courses (incl. undergraduate medicine),
+    special faculty programmes, and graduate courses other than EMA.
+  - Chinese-taught courses need **HSK 5 (score above 210)**. Not relevant unless you speak Chinese.
   - Fudan's English list has **142 courses for Fall 2026**, and only about 10 are biology,
     environment or health. Two thirds come from languages, management, economics and finance.
-- **Housing.** On-campus housing is **not guaranteed**.
-  - You book online yourself, about one month after admission.
-  - Rates: Main Building single RMB 120/day, double RMB 80/day. Supplementary Building single
-    in a shared apartment RMB 65/day. Plus a RMB 800 prepaid reservation, a RMB 200 deposit and utilities.
-  - Fallback: Unijia International Student Village, 15 min walk: single RMB 180–220/day,
-    double RMB 120/day.
+- **Housing.** ⚠️ The 2026–27 sheet says: **"On-campus accommodation is not available."**
+  - Budget **RMB 3,000–6,000 per month** for private housing.
+  - The 2025–26 department sheet named Unijia International Student Village (15 min walk) as a
+    private option: single RMB 180–220/day, double RMB 120/day.
 - **English.** For English-taught courses: **TOEFL iBT 90 (or 4.5 on the new scale) or IELTS 6.5,
   no band below 6.0**.
-  - The 2024–25, 2025–26 and 2026–27 Fudan university fact sheets, as quoted by partner
-    universities, all give this.
+  - Confirmed on the 2026–27 university sheet; the 2024–25 sheet gives the same.
   - Sheets from 2023–24 and earlier said 80 / 6.0.
   - This is the **highest bar of the four**.
 - **Visa and insurance.** An **X2** student visa for one semester. Chinese compulsory health
   insurance costs about RMB 400 per semester.
-- **Living costs (fact sheet).**
+- **Living costs (2026–27 sheet).**
   - Food about RMB 6,000 per semester.
   - Personal expenses about RMB 1,000 per month.
   - Books about RMB 500.
@@ -320,7 +350,8 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 4. **Can the CEFR B2 letter for Newcastle come from CF,** and is the Netherlands on UON's list?
 5. **Has any CF student recently been housed by Wellington?** Its guarantee is not confirmed.
 6. **Will Marco Polo grant amounts be known before 3 January?**
-7. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
+7. **How does CF express my grade average on a 4.0 scale?** Fudan requires GPA 3.0, Newcastle 2.0.
+8. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
    third-year minor, or does it expect a minimum level?
 
 ## Gaps in this note
@@ -337,7 +368,7 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
   handbook/class schedule, Fudan's list around July/August 2027.
 - Visa costs were not researched for any destination beyond what the fact sheets mention.
 
-## Verification log (second pass, 3 December 2026)
+## Verification log (second pass + independent review, 3 December 2026)
 
 | Claim | Status | Source |
 |---|---|---|
@@ -349,11 +380,13 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 | Wellington 1 point = 0.5 ECTS; 45–60 points | ✅ Confirmed (VUW pages via search) | VUW exchange and law pages |
 | Wellington IELTS 6.0 / 5.5 | ✅ Confirmed (VUW page via search) | VUW standard undergraduate requirements |
 | Wellington nomination 15 Apr / application 1 May 2027 | ✅ Confirmed (VUW page via search) | VUW partner page |
-| Wellington housing guarantee | ❌ **Not confirmed**; downgraded | VUW partner page (silent), NUS and UT (not guaranteed) |
-| Wellington BIOL 271 in Trimester 2, 20 pt | ✅ 2025 offering confirmed; 2027 not yet published | VUW course page via search |
+| Wellington housing guarantee | ❌ **Disputed** | VUW partner page silent; VUW study-abroad page "guaranteed"; NUS and UT "not guaranteed" |
+| Wellington orientation 28 Jun 2027 | ✅ Confirmed (VUW page via search) | VUW partner page |
+| Wellington BIOL 271 in Trimester 2 | ✅ 2025 offering confirmed; 2027 not yet published; 20 pt not re-confirmed | VUW course page via search |
 | Newcastle Semester 2 dates, housing, English, EP rule | ✅ Confirmed | UON 2026–27 information guide |
-| Newcastle ENVS3003 10 units + assumed knowledge | ✅ Confirmed | UON handbook via search |
+| Newcastle ENVS3003 assumed knowledge | ✅ Confirmed; it is advisory and does not block enrolment | UON handbook and glossary via search |
 | Newcastle CEFR letter covers the Netherlands | ❓ Open | table not published in indexed form |
 | Fudan TOEFL 90 / IELTS 6.5 | ✅ Confirmed (three yearly sheets, via partners) | Fudan fact sheets 2024–27 |
-| Fudan load, housing, restrictions | ✅ Confirmed | Fudan 2025–26 fact sheet |
+| Fudan housing, GPA, deadlines, HSK | ✅ Corrected to the 2026–27 university sheet (was stale department sheet) | Fudan 2026–27 fact sheet (HSE mirror) |
+| Fudan credit load | ⚠️ Partial: only the 2025–26 department sheet | Department of Chinese sheet |
 | Fudan Fall 2026 English course list | ✅ Confirmed | ogp.fudan.edu.cn xlsx |
