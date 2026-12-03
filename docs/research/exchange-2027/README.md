@@ -1,4 +1,4 @@
-# Marco Polo exchange 2027/28: biology at four partner universities
+# Marco Polo exchange 2027/28: biology at four partner universities (plus a quick review of the rest)
 
 An overview for a Campus Fryslân (CF) **Global Responsibility & Leadership** student picking a
 Marco Polo destination for the Fall 2027 minor semester. The focus is biology courses, specifically
@@ -25,6 +25,9 @@ mostly not published yet, so most dates below are the **2026 pattern** and are l
 | Student housing | **Not guaranteed** | **Disputed**: VUW pages and partner sheets differ | **None on campus**: private housing only | **Guaranteed** and expected |
 | English test | IELTS 6.0 (each band 6.0) / TOEFL 70 / Duolingo 110, or a B2 letter | IELTS 6.0, no band below 5.5 | TOEFL iBT 90 / IELTS 6.5 (no band below 6.0) | Proof not normally required; expected level IELTS 6.0 / TOEFL iBT 80 |
 | Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | GPA not found; nominate by 15 Apr, apply by 1 May 2027 | **GPA 3.0/4.0**; nominate by 10 Apr, apply by 21 Apr | HKUST application window early Feb – 31 Mar *(2026 pattern)*; expects 2 completed years of study |
+| Est. cost per semester, zł (no flights) | **25,300–39,800** (visa alone ≈ 6,800 zł) | **17,300–23,500** flatting; ≈ 27,000 hall | **15,300–23,600** (X2 visa not included) | **22,000–29,800** (visa, hall and insurance inside) |
+| Global-health-type courses | None found for undergraduates | **HLWB 201 Global Health and Wellbeing** (15 pt) | 2 public-health courses (1–2 credits) | Population Health, Environment and Health, Microbiology |
+| Housing outside the university | Hard (tight market; on-campus not guaranteed) | Moderate | Required; many short-stay options at a premium | Only with special approval |
 
 **Suggestion** (my judgement, not a CF rule): for your interests, rank **HKUST first**. It has the
 widest English-taught marine, ecology and health catalogue, guaranteed housing and two spots.
@@ -54,6 +57,10 @@ requisite does), and your ecology coursework covers much of it. Its real drawbac
 
 Pick **Fudan** only if China itself is the priority. For biology it is the weakest of the four, and it has no on-campus housing and the highest GPA bar (3.0).
 You may list up to three choices.
+
+**If global health is a real interest:** Wellington is the only partner with a course literally
+called *Global Health and Wellbeing* (HLWB 201), which moves it up. HKUST still covers the most
+ground across your three interests (marine, ecology, health). See the global health section below.
 
 ## What CF and the University of Groningen require (from the info session, 12 Nov 2026)
 
@@ -339,6 +346,172 @@ Watch the exclusions: LIFS 1020 excludes LIFS 2060 (Biodiversity), so you would 
 between them. Closed or hard for you: OCES 2005 (majors only), OCES 4204/4301/4203 (year 3–4 majors only), and
 courses that need university chemistry, physics or programming (OCES 2002, 2003, 3301).
 
+## Budget in PLN (one semester)
+
+**Exchange rates** (NBP mid rates, 3 December 2026, from [api.nbp.pl](https://api.nbp.pl/)):
+1 AUD = 2.7187 zł, 1 NZD = 2.2177 zł, 1 HKD = 0.5234 zł, 1 CNY = 0.6158 zł, 1 EUR = 4.4418 zł.
+Rates will move before 2027, so treat the zł figures as ±10%.
+
+**What the numbers include.**
+- Host costs only: housing, insurance, visa where known, and day-to-day living.
+- UG tuition is **not** counted. You pay it whichever option you pick, and all four partners waive their own tuition.
+- No Marco Polo grant is deducted; its amount is unknown ("significantly lower than before").
+- **Flights are excluded.** I did not research fares.
+- Assumed: an **EU passport**. Visa costs and rules differ for other passports.
+
+| | Duration used | Low (zł) | High (zł) | What is in it |
+|---|---|---|---|---|
+| **HKUST** | one term | **21,983** | **29,834** | HKD 17,000 UG exchange fee (hall, visa, insurance) + living HKD 25,000–40,000. Every figure is from HKUST pages |
+| **Fudan** | 4.5 months | **15,333** | **23,647** | Private housing RMB 3,000–6,000 per month + food RMB 6,000 + personal RMB 1,000 per month + books RMB 500 + insurance RMB 400. **X2 visa fee not included (not found)** |
+| **Newcastle** | 16 weeks | **25,342** | **39,759** | On-campus A$249–478 per week + OSHC A$430–480 + student visa **A$2,500** + living (my assumption, A$150–250 per week) |
+| **Wellington** (flatting) | 18 weeks | **17,254** | **23,463** | Room NZ$150–230 per week + utilities NZ$30–50 + groceries (my assumption, NZ$100–150) + personal NZ$105 + visa NZ$850–950. **Insurance not included** |
+| **Wellington** (catered hall) | 18 weeks | ≈ **26,994** | ≈ **27,216** | VUW's own sample budget NZ$629 per week (2025 rate) + visa |
+
+**How solid the figures are.**
+- **HKUST:** [official information sheet 2026–27](https://international.tau.ac.il/sites/english.register.tau.ac.il/files/media_server/TAU%20international/Out%20Exchange/Fact%20Sheets/spring%202027/HKUST%20Fact%20Sheet%202026-27%20%281%29.pdf) and [living matters](https://studyabroad.hkust.edu.hk/inbound/arrival/living-matters).
+- **Fudan:** [2026–27 university sheet](https://studyabroad.hse.ru/mirror/pubs/share/1182796240) and the [Fudan off-campus housing list (Sept 2025)](https://iss.fudan.edu.cn/OffCampusHousingList.pdf).
+- **Newcastle rents:** [UON room types and fees](https://www.newcastle.edu.au/study/student-living/how-much-does-it-cost/room-types-and-fees), 2026 range A$249.45–477.76 per week, including utilities and Wi-Fi.
+- **Newcastle visa:** A$2,500 for subclass 500 from 1 July 2026, from secondary sources such as [IDP](https://www.idp.com/australia/study-to-migrate/australian-visa-fee-increases/). I did not read the Home Affairs page. Some sources mention a lower A$2,050 tier for some non-award students; whether you qualify is **unverified**.
+- **Wellington:** hall prices from the VUW *Money Matters* guide (2025), room rents from [Trade Me](https://www.trademe.co.nz/) listings, visa from the [INZ page](https://www.immigration.govt.nz/visas/fee-paying-student-visa/) ("from NZ$750") plus a NZ$100 tourism levy quoted by third parties. The INZ page and third parties disagree (NZ$750 vs 850), so I used NZ$850 as the high end.
+- **My assumptions** (grocery and living figures for Newcastle and Wellington) are marked above. Newcastle's living cost is the weakest number; replace it with the [Study Australia calculator](https://www.studyaustralia.gov.au/) result (UON says to select Sydney).
+
+**Reading the table.**
+- **Fudan is cheapest on paper**, but it has no on-campus housing and the highest GPA bar (3.0).
+- **HKUST is the only option where the total is fully documented**, and its housing is guaranteed.
+- **Newcastle is the most expensive**, mainly because of the A$2,500 visa (≈ 6,800 zł) and A$249–478 per week for on-campus housing.
+- **Wellington** depends on housing: flatting is cheap but uncertain, a catered hall is about as costly as Newcastle.
+
+**Rough flights (unresearched, my guess; check Google Flights).**
+- Europe–Hong Kong or Shanghai return: roughly 3,500–6,000 zł.
+- Europe–Australia or New Zealand return: roughly 6,000–9,500 zł.
+- The southern hemisphere trip is therefore likely to add 2,500–3,500 zł more than the Asian one.
+
+**For comparison, Erasmus+ in Europe.**
+- The Erasmus+ grant is **€330–390 per month** (CF slides), which is about 1,466–1,732 zł per month. For 4–5 months that is roughly 5,900–8,700 zł.
+- Kraków (Jagiellonian): dorm about 560–610 zł per month, and one fact sheet estimates 3,000–3,300 zł per month in total, so roughly 13,500–16,500 zł for 4.5–5 months.
+- Turku: student housing (TYS) is €300–500 per month, about 1,333–2,221 zł.
+- No visa for EU citizens.
+
+## Finding housing outside the university: how hard is it?
+
+My difficulty ratings are **judgement**, built on asking prices and a few official statements. I found
+no vacancy data for Wellington or Hong Kong.
+
+| | Do you need it? | Difficulty | Evidence |
+|---|---|---|---|
+| **HKUST** | **Practically no.** Opting out of the hall needs "justification" and "special approval" | n/a | The hall is guaranteed and included in the HKD 17,000 fee. If you did go off campus: rooms at Tai Po Tsai village HK$4,000–7,000 per month (asking, early 2026), co-living beds HK$5,400–8,273 per month, leases often 5–6 months, agent commission possible. HKUST runs an [off-campus housing portal](https://offcamphouse.hkust.edu.hk/Housing-Search) |
+| **Fudan** | **Yes**, there is no on-campus housing | **Moderate** | Lots of short-stay supply 5–12 minutes' walk away: serviced apartments RMB 3,000–6,500 per month, hotels from RMB 209 per day, listed by Fudan's office (it does not recommend any). But 3–5 month leases can carry a surcharge (one listing: +RMB 1,000 per month), and listing sites carry scam warnings. Book early and check in person |
+| **Newcastle** | Likely, since on-campus is not guaranteed | **Hard** | Rents rose 6.3% over the year to March 2026 ([UON Hunter Insight Dashboard](https://www.newcastle.edu.au/research/centre/regional-futures/hunter-insight-dashboard/hunter-insight-dashboard-june-2026/house-prices)). Vacancy about 1.1% (low-quality source, **unverified**). No room-share price data found. UON's accommodation info lists homestay as an option (search excerpt, not in the 2026–27 guide). UON's Student Living team helps with off-campus |
+| **Wellington** | Possibly, since the hall guarantee is disputed | **Moderate** | Rooms NZ$150–350 per week plus NZ$30–50 utilities, bond 3–4 weeks (about NZ$800). Many flats are on fixed-term tenancies; some landlords ask for proof of employment, which may exclude exchange students; boarding-house rooms are more flexible. VUW says to apply for accommodation early and before you are accepted |
+
+**Practical order of play.**
+1. Apply for university housing as early as each partner allows, even before nomination.
+2. Treat off-campus as plan B everywhere except HKUST.
+3. If you pick Newcastle or Wellington, start the off-campus search about 3 months before arrival.
+
+## Global health and health-related biology courses
+
+You have no university biology yet, so I only list courses with no prerequisite or an intro-level one.
+Term offered in 2027 is **not published** for any of these.
+
+**Wellington** has the only course explicitly titled global health.
+
+| Code | Title | Points | Notes |
+|---|---|---|---|
+| HLWB 201 | Global Health and Wellbeing | 15 | Second year. Communicable and non-communicable diseases, health literacy, health promotion. Listed for exchange students on [UCEAP](https://uceap.universityofcalifornia.edu/print/pdf/node/62901). Prerequisites **not found** |
+| HLWB 103 | Introduction to Human Biology for Health | 15 | 100-level. Ran in Trimester 2 in 2024. Best entry point without biology |
+| HLWB 202 | Health and Wellbeing in Aotearoa New Zealand | 15 | Second year |
+| HLWB 204 | (health psychology course, title unconfirmed) | ? | Health psychology major course |
+
+HLWB 302 is closed to exchange students. HLWB courses are 15 points, so 60 points means four courses.
+
+**HKUST** has no medical or public-health school that I found, but its catalogue has health-related options
+([2026–27 catalogue](https://prog-crs.hkust.edu.hk/ugcourse/2026-27/SOSC)). All are 3 credits.
+
+| Code | Title | Prerequisite / note |
+|---|---|---|
+| SOSC 3400 | Population Health | none listed; health disparities, demographic and epidemiological transitions |
+| ENVR 1030 | Environment and Health | none; for students of all backgrounds |
+| LIFS 1020 | Biology of Human Health | leading causes of death, environment and society; exclusions apply (see above) |
+| LIFS 3060 | Microbiology | co-requisite LIFS 2040 or LIFS 2060; covers infectious diseases locally and internationally |
+| SOSC 2310 | Introductory Environmental and Health Economics | none listed |
+| SOSC 3990 | Health Psychology | needs SOSC 1960, 1980 or 1969 (intro psychology) |
+| SOSC 3610 | Adversity and Biological Social Science | none listed; social adversity and health |
+| SOSC 1420 / 3120 / 3250 | Poverty / Economic Development / Gender and Development | development context for global health |
+| LIFS 4550 | Biochemistry of Nutrition | 4000-level |
+
+**Fudan** has two public-health courses on the Fall 2026 English list, both short.
+
+| Code | Title | Credits |
+|---|---|---|
+| GEEC20077.01 | Health for All: Public Health Practices in China (School of Public Health, newly added) | 2 |
+| GEEC20051.01 | Air Pollution, Climate Change and Health (School of Public Health) | 1 |
+| PSYC20001.01 | Introduction to Psychology | 3 |
+| ECON30148H.01 | Development Economics (H) | 4 |
+| BIOL50016 | Bioethics | 2 |
+
+**Newcastle:** I found **no undergraduate global health course**. The only match, PUBH6304 *Global Health*, is a
+postgraduate (6000-level) course that needs a health background ([page](https://www.newcastle.edu.au/course/PUBH6304)),
+and "some health courses are also restricted" for exchange students. Newcastle is the weakest for this interest.
+
+**Other partners:** see the next section. Nothing I found covered global health specifically; the
+University of Geneva is the one to ask about (it is a global-health hub, but its main teaching language is French).
+
+## Other options CF offers (quick review)
+
+### Other routes for the minor (CF info session)
+
+| Route | Deadline | Notes |
+|---|---|---|
+| Marco Polo (outside Europe) | **3 January 2027** | 15 universities, 24 spots in total |
+| Erasmus+ (Europe) | 14 February 2027 (window 25 Jan – 14 Feb) | 20 universities, 33 spots; grant €330–390 per month |
+| Erasmus+ ICM (non-EU) | February 2027 (TBD) | Published early 2027; tuition waiver, some grants; needs faculty nomination |
+| Free mover | own arrangement | You pay tuition at the host; **no grants**; extra fees possible |
+| Internship + courses | 1 April 2027 (recommended) | NL or abroad; BoEx approval and an internship plan |
+| Personal minor (NL) / University minor or pre-master | 1 April 2027 / May–July 2027 | University minors need no BoEx approval |
+
+### The other 11 Marco Polo partners
+
+"Fit" is my read of what I found. Most course lists are not published until summer 2027.
+
+| University | Spots | Term and language | Fit for biology / ecology / health | Watch out for |
+|---|---|---|---|---|
+| **Dalhousie** (Canada) | 1 | Fall about 8 Sep – 11 Dec (2026 pattern), English | **Marine biology: strong.** Courses include BIOL 3761 Marine Ecology (fall) and OCEA 2002 The Blue Planet (no prerequisite) | **Fall-only exchange students are not eligible for residence**. Biology majors need six core 2000-level courses; check prerequisites. Dalhousie's own deadline: 1 May |
+| **National Taiwan University** | 3 | Fall Sep–Dec. Most courses in Mandarin, but 1,800+ English-taught classes | **Biology: good.** College of Life Science offers "a diverse" set of English bio-related courses | Dorm: sources disagree on whether exchange students are guaranteed one. English: about TOEFL 72 / IELTS 5.5 |
+| **Gadjah Mada** (Indonesia) | 4 | Fall Aug–Dec. English programmes | English offer: economics, management, international relations, public policy, **environmental geography**. No biology or public health found | Medicine and dentistry are not open. Most spots of any partner |
+| **Yonsei** (Korea) | 1 | Fall Sep–Dec. 1,200+ English courses | **Life Science and Biotechnology** open to exchange students. Global health not found | Medicine, nursing, pharmacy, law and others restricted. Dorms: SK Global House and International House. Yonsei's own fall window 1 Mar – 15 Apr |
+| **Korea University** | 1 | Fall Sep–Dec. About 40% of courses in English (2025 partner guide) | Life sciences not found | KU "cannot guarantee any courses". Course lists come out in July |
+| **Tohoku** (Japan) | 2 | Their "fall" runs 1 Oct – about early Feb or Mar | English programmes (JYPE, IPLA, COLABS, DEEP for natural science). Life science not found | **Calendar clash risk**: classes run into February, overlapping CF's spring semester (UG's starts 7 Feb 2028) |
+| **Presidency University** (Kolkata) | 1 | English. Dates on the acceptance letter | No biology listing found | Needs nomination and possibly an English test. Twin room about €300 per month |
+| **Universidad de Antioquia** (Colombia) | 1 | **Spanish.** B1 (preferably B2) required | Few English courses | Poor fit unless you speak Spanish |
+| **Javeriana** (Colombia) | 2 | Mostly Spanish. B1 Spanish required; some English courses (B2 English) | Low | Medicine excluded; same Spanish caveat |
+| **Thapar** (India) / **NTUST** (Taiwan) | 1 / 2 | **Not researched** | NTUST is a science and technology university, likely engineering-heavy (unverified) | Thapar: no exchange information found |
+
+### The 20 Erasmus+ partners
+
+The CF slides warn that courses in **Spain, Portugal, Italy, Germany and Romania are often not in English**.
+That covers 11 of the 20 partners (19 of the 33 spots): Granada, Salamanca, Coimbra, Padova, Pavia, Siena,
+Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are below.
+
+| University | Spots | What I found |
+|---|---|---|
+| **Jagiellonian** (Kraków, PL) | 2 | **Faculty of Biology lists English courses for Erasmus+ students** (B1 English minimum). Dorm 560–610 zł per month. Cheapest overall |
+| **Turku** (FI) | 2 | Courses in English mostly at MA level, some BA. Autumn Sep–Dec. Student housing €300–500 per month, **"some exchange students might not get a room"** |
+| **Åbo Akademi** (FI) | 2 | Not researched |
+| **Trinity College Dublin** (IE) | 1 | English. A 2027–28 science mobility leaflet exists ([TR060](https://www.tcd.ie/media/tcd/science/pdfs/TR060-Global-Mobility-Information-Leaflet-2027-2028.pdf)), which I did not read |
+| **Vilnius** (LT) | 2 | English B2 requirement (Coimbra Group factsheet, partly legible) |
+| **Geneva** (CH) | 2 | **Main language French**; some courses in English, indicated by the English course title. French B1 and English B2 requested. Master's classes are not open to Bachelor's students. Global health courses not verified |
+| **Graz** (AT), **Poitiers** (FR), **Eötvös Loránd** (HU) | 1 each | Not researched. Poitiers is a French-language university (unverified) |
+
+### Quick verdict
+
+- **Best alternatives to the four for your interests:**
+  1. **National Taiwan University** (3 spots, English life-science courses).
+  2. **Dalhousie** (marine biology, but you would need to find your own housing).
+  3. **Jagiellonian or Turku through Erasmus+** (cheap, no visa, English courses).
+- **Skip unless you speak the language:** Antioquia, Javeriana, and most Spanish, Portuguese, Italian, German and Romanian Erasmus+ partners.
+- **Timing matters.** Marco Polo selection is published 18 January 2027 and the Erasmus+ window opens 25 January. Whether you can apply to both is not in the slides: ask CF.
+
 ## Questions to bring to the CF exchange team (Q&A, 10 December)
 
 1. **Which of the four are central MFE places and which are CF agreements?** It changes who
@@ -351,7 +524,9 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 5. **Has any CF student recently been housed by Wellington?** Its guarantee is not confirmed.
 6. **Will Marco Polo grant amounts be known before 3 January?**
 7. **How does CF express my grade average on a 4.0 scale?** Fudan requires GPA 3.0, Newcastle 2.0.
-8. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
+8. **Can I apply to Marco Polo and Erasmus+ in the same year?** The Erasmus+ window opens 25 January, a week after Marco Polo results.
+9. **Will CF cover or reimburse any visa costs?** Newcastle's visa alone is about 6,800 zł.
+10. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
    third-year minor, or does it expect a minimum level?
 
 ## Gaps in this note
@@ -366,7 +541,13 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 - No partner has published 2027 term dates yet, except Wellington.
 - Term-by-term course offerings for 2027 are not out yet. Newcastle's and HKUST's appear in the
   handbook/class schedule, Fudan's list around July/August 2027.
-- Visa costs were not researched for any destination beyond what the fact sheets mention.
+- Visa costs: Australia and New Zealand come from secondary sources and third parties; the China X2 fee
+  and the Hong Kong visa detail were not found.
+- Flights, Wellington insurance, and day-to-day living costs for Newcastle and Wellington are my
+  assumptions or not researched.
+- Not researched: Thapar, NTUST, Åbo Akademi, Graz, Poitiers, Eötvös Loránd; Korea University and
+  Gadjah Mada have no biology or housing detail.
+- Global health at the other partners (Geneva, Yonsei, NTU) was not verified.
 
 ## Verification log (second pass + independent review, 3 December 2026)
 
@@ -390,3 +571,13 @@ courses that need university chemistry, physics or programming (OCES 2002, 2003,
 | Fudan housing, GPA, deadlines, HSK | ✅ Corrected to the 2026–27 university sheet (was stale department sheet) | Fudan 2026–27 fact sheet (HSE mirror) |
 | Fudan credit load | ⚠️ Partial: only the 2025–26 department sheet | Department of Chinese sheet |
 | Fudan Fall 2026 English course list | ✅ Confirmed | ogp.fudan.edu.cn xlsx |
+| NBP exchange rates 3 Dec 2026 | ✅ Fetched | api.nbp.pl |
+| HKUST opt-out of hall needs special approval; fee HKD 17,000 | ✅ Confirmed | HKUST 2026–27 information sheet |
+| Fudan housing list and rent ranges | ✅ Confirmed (asking prices, Sept 2025) | Fudan ISS off-campus housing list |
+| Newcastle on-campus A$249.45–477.76 per week | ✅ Confirmed (UON via search) | UON room types and fees |
+| Newcastle subclass 500 fee A$2,500 | ⚠️ Secondary sources only | IDP and others; not Home Affairs |
+| Wellington visa NZ$750–850 + levy | ⚠️ Sources disagree | INZ page ("from NZ$750") vs third parties |
+| Wellington HLWB 201 Global Health and Wellbeing, 15 pt | ✅ Confirmed (programme document, UCEAP); term and prerequisites not found | VUW Bachelor of Health document, UCEAP |
+| HKUST SOSC / ENVR / LIFS health courses | ✅ Confirmed in the 2026–27 catalogue; term unknown | prog-crs.hkust.edu.hk |
+| Newcastle has no undergraduate global health course | ⚠️ Not found (absence of evidence) | UON course pages via search |
+| Other partners (Dalhousie, NTU, Gadjah Mada, Yonsei, Korea, Tohoku, Presidency, Colombia, Turku, Jagiellonian, Geneva) | ⚠️ Partial, search excerpts and partner fact sheets | see the table |
