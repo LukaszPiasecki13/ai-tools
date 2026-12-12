@@ -83,26 +83,32 @@ For Arduino (AVR legacy), wrap PROGMEM reads with `pgm_read_byte()` / `pgm_read_
 
 ## Structured Serial Log Tagging
 
-All significant events logged to the serial monitor should use a consistent tag format: `[TAG]` at the start of each line, where TAG is a short, consistent name for the subsystem (e.g., `[MODEM]`, `[NET]`, `[HTTP]`, `[LED]`, `[BOOT]`). This allows tools and agents to parse logs reliably:
+Every line the firmware writes to the serial monitor carries a timestamp, a level and a short tag naming the subsystem (`BOOT`, `NET`, `MODEM`, `HTTP`, `LED`), in fixed columns so the message always starts in the same place. Route output through one logging macro or function instead of calling `Serial.print` directly; that keeps the format in one place and allows level filtering. Brackets around the tag (`[NET]`) are one valid style; pick one per project and use it everywhere.
+
+```
+         2.415 INFO BOOT   == Network ==
+         9.874 INFO BOOT   == Network: ok (7459 ms) ==
+11-22 23:25:23 WARN NET    Registration lost, reconnecting
+11-22 23:25:31 ERR  HTTP   Send failed: status 503
+```
+
+- One line per event and its result; do not log "Starting X..." when the next line reports the outcome. Step-by-step detail belongs at debug level.
+- Mark boot phases with one entry line and one result line (`ok` or `FAILED` plus duration), so a captured log shows where the device stopped.
+- No banners, blank lines, progress dots or repeated per-item lines; summarise a list (flags, scanned addresses) in one line.
+- Errors say what to check when that is known (`check antenna, SIM, coverage`).
 
 ```cpp
-Serial.println("[BOOT] Starting device...");
-Serial.println("[NET] Attempting connection...");
-Serial.print("[HTTP] Status: ");
-Serial.println(statusCode);
-
-// Bad: no tag or inconsistent formatting
+// Bad: no tag or level, inconsistent formatting, one fact spread over three lines
 Serial.println("Device started");
-Serial.println("Connecting...");
 Serial.print("HTTP Status = ");
 Serial.println(statusCode);
 ```
 
 Success and failure markers should be explicit and easily searchable:
-- Success: lines containing "OK", "SUCCESS", "200", "connected", "established", or project-specific success flags.
-- Failure: lines containing "ERROR", "FAIL", "TIMEOUT", "403", "timeout", or panic/backtrace indicators like `Guru Meditation Error`.
+- Success: lines containing "ok", "connected", "established", "200", or project-specific success flags.
+- Failure: lines containing "ERR", "FAIL", "TIMEOUT", "403", "timeout", or panic/backtrace indicators like `Guru Meditation Error`.
 
-`[TAG]` is one convention; a project may instead use numbered steps (`[1] Powering modem...`) or another scheme — match whatever the file already uses rather than converting it. Document your project's own log vocabulary (tag list, success/failure markers) in a project README or comments, especially if you plan to use log-parsing tools or agents.
+A project may use another scheme (numbered steps such as `[1] Powering modem...`) — match whatever the file already uses rather than converting it. Document your project's own log vocabulary (tag list, level names, success/failure markers) in a project README or comments, especially if you plan to use log-parsing tools or agents.
 
 ## Pin Constants and Hardware Wiring
 

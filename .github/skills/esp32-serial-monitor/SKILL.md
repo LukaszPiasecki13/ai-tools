@@ -76,18 +76,19 @@ If more than one candidate port matches, list them and ask which one to use — 
 
 ## Log Format
 
-Don't assume a fixed log schema. Many ESP32 projects use a tagged format like:
+Don't assume a fixed log schema. Two common shapes:
 
 ```
-[<timestamp>][TAG] LEVEL - message
+[<timestamp>][TAG] LEVEL - message                    bracketed tag
 [30008][ENROLL] INFO - Code accepted: ABCD****
-[BOOT] ERROR - Modem init failed
+<time> LEVEL TAG  message                             fixed columns, no brackets
+11-22 23:25:23 WARN NET    Registration lost, reconnecting
 ```
 
-parsed with something like `\[(\d+)?\]\[(\w+)\]\s+(\w+)\s*-?\s*(.*)` — but grep the actual
-firmware's `Serial.print`/`Serial.println` calls first to confirm the real convention
-(tag set, separator, whether a timestamp is even present) before reusing this regex. Treat
-the pattern above as a starting point, not a given.
+`esp32_serial.py` parses both (`parse_log_line`). Grep the actual firmware's logging macro and
+`Serial.print`/`Serial.println` calls first to confirm the real convention (tag set, separator,
+whether a timestamp is even present, level names such as `ERR`/`ERROR`) before reusing a
+pattern. Treat the patterns above as a starting point, not a given.
 
 ## Test Sequence Template
 

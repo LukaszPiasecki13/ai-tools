@@ -36,10 +36,10 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 402 |
-| `cpp-embedded-coding-standards` | 2 024 |
+| `cpp-embedded-coding-standards` | 2 206 |
 | `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 300 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -54,7 +54,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `jira-board-extractor` | skill | 54 | 2 017 |
 | `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |
-| `esp32-serial-monitor` | skill | 106 | 1 509 |
+| `esp32-serial-monitor` | skill | 106 | 1 544 |
 | `/ai-tools:security-scan` | command | 0 | 1 093 |
 | `sdlc-run` | skill | 125 | 1 028 |
 | `/ai-tools:fastapi-endpoint` | command | 0 | 963 |
@@ -83,7 +83,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 17 scripts (about 60 004 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 17 scripts (about 60 144 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 

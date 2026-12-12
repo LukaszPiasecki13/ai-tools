@@ -78,18 +78,32 @@ class ESP32SerialMonitor:
         return self.read_until_timeout(timeout_ms)
 
     def parse_log_line(self, line: str) -> Optional[Dict]:
-        """Extract tag, level, timestamp from a `[timestamp][TAG] LEVEL - message` line.
+        """Extract tag, level, timestamp from a log line.
 
-        This is a common convention, not a universal one - confirm the project's actual
-        log format (grep its Serial.print/Serial.println calls) before relying on it.
+        Understands `[timestamp][TAG] LEVEL - message` (bracketed) and
+        `<time> LEVEL TAG  message` (fixed columns, e.g. `11-22 23:25:23 WARN NET    text`).
+        Both are common conventions, not universal ones - confirm the project's actual log
+        format (grep its logging macro / Serial.print calls) before relying on them.
         """
-        match = re.match(r"\[(\d+)?\]\[(\w+)\].*?(\w+)\s*-?\s*(.*)", line)
+        match = re.match(r"\[(\d+)?\]\[(\w+)\]\s+(\w+)\s*-?\s*(.*)", line)
         if match:
             timestamp, tag, level, message = match.groups()
             return {
                 "timestamp": int(timestamp) if timestamp else None,
                 "tag": tag,
                 "level": level or "INFO",
+                "message": message.strip(),
+            }
+        match = re.match(
+            r"^\s*(\d+\.\d{3}|\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s+(ERR|ERROR|WARN|INFO|DBG|DEBUG)\s+([\w.-]+)\s*(.*)$",
+            line,
+        )
+        if match:
+            timestamp, level, tag, message = match.groups()
+            return {
+                "timestamp": timestamp,
+                "tag": tag,
+                "level": level,
                 "message": message.strip(),
             }
         return None
