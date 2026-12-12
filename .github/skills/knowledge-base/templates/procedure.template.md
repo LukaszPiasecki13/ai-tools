@@ -4,6 +4,8 @@ status: current
 type: fact
 scope: <obszar>/<procedura>
 last_reviewed: <YYYY-MM-DD>
+# applies_to: kod, którego dotyczy procedura. Usuń, jeśli procedura nie dotyczy kodu
+# (np. czysto sprzętowa) — pusty glob daje ostrzeżenie W105.
 applies_to:
   - <glob/kodu/**>
 ---

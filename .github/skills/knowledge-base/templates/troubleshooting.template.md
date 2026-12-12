@@ -19,7 +19,8 @@ jako „Nie jest przyczyną: X (sprawdzone: …)".
 Tytuł: objaw słowami, jakimi go zobaczy następna osoba (komunikat błędu, obserwacja),
 nie nazwa rozwiązania. Nazwa pliku: kebab-case objawu.
 
-Limit: ~80 linii. Dłuższy wpis to zwykle dwa problemy albo dokumentacja L2 w przebraniu.
+Limit rozmiaru: ARCHITECTURE.md §3 (wpis knowledge_base). Dłuższy wpis to zwykle dwa problemy
+albo dokumentacja L2 w przebraniu.
 -->
 
 # <Objaw: dokładny komunikat albo obserwacja>

@@ -13,7 +13,7 @@ Opis zbudowanego modułu / komponentu / podsystemu (L2). Stan obecny, weryfikowa
 kodu. Pisz wg STYLE.md: tabele i listy, każde twierdzenie z linkiem do kodu, „dlaczego"
 tylko jako link do ADR. Kolejność sekcji stała; sekcję bez treści usuń.
 Numeracja nagłówków (`## 1. Zakres`) dozwolona, gdy inne dokumenty linkują kotwice.
-Limit: 400 linii miękko, 800 twardo — powyżej podziel po granicy odpowiedzialności.
+Limit rozmiaru: ARCHITECTURE.md §3 (dokument L2); powyżej podziel po granicy odpowiedzialności.
 -->
 
 # <Nazwa modułu>

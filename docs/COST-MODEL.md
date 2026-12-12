@@ -32,14 +32,14 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 |---|---:|
 | `architecture-decisions` | 605 |
 | `security-checklist` | 684 |
-| `knowledge-base` | 760 |
+| `knowledge-base` | 786 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 402 |
 | `cpp-embedded-coding-standards` | 2 024 |
 | `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 224 tokens).
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 250 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 

@@ -36,8 +36,9 @@ konkretnego dokumentu.
 sekcji powtórzy się kilkukrotnie dla jednego typu dokumentu w praktyce — nie
 zanim to nastąpi. Wydzielenie z realnego powtórzenia daje szablon dopasowany
 do tego, czego faktycznie potrzebujesz; wydzielenie z góry daje zgadywankę.
-`module`, `procedure` i `troubleshooting` powstały w ten sposób: z kilkunastu
-dokumentów modułów i kilku wpisów bazy problemów o tym samym kształcie.
+`module`, `procedure` i `troubleshooting` powstały w ten sposób: z dokumentów
+modułów i wpisów bazy problemów o powtarzającym się kształcie w projekcie-konsumencie
+tego toolkitu.
 
 ## Miejsce wśród istniejących komponentów toolkitu
 

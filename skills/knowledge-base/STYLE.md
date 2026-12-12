@@ -7,7 +7,8 @@ więc zdanie, które nie zmienia decyzji czytelnika, jest do usunięcia.
 Podstawa: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 (najmniejszy zbiór tokenów o wysokim sygnale), [Diátaxis — reference](https://diataxis.fr/reference/)
 (opis neutralny, uporządkowany jak produkt), [KCS v6](https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030/020/010)
-(artykuł problemu: objaw, środowisko, przyczyna, rozwiązanie), [MADR](https://adr.github.io/madr/).
+(artykuł problemu: objaw, środowisko, przyczyna, rozwiązanie), [MADR](https://adr.github.io/madr/)
+(alternatywy i uzasadnienie mieszkają w rekordzie decyzji — podstawa S3).
 
 ## 1. Zasady pisania
 
@@ -23,9 +24,9 @@ Podstawa: [Effective context engineering for AI agents](https://www.anthropic.co
 | S8 | **Kod tylko gdy niezbędny.** Fragment ≤ 10 linii; kod z repo linkujesz, nie kopiujesz. | 40 linii `main.cpp` | link do `main.cpp#L191` |
 | S9 | **Stały szkielet wg typu** (§2). Kolejność sekcji stała; sekcja bez treści znika, nie zostaje pusta. | układ wymyślony per dokument | szkielet typu |
 
-Wyjątki od S1: **ADR** (zapis decyzji z chwili jej podjęcia; zmiana tylko nowym ADR-em) i
-**L4** (datowany dowód, append-only). Dokument L3 zamknięty przenosisz zgodnie z
-[ARCHITECTURE.md](./ARCHITECTURE.md) §2 — L3.
+Wyjątki od S1: **ADR** (zapis decyzji z chwili jej podjęcia; zmiana tylko nowym ADR-em),
+**L3** (plan opisuje zamiar, nie stan; zamknięty przenosisz wg [ARCHITECTURE.md](./ARCHITECTURE.md) §2)
+i **L4** (datowany dowód, append-only). S2–S9 obowiązują wszystkie warstwy.
 
 Wskaźniki tekstu do usunięcia (przegląd, nie automatyczna blokada): *wcześniej, pierwotnie,
 dawniej, poprzednia wersja, po poprawce, okazało się, warto pamiętać, należy zauważyć, jak
@@ -51,9 +52,10 @@ procedure:       Kiedy · Wymagania · Kroki · Weryfikacja · Typowe błędy
 troubleshooting: Objaw · Środowisko · Przyczyna · Rozwiązanie · Weryfikacja · Zapobieganie · Źródła
 ```
 
-Istniejący dokument z numerowanymi nagłówkami (`## 3. Interfejs`) zachowuje numerację, gdy
-inne dokumenty linkują jego kotwice: kolejność sekcji idzie za szkieletem, a zmiana nagłówka
-wymaga naprawy linków w tym samym commicie ([ARCHITECTURE.md](./ARCHITECTURE.md) §3).
+Istniejący dokument z numerowanymi nagłówkami (`## 3. Interfejs`), których kotwice linkują
+inne dokumenty: przenumerowanie albo zmiana kolejności tylko w commicie, który naprawia
+wszystkie linki ([ARCHITECTURE.md](./ARCHITECTURE.md) §3); bez tego zostaw kolejność i numery,
+a brakujące sekcje szkieletu dopisz na końcu. Limity rozmiaru: [ARCHITECTURE.md](./ARCHITECTURE.md) §3.
 
 ## 3. Test przed zapisaniem
 

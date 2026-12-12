@@ -70,7 +70,8 @@ Opis zbudowanego systemu, weryfikowalny wobec kodu:
 - architektura (warstwy, zależności, zakazy),
 - moduł/komponent (odpowiedzialność, publiczne API, niezmienniki),
 - kontrakt interfejsu (REST, format telemetrii, schemat zdarzeń, rejestr czujników),
-- runbook (procedura operacyjna: provisioning, wdrożenie, recovery).
+- runbook (procedura operacyjna: provisioning, wdrożenie, recovery),
+- problem rozwiązany (objaw → przyczyna → naprawa), domyślnie w `docs/knowledge_base/`.
 
 Każdy dokument L2 ma w metadanych `applies_to` — glob ścieżek kodu, których
 dotyczy. To ten jeden atrybut zamienia bazę z biblioteki w mechanizm: pozwala
@@ -85,7 +86,8 @@ to zachowanie utrwala. Bez linku to jest L3 (plan), nie L2 (kontrakt).
 
 Plany, briefy, specyfikacje zadań, katalogi przebiegów (`.tmp/tasks/…`).
 
-- Każdy dokument L3 ma `status` i datę. Po zamknięciu → `archived`, nie kasowany.
+- Każdy dokument L3 ma `status` i datę. Po zamknięciu: dopisek w treści + przeniesienie
+  do `plans/archive/`; `status` bez zmian (walidator zna tylko `current`/`draft`). Nie kasowany.
 - L3 **nigdy nie jest źródłem prawdy o stanie systemu.** Plan opisuje zamiar.
   Agent, który przeczyta plan i uzna, że opisany etap już istnieje, zbuduje na
   fikcji. Stan opisuje L2 + kod.
@@ -134,6 +136,7 @@ jest w porządku jako dokument modułu; `notatki.md`, `analiza.md`, `różne.md`
 | ADR (L1) | 80 | 150 | decyzja, która nie mieści się na 150 liniach, to dwie decyzje |
 | `CONTEXT.md` (L1) | 200 | 400 | powyżej — podziel na konteksty i zrób `CONTEXT-MAP.md` |
 | Dokument L2 | 400 | 800 | powyżej — podziel po granicy odpowiedzialności |
+| Wpis `knowledge_base/` (L2) | 80 | 150 | dłuższy to dwa problemy albo dokument L2 w przebraniu |
 | Dokument L3/L4 | 400 | 800 | powyżej — podziel po jednostce zadania/badania |
 
 Twardy limit nie jest estetyką. Dokument na 1700 linii to ~25 tys. tokenów —
@@ -205,11 +208,15 @@ repo/
     │   ├── backend/
     │   ├── frontend/
     │   └── firmware/
+    ├── knowledge_base/             # L2 — problemy rozwiązane, jeden plik na problem
     ├── plans/                      # L3 — plany, briefy, specyfikacje
     │   └── archive/                # L3 — zamknięte, zachowane
     └── research/                   # L4 — dowody, badania, analizy
         └── competitors/
 ```
+
+**`docs/knowledge_base/` to nazwa domyślna** — konwencja zapisana w projekcie wygrywa,
+tak jak przy ADR niżej.
 
 **Jeden katalog `docs/adr/` jest domyślny, nie obowiązkowy.** Numeracja wspólna
 dla decyzji biznesowych i technicznych ułatwia jedno pytanie: „wszystkie

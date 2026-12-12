@@ -68,9 +68,9 @@ tylko wtedy, gdy faktycznie ich potrzebujesz, i wtedy zgłoś zmianę do tego pl
 
 - `type: hypothesis` — dla treści świadomie niesprawdzonej (dziś: opisz to w
   treści dokumentu, np. blockquote `> **[HIPOTEZA]** ...`).
-- `status: superseded` / `status: archived` — dziś zastępstwo i archiwizację
-  opisuje się w treści dokumentu i przenosi plik (np. do `plans/archive/`),
-  bez osobnego stanu maszynowego.
+- `status: superseded` / `status: archived` — dziś bez osobnego stanu maszynowego:
+  zamknięty L3 dostaje dopisek w treści i trafia do `plans/archive/`, L4 dopisuje,
+  czym został zastąpiony; L1/L2 usuwa nieaktualną treść (§4), ADR zastępuje nowy ADR.
 - `sources` — dziś źródła faktów żyją w treści dokumentu, nie w metadanych.
 
 ---
