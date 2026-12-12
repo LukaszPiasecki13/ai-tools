@@ -1,7 +1,6 @@
 ---
 name: toolkit-validate
-description: Validate this toolkit - frontmatter, manifests, cross-references and the generated Copilot mirror.
-disable-model-invocation: true
+description: Validate this toolkit - frontmatter, manifests, cross-references and the generated Copilot mirror. Use after changing its skills, agents, rules or hooks, or when asked to validate the toolkit.
 user-invocable: true
 allowed-tools: Bash(python:*) Bash(python3:*) Bash(git status:*) Bash(git diff:*)
 ---

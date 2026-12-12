@@ -22,17 +22,7 @@ Delegated automatically when a task matches the description, or invoked by name.
 
 Typed deliberately. Hidden from automatic model invocation, so they never fire on their own.
 
-| Command | Arguments | Context | Purpose |
-|---|---|---|---|
-| `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
-| `/ai-tools:commit` | `[optional scope or note]` | — | Stage the right files and write a Conventional Commits message from the actual diff. |
-| `/ai-tools:onboard-project` | `[path to project, default: current directory]` | — | Set up a repository for this toolkit |
-| `/ai-tools:pr-description` | `[base branch, default: main]` | — | Write a pull request title and body from the branch's actual diff against its base. |
-| `/ai-tools:react-feature` | `[feature name - what it does]` | — | Scaffold a React feature slice |
-| `/ai-tools:security-scan` | `[optional path or base branch]` | fork | Audit the current changes against the OWASP security checklist in an isolated subagent. |
-| `/ai-tools:setup-ai-tools` | — | — | Automated setup for new repository |
-| `/ai-tools:token-audit` | `[--here] [--project TEXT] [--days N] [--min-sessions N]` | — | Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts. |
-| `/ai-tools:toolkit-validate` | — | — | Validate this toolkit |
+_None._
 
 
 ## Skills
@@ -41,24 +31,29 @@ Loaded on demand when the description matches the task — free until used.
 
 | Skill | Invocation | Purpose |
 |---|---|---|
+| `adr` | model or user | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/) |
 | `angular-patterns` | model-invoked | Angular architecture - standalone components, signals, RxJS subscription management, state management, folder structure, and component testing |
-| `api-design` | model-invoked | REST API design patterns, schema validation, versioning, error handling, and documentation |
+| `commit` | model or user | Stage the right files and write a Conventional Commits message from the actual diff |
 | `database-design` | model-invoked | Database modeling patterns for SQL, NoSQL (Firestore), BigQuery |
 | `diagnosing-bugs` | model or user | Diagnosis loop for hard bugs and performance regressions |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model |
 | `esp32-serial-monitor` | model or user | Connect to an ESP32 device over USB serial, send commands, and capture/parse its tagged log output for interactive debugging and manual protocol testing |
-| `fastapi-patterns` | model or user | FastAPI conventions and the workflow for adding an endpoint end to end - routers, Pydantic request/response schemas, Depends() query models, pydantic-settings,… |
-| `git-workflows` | model-invoked | Git branching strategies, PR conventions, merge workflows, commit message standards, and conflict resolution patterns |
+| `fastapi-patterns` | model or user | FastAPI conventions and the workflow for adding an endpoint end to end - REST conventions (URLs, status codes, errors, pagination, versioning), routers, Pydant… |
 | `grill-me` | model or user | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | model or user | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | `grilling` | model-invoked | Grill the user relentlessly about a plan, decision, or idea |
 | `jira-board-extractor` | model or user | Read-only Jira Cloud board data collection skill for backlog, epics, sprints, board configuration, and issue details |
 | `knowledge-base` | model or user | Projektowanie, porządkowanie i utrzymanie bazy wiedzy czytanej przez agentów AI - warstwy L0-L4, metadane, szablony dokumentów, walidacja i automatyzacja |
+| `onboard-project` | model or user | Set up a repository for this toolkit - detect the stack, write CLAUDE.md, install path-scoped rules and permission settings |
 | `react-patterns` | model-invoked | React 19 architecture - component and hook design, TanStack Query server state, react-hook-form + zod forms, Radix UI primitives, Tailwind styling, and Testing… |
 | `sdlc-context` | model or user | Etap 1 z 3 pipeline SDLC (orkiestrator: sdlc-run): zbiera kontekst repo (mapa plików, ADR, konwencje, ryzyka), proponuje tier trivial/standard/full i prowadzi… |
 | `sdlc-implement` | model or user | Stage 3 of 3 of the SDLC pipeline (orchestrator: sdlc-run): implements an accepted sdlc-plan plan |
 | `sdlc-plan` | model or user | Etap 2 z 3 pipeline SDLC (orkiestrator: sdlc-run): z zatwierdzonego kontekstu (sdlc-context) pisze plan implementacji - mapa plików, interfejsy, kroki, macierz… |
 | `sdlc-run` | model or user | Orkiestrator pipeline SDLC: prowadzi zmianę od opisu pomysłu przez kontekst (sdlc-context), plan (sdlc-plan), implementację, review kodu i testy (sdlc-implemen… |
+| `security-scan` | model or user | Audit the current changes against the OWASP security checklist in an isolated subagent |
+| `setup-ai-tools` | model or user | Automated setup for new repository - run this once in new repo to install templates and all coding rules at once |
+| `token-audit` | model or user | Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts |
+| `toolkit-validate` | model or user | Validate this toolkit - frontmatter, manifests, cross-references and the generated Copilot mirror |
 | `ui-verify` | model or user | Physically click through the running frontend in a real Chrome browser (via the chrome-devtools MCP server) and check each screen/flow against a plan or checkl… |
 
 

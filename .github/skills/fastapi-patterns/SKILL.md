@@ -1,6 +1,6 @@
 ---
 name: fastapi-patterns
-description: FastAPI conventions and the workflow for adding an endpoint end to end - routers, Pydantic request/response schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, the wiring/dependencies/entrypoints split, and the order schema, service, route, tests, migration. Use when writing or editing FastAPI code, or when asked to add or scaffold an endpoint.
+description: FastAPI conventions and the workflow for adding an endpoint end to end - REST conventions (URLs, status codes, errors, pagination, versioning), routers, Pydantic request/response schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, the wiring/dependencies/entrypoints split, and the order schema, service, route, tests, migration. Use when designing or reviewing an HTTP API, writing or editing FastAPI code, or when asked to add or scaffold an endpoint.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.
@@ -50,6 +50,39 @@ Never hand-write one.
 **5. Finish.** Run the new tests and the linter and report the commands with their output. State
 the contract in two lines (method, path, auth requirement, status codes) so it can go straight
 into the API docs or the PR body.
+
+## REST conventions
+
+Decisions that belong to the API as a whole, not to one endpoint. When the project already
+settled one of them, follow the project; the defaults below are for the case where it has not.
+
+```
+GET    /api/v1/reports            list          POST   /api/v1/reports       create (201)
+GET    /api/v1/reports/{id}       get one       PATCH  /api/v1/reports/{id}  partial update
+PUT    /api/v1/reports/{id}       full replace  DELETE /api/v1/reports/{id}  delete (204)
+```
+
+- Plural nouns for collections, kebab-case for multi-word paths (`/data-points`), nesting only
+  for a real ownership relation (`/users/{id}/reports`), filters as query parameters.
+- Status codes: `200` read/update, `201` create, `204` delete, `401` missing or invalid
+  credentials, `403` valid credentials but not allowed, `404` no such resource, `409` duplicate or
+  version conflict. `422` is what FastAPI returns for a request that fails schema validation;
+  use `400` only for input that is well-formed but rejected by a business rule.
+- **One error shape for the whole API**, produced in the single place that maps domain
+  exceptions to HTTP. Without a project convention use
+  `{"error": {"code": "VALIDATION_ERROR", "message": "...", "details": [{"field": "email", "issue": "..."}]}}`.
+  `code` is machine-readable and stable; `message` is for humans and never carries internals.
+- **One pagination shape.** Query model with `page`/`page_size` or `skip`/`limit` (not both),
+  an upper bound on the page size, and a response that carries the total. Sorting is an
+  allow-listed `sort_by` + `order`, never a raw column name from the client.
+- Versioning in the URL path (`/api/v1`). Bump the major version only for a breaking change;
+  keep the previous one for a stated deprecation period and record the break in the changelog.
+- Service-to-service calls use a dedicated credential (`X-API-Key` or a client-credentials
+  token), not a user's bearer token. If the API is rate limited, expose the limit through
+  `X-RateLimit-Limit` / `-Remaining` / `-Reset` and `429` with `Retry-After`.
+- OpenAPI is generated from the code: give each route a `summary`, `response_model`, and the
+  error responses it can return (`responses={404: ...}`), and keep required vs optional fields
+  explicit in the schema.
 
 ## Router structure
 

@@ -1,6 +1,6 @@
 ---
 name: adr
-description: "Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/)."
+description: "Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). Use whenever an ADR or BDR is to be written, whether the user asks for one or a decision made in the work deserves one."
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.
@@ -9,7 +9,7 @@ description: "Record an architecture or business decision as a numbered ADR/BDR 
 
 # Write an ADR
 
-Decision to record: **$ARGUMENTS**
+Decision to record: **$ARGUMENTS** (empty when the skill loaded on its own: take the decision from the conversation).
 
 ## Process
 

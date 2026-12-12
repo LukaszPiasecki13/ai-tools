@@ -62,8 +62,7 @@ repository": load it as a plugin rather than opening both repositories side by s
 | | Count | |
 |---|---|---|
 | **Agents** | 4 | `explorer`, `code-reviewer`, `test-writer`, `esp32-firmware-engineer` |
-| **Commands** | 9 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `react-feature`, `toolkit-validate`, `token-audit` |
-| **Skills** | 19 | API and database design, FastAPI (also `/ai-tools:fastapi-patterns <METHOD /path>` to scaffold an endpoint), React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
+| **Skills** | 24 | FastAPI and REST API design (also `/ai-tools:fastapi-patterns <METHOD /path>` to scaffold an endpoint), database design, React and Angular patterns, `commit`, `adr`, `security-scan`, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring, and toolkit upkeep (`onboard-project`, `setup-ai-tools`, `token-audit`, `toolkit-validate`) |
 | **Rules** | 8 | Python, TypeScript, PowerShell, embedded C++, security, error handling, ADRs, knowledge base |
 | **Hooks** | 4 | destructive-command guard, credential-read guard, test-output condenser, format-on-edit |
 
@@ -77,7 +76,7 @@ and the model gets a short report ([ADR-006](docs/adr/adr-006-deterministic-tool
 
 | Script | Used by | Replaces |
 |---|---|---|
-| `git_context.py` | `/commit`, `/pr-description` | status/diff/log calls, area and do-not-stage detection, PR template and risk flags |
+| `git_context.py` | `/commit` | status/diff/log calls, area and do-not-stage detection |
 | `project_profile.py` | `/onboard-project` | reading manifests, lockfiles, Makefile and CI to find the stack and exact commands |
 | `security_prescan.py` | `/security-scan` | grepping for secrets, string-built SQL, shell/eval sinks, raw HTML, disabled TLS verification |
 | `quiet_run.py` + hook | every test, lint, typecheck, build command | thousands of log lines: the model gets the failures, their locations and the summary; the full log stays on disk |

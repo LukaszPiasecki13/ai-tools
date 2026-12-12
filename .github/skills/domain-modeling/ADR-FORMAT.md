@@ -1,6 +1,6 @@
 # ADR Format
 
-The location, naming, front-matter and section layout of ADRs/BDRs are defined once, in the `architecture-decisions` rule (`rules/architecture-decisions.md`): technical decisions in `docs/technical/adr/`, business ones in `docs/business/bdr/`, numbered `NNNN-slug.md`, written as `status: Proposed` and accepted by a human. Use the `/adr` command to write one. Do not duplicate the format here.
+The location, naming, front-matter and section layout of ADRs/BDRs are defined once, in the `architecture-decisions` rule (`rules/architecture-decisions.md`): technical decisions in `docs/technical/adr/`, business ones in `docs/business/bdr/`, numbered `NNNN-slug.md`, written as `status: Proposed` and accepted by a human. Use the `adr` skill to write one. Do not duplicate the format here.
 
 Create the directory lazily — only when the first ADR is needed.
 

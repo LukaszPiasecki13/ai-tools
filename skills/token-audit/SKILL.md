@@ -1,7 +1,6 @@
 ---
 name: token-audit
-description: Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts.
-disable-model-invocation: true
+description: Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts. Use when the user asks where tokens or session cost go, or to audit token usage.
 user-invocable: true
 argument-hint: "[--here] [--project TEXT] [--days N] [--min-sessions N]"
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/transcript_audit.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/transcript_audit.py" *) Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/transcript_audit.py" *)

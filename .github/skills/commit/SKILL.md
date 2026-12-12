@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Stage the right files and write a Conventional Commits message from the actual diff.
+description: Stage the right files and write a Conventional Commits message from the actual diff. Use when the user asks to commit their changes; never commit on your own initiative.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.

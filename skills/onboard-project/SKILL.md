@@ -1,7 +1,6 @@
 ---
 name: onboard-project
-description: Set up a repository for this toolkit - detect the stack, write CLAUDE.md, install path-scoped rules and permission settings.
-disable-model-invocation: true
+description: Set up a repository for this toolkit - detect the stack, write CLAUDE.md, install path-scoped rules and permission settings. Use when the user asks to onboard or configure a repository for this toolkit.
 user-invocable: true
 argument-hint: "[path to project, default: current directory]"
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" *) Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/project_profile.py" *)

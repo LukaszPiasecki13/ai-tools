@@ -30,10 +30,11 @@ class CostModel(unittest.TestCase):
 
     def test_commands_are_not_always_on(self):
         data = context_cost.measure()
-        names = {c["name"] for c in data["commands"]}
-        self.assertIn("commit", names)
-        self.assertNotIn("commit", {s["name"] for s in data["skills"]})
-        self.assertIn("token-audit", names)
+        commands = {c["name"] for c in data["commands"]}
+        skills = {s["name"] for s in data["skills"]}
+        self.assertFalse(commands & skills, "a component is counted both as command and as skill")
+        on_disk = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertEqual(commands | skills, on_disk)
 
     def test_tests_and_bytecode_are_not_counted_as_scripts(self):
         paths = [s["path"] for s in context_cost.measure()["scripts"]]

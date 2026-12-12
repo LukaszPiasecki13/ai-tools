@@ -1,14 +1,13 @@
 ---
 name: adr
 description: Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/).
-disable-model-invocation: true
 user-invocable: true
 argument-hint: "[decision title]"
 ---
 
 # Write an ADR
 
-Decision to record: **$ARGUMENTS**
+Decision to record: **$ARGUMENTS** 
 
 ## Process
 
