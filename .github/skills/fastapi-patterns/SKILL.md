@@ -1,6 +1,6 @@
 ---
 name: fastapi-patterns
-description: FastAPI conventions - routers, Pydantic schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, wiring/dependencies/entrypoints split. Use when writing or editing FastAPI code.
+description: FastAPI conventions and the workflow for adding an endpoint end to end - routers, Pydantic request/response schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, the wiring/dependencies/entrypoints split, and the order schema, service, route, tests, migration. Use when writing or editing FastAPI code, or when asked to add or scaffold an endpoint.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.
@@ -9,9 +9,47 @@ description: FastAPI conventions - routers, Pydantic schemas, Depends() query mo
 
 # FastAPI Patterns
 
-The invariants are in the `python-coding-standards` rule, which is already in context for `.py`
-files. This skill holds the detail behind them, so a Python project that is not a FastAPI
-service never pays for it.
+The invariants are in the `python-coding-standards` rule, already in context for `.py` files.
+This skill holds the detail behind them, so a Python project that is not a FastAPI service never
+pays for it.
+
+Endpoint requested: **$ARGUMENTS** (empty when the skill loaded on its own: then use it as
+reference, and follow "Adding an endpoint" only if one was asked for).
+
+## Adding an endpoint
+
+**1. Copy the project, not the template.** Read one existing endpoint in the same app and match
+it: router location, dependency names, service boundaries, error mapping, test fixtures. If the
+project has no endpoint yet, say so and propose the layering before generating it.
+
+**2. Write the pieces in this order**, using the sections below for the shape of each:
+
+1. Schemas (`schemas/<resource>.py`): request and response are separate types, never an ORM model.
+   Every field carries its constraint (`min_length`, `ge`, `Literal`), because that is the
+   validation. Query parameters get their own model used with `Depends()`.
+2. Service (`services/<resource>_service.py`): the business logic and the database work. The route
+   must stay thin enough that it has nothing to unit-test on its own.
+3. Composition: if the project has the `wiring.py` / `dependencies.py` / `entrypoints.py` split,
+   add `build_<resource>_service(session)` to the module's `wiring.py` and
+   `get_<resource>_service = provide(build_<resource>_service)` to `dependencies.py`, so a CLI
+   command or background task can reuse it. Without the split, compose it in `dependencies.py`.
+4. Route (`api/<resource>.py`): wiring only.
+5. **Authorization is not optional.** Every route states who may call it. A genuinely public route
+   gets a comment saying why: an unauthenticated route with no explanation reads as an oversight.
+6. Errors: the service raises the project's domain exceptions; one place per app maps them to
+   HTTP. Never leak an internal message into the response body.
+
+**3. Tests, in the same task**, at minimum: the success path with the status code asserted; each
+validation boundary (`422`), parametrized; `401` and `403` where authorization applies; the
+not-found path. Examples are in "API tests".
+
+**4. Migrations.** If the endpoint needs a schema change, generate the migration with the
+project's tooling (`alembic revision --autogenerate -m "..."`) and review it before running.
+Never hand-write one.
+
+**5. Finish.** Run the new tests and the linter and report the commands with their output. State
+the contract in two lines (method, path, auth requirement, status codes) so it can go straight
+into the API docs or the PR body.
 
 ## Router structure
 

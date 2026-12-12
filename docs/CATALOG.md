@@ -26,7 +26,6 @@ Typed deliberately. Hidden from automatic model invocation, so they never fire o
 |---|---|---|---|
 | `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
 | `/ai-tools:commit` | `[optional scope or note]` | — | Stage the right files and write a Conventional Commits message from the actual diff. |
-| `/ai-tools:fastapi-endpoint` | `[METHOD /path - what it does]` | — | Scaffold a FastAPI endpoint end to end |
 | `/ai-tools:onboard-project` | `[path to project, default: current directory]` | — | Set up a repository for this toolkit |
 | `/ai-tools:pr-description` | `[base branch, default: main]` | — | Write a pull request title and body from the branch's actual diff against its base. |
 | `/ai-tools:react-feature` | `[feature name - what it does]` | — | Scaffold a React feature slice |
@@ -48,7 +47,7 @@ Loaded on demand when the description matches the task — free until used.
 | `diagnosing-bugs` | model or user | Diagnosis loop for hard bugs and performance regressions |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model |
 | `esp32-serial-monitor` | model or user | Connect to an ESP32 device over USB serial, send commands, and capture/parse its tagged log output for interactive debugging and manual protocol testing |
-| `fastapi-patterns` | model-invoked | FastAPI conventions - routers, Pydantic schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, wiring/dependencies/entrypoints split |
+| `fastapi-patterns` | model or user | FastAPI conventions and the workflow for adding an endpoint end to end - routers, Pydantic request/response schemas, Depends() query models, pydantic-settings,… |
 | `git-workflows` | model-invoked | Git branching strategies, PR conventions, merge workflows, commit message standards, and conflict resolution patterns |
 | `grill-me` | model or user | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | model or user | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |

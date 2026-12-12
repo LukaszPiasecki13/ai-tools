@@ -24,7 +24,7 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 
 <!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
 
-**Always on — about 1 687 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 19 model-invoked skills and 4 agents, which is how the model decides to use them. The 10 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
+**Always on — about 1 730 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 19 model-invoked skills and 4 agents, which is how the model decides to use them. The 9 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
 
 **Rules** — paid once per session, per file type touched:
 
@@ -49,16 +49,15 @@ A Python session touching `.py` files pays about 3 528 tokens (python-coding-sta
 | `sdlc-plan` | skill | 116 | 3 428 |
 | `sdlc-context` | skill | 113 | 2 460 |
 | `ui-verify` | skill | 86 | 2 328 |
+| `fastapi-patterns` | skill | 97 | 2 284 |
 | `diagnosing-bugs` | skill | 43 | 2 189 |
 | `knowledge-base` | skill | 127 | 2 044 |
 | `jira-board-extractor` | skill | 54 | 2 017 |
 | `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |
-| `fastapi-patterns` | skill | 54 | 1 682 |
 | `esp32-serial-monitor` | skill | 106 | 1 509 |
 | `/ai-tools:security-scan` | command | 0 | 1 093 |
 | `sdlc-run` | skill | 125 | 1 028 |
-| `/ai-tools:fastapi-endpoint` | command | 0 | 998 |
 | `/ai-tools:onboard-project` | command | 0 | 922 |
 | `/ai-tools:commit` | command | 0 | 848 |
 | `api-design` | skill | 52 | 789 |
@@ -117,7 +116,7 @@ with its own contract follows its own.
 | Rules a Python session loads | ~4 968 tokens | ~3 528 tokens | **−29%** |
 | `python-coding-standards` | ~2 882 tokens | ~1 584 tokens | **−45%** |
 | `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~1 260 tokens | −10% |
-| Always-on skill listing | ~1 633 tokens | ~1 690 tokens | +1 listing line |
+| Always-on skill listing | ~1 633 tokens | ~1 730 tokens | +1 listing line (`fastapi-patterns`, which now also replaces the `fastapi-endpoint` command) |
 
 ## Deterministic tools: the fifth tier
 

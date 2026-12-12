@@ -62,8 +62,8 @@ repository": load it as a plugin rather than opening both repositories side by s
 | | Count | |
 |---|---|---|
 | **Agents** | 4 | `explorer`, `code-reviewer`, `test-writer`, `esp32-firmware-engineer` |
-| **Commands** | 10 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `fastapi-endpoint`, `react-feature`, `toolkit-validate`, `token-audit` |
-| **Skills** | 19 | API and database design, FastAPI, React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
+| **Commands** | 9 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `react-feature`, `toolkit-validate`, `token-audit` |
+| **Skills** | 19 | API and database design, FastAPI (also `/ai-tools:fastapi-patterns <METHOD /path>` to scaffold an endpoint), React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
 | **Rules** | 8 | Python, TypeScript, PowerShell, embedded C++, security, error handling, ADRs, knowledge base |
 | **Hooks** | 4 | destructive-command guard, credential-read guard, test-output condenser, format-on-edit |
 
