@@ -21,7 +21,7 @@ and exists only to decide how much to show; the exit code the shell reports is t
 Fail open: if anything here breaks, whatever was read is printed unchanged and the rest of
 stdin is copied through, so a bug in this file can never hide a test result.
 
-Stdlib only; must keep parsing under Python 3.7 (the hook probe's minimum).
+Stdlib only; must keep parsing under Python 3.7 (run_hook.py's minimum).
 """
 
 from __future__ import annotations

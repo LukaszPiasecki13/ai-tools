@@ -1,6 +1,6 @@
 ---
 name: toolkit-validate
-description: Validate this toolkit - frontmatter, manifests, cross-references and the generated Copilot mirror.
+description: Validate this toolkit - frontmatter, manifests, cross-references and the generated Copilot mirror. Use after changing its skills, agents, rules or hooks, or when asked to validate the toolkit.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.

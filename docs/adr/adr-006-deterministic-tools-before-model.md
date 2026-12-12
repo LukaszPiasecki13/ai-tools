@@ -59,7 +59,7 @@ they serve, and measure from real transcripts where to do it next.
 | `skills/commit/scripts/git_context.py`, injected by `/commit` and `/pr-description` | status/diff/log calls and the model's own area, do-not-stage, template and risk detection |
 | `skills/onboard-project/scripts/project_profile.py` | reading manifests, lockfiles, `platformio.ini`, Makefile and CI by hand |
 | `skills/security-scan/scripts/security_prescan.py` | the reviewer agent grepping for known-bad patterns |
-| `hooks/scripts/quiet_run_hook.py` + `quiet_run.py` | raw test, lint, typecheck and build output |
+| `hooks/scripts/quiet_run_hook.py` (run by `pre_bash.py`, after the command guard) + `quiet_run.py` | raw test, lint, typecheck and build output |
 | `skills/token-audit/scripts/transcript_audit.py` | guessing which work to script |
 | `scripts/context_cost.py` via `sync_copilot.py` | hand-counted figures in `COST-MODEL.md` |
 

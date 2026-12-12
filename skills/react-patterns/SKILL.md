@@ -41,6 +41,16 @@ Rules that hold without exception:
   return strings, arrays, or `null`.
 - `key` must be a stable domain id. Never an array index for a list that can reorder.
 - Props interface is named `<Component>Props` and lives next to the component.
+- Handle pending, error and empty explicitly. An empty list and a failed request must not
+  render the same thing.
+
+### Before adding a feature
+
+Read one existing feature first and match its layout, API client, query-key factory, form
+setup and test wrapper. The structure under "Folder Structure" is the target for a new
+project; an existing codebase's own convention wins (e.g. by-type `pages/` + `components/`
+instead of `features/`). When done, state which backend endpoints the change consumes, so
+contract drift shows up in review.
 
 ## Separate Server State From Client State
 

@@ -57,8 +57,8 @@ VERBOSE_FAMILIES = re.compile(
     r"make (test|check|lint|build))\b"
 )
 COVERED = [
-    (re.compile(r"\bgit (status|diff|log)\b"), "git context: /ai-tools:commit and /ai-tools:pr-description "
-                                               "collect this in one call (git_context.py)"),
+    (re.compile(r"\bgit (status|diff|log)\b"), "git context: /ai-tools:commit "
+                                               "collects this in one call (git_context.py)"),
     (VERBOSE_FAMILIES, "test/lint/build output: the quiet-run hook condenses it"),
 ]
 VALUE_OPTIONS = {"-C", "-c", "--git-dir", "--work-tree", "--prefix", "--dir", "-w", "--workspace", "--filter",

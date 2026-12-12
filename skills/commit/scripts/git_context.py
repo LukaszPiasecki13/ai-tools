@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Collect everything /commit and /pr-description need from git, in one call (stdlib only).
+"""Collect everything the commit skill needs from git, in one call (stdlib only).
 
-Both commands used to spend several model turns on mechanical work: list the changes, map
-them to project areas, spot files that must never be staged, find the PR template, notice a
-migration or a new dependency. This script does that deterministically, so the model reads
-one compact report and spends its tokens on the message itself.
+Committing used to spend several model turns on mechanical work: list the changes, map
+them to project areas, spot files that must never be staged. This script does that
+deterministically, so the model reads one compact report and spends its tokens on the
+message itself.
 
 Usage:
     python git_context.py commit [--max-diff-lines N] [--format text|json]
-    python git_context.py pr [--base REF] [--max-diff-lines N] [--format text|json]
 
 Exit code is 0 whenever a report was printed, including "not a git repository": the report
 is injected into a skill before the model runs, and a non-zero exit there would abort the
@@ -47,28 +46,6 @@ DO_NOT_STAGE = [
     (re.compile(r"\.(pyc|pyo|o|obj|class|so|dll|exe|elf|bin|map)$", re.I), "compiled artifact"),
 ]
 LARGE_FILE_BYTES = 5 * 1024 * 1024
-
-RISKS = [
-    ("migration", re.compile(r"(^|/)(migrations?|alembic/versions|db/migrate|flyway|liquibase)/|\.sql$", re.I)),
-    ("dependencies", re.compile(r"(^|/)(package\.json|pyproject\.toml|requirements[^/]*\.txt|Pipfile|setup\.(py|cfg)"
-                                r"|platformio\.ini|go\.mod|Cargo\.toml|pom\.xml|build\.gradle(\.kts)?|[^/]+\.csproj"
-                                r"|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|poetry\.lock|uv\.lock|Cargo\.lock"
-                                r"|go\.sum)$")),
-    ("auth/security", re.compile(r"auth|login|logout|session|token|jwt|oauth|saml|permission|rbac|acl|security"
-                                 r"|crypto|password|secret|csrf|cors", re.I)),
-    ("api contract", re.compile(r"openapi|swagger|\.proto$|\.graphql$|schema\.json$|(^|/)(routes?|routers?"
-                                r"|controllers?|endpoints?|api)/", re.I)),
-    ("ci/deploy", re.compile(r"(^|/)(\.github/workflows|\.gitlab-ci|azure-pipelines|Jenkinsfile|Dockerfile"
-                             r"|docker-compose|compose\.ya?ml|helm|k8s|kubernetes|terraform|\.tf$)", re.I)),
-    ("config/defaults", re.compile(r"(^|/)(settings|config|appsettings|\.env\.example)[^/]*$"
-                                   r"|\.config\.[jt]s$|(^|/)sdkconfig", re.I)),
-]
-
-PR_TEMPLATES = (
-    ".github/pull_request_template.md", ".github/PULL_REQUEST_TEMPLATE.md",
-    "docs/pull_request_template.md", "docs/PULL_REQUEST_TEMPLATE.md",
-    "pull_request_template.md", "PULL_REQUEST_TEMPLATE.md",
-)
 
 # No `.txt`: requirements.txt and CMakeLists.txt are build files, not documentation.
 DOC_FILE = re.compile(r"(^|/)docs?/|\.(md|mdx|rst|adoc)$|(^|/)(README|CHANGELOG|LICENSE)", re.I)
@@ -207,79 +184,6 @@ def capped_diff(args: list[str], limit: int) -> dict:
     return {"lines": lines[:limit], "total": len(lines), "truncated": len(lines) > limit}
 
 
-# --- PR specifics ------------------------------------------------------------------------------
-
-def resolve_base(requested: str | None) -> str | None:
-    candidates = [requested] if requested else []
-    if not requested:
-        code, out = git("symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD")
-        if code == 0 and out.strip():
-            candidates.append(out.strip())
-        candidates += ["origin/main", "origin/master", "main", "master"]
-    for ref in candidates:
-        if ref and git("rev-parse", "--verify", "--quiet", ref + "^{commit}")[0] == 0:
-            return ref
-    return None
-
-
-ADDED_DEPENDENCY = {
-    "package.json": re.compile(r'^\+\s*"(@?[\w./-]+)":\s*"[~^<>=]*\d[^"]*"'),
-    "requirements": re.compile(r"^\+\s*([A-Za-z0-9][A-Za-z0-9_.\-\[\]]*)\s*([<>=!~]=?.*)?$"),
-    "pyproject.toml": re.compile(r'^\+\s*"([A-Za-z0-9][A-Za-z0-9_.\-\[\]]*)\s*[<>=!~;\[]'),
-    "platformio.ini": re.compile(r"^\+\s+([\w./@-]+/[\w.@-]+|[\w.-]+\s*@\s*\S+)\s*$"),
-    "go.mod": re.compile(r"^\+\s*([\w.-]+\.[\w./-]+)\s+v\d"),
-    "Cargo.toml": re.compile(r'^\+\s*([\w-]+)\s*=\s*(\{|")'),
-}
-
-
-def dependency_changes(base: str, paths: list[str]) -> tuple[list[str], list[str]]:
-    """(added, version-changed) dependency names from manifest diffs, by line pattern.
-
-    A line that only moved or gained a trailing comma shows up as removed and re-added, so a
-    name counts as added only when no removed line carried it.
-    """
-    added, changed = [], []
-    for path in paths:
-        name = Path(path).name
-        key = "requirements" if name.startswith("requirements") and name.endswith(".txt") else name
-        pattern = ADDED_DEPENDENCY.get(key)
-        if not pattern:
-            continue
-        code, out = git("diff", f"{base}...HEAD", "--", path)
-        if code != 0:
-            continue
-        plus: dict[str, str] = {}
-        minus: dict[str, str] = {}
-        for line in out.splitlines():
-            if line.startswith(("+++", "---")):
-                continue
-            match = pattern.match("+" + line[1:]) if line[:1] in "+-" else None
-            if not match or match.group(1) in {"name", "version", "description", "main", "type"}:
-                continue
-            target = plus if line.startswith("+") else minus
-            target[match.group(1)] = line[1:].strip().rstrip(",")
-        for dep, text in plus.items():
-            if dep not in minus:
-                added.append(f"{dep} ({path})")
-            elif minus[dep] != text:
-                changed.append(f"{dep} ({path})")
-    return added, changed
-
-
-def template_headings(root: Path) -> tuple[str, list[str]]:
-    for candidate in PR_TEMPLATES:
-        path = root / candidate
-        if path.is_file():
-            text = path.read_text(encoding="utf-8", errors="replace")
-            return candidate, [line.strip() for line in text.splitlines() if line.lstrip().startswith("#")]
-    directory = root / ".github" / "PULL_REQUEST_TEMPLATE"
-    if directory.is_dir():
-        names = sorted(p.name for p in directory.glob("*.md"))
-        if names:
-            return f".github/PULL_REQUEST_TEMPLATE/ ({', '.join(names)})", []
-    return "", []
-
-
 # --- reports -----------------------------------------------------------------------------------
 
 def commit_report(root: Path, max_diff: int) -> dict:
@@ -322,53 +226,6 @@ def commit_report(root: Path, max_diff: int) -> dict:
     return report
 
 
-def pr_report(root: Path, requested_base: str | None, max_diff: int) -> dict:
-    areas = detect_layout(root)
-    base = resolve_base(requested_base)
-    report: dict = {"mode": "pr", "branch": current_branch(), "base": base, "areas_detected": areas}
-    if base is None:
-        report["error"] = (f"base {requested_base!r} not found" if requested_base else
-                           "no base branch found (tried origin/HEAD, origin/main, origin/master, main, master)")
-        return report
-
-    code, out = git("log", "--format=%h %s", f"{base}..HEAD")
-    commits = out.splitlines() if code == 0 else []
-    report["commits"] = commits[:50]
-    report["commit_count"] = len(commits)
-
-    code, out = git("diff", "--name-status", "-M", f"{base}...HEAD")
-    stats = numstat(f"{base}...HEAD")
-    files = []
-    for line in out.splitlines() if code == 0 else []:
-        parts = line.split("\t")
-        if len(parts) >= 2:
-            path = parts[-1]
-            files.append({"path": path, "status": parts[0][0], "area": area_of(path, areas), "stat": stats.get(path)})
-    report["files"] = files
-    paths = [f["path"] for f in files]
-    report["areas_touched"] = count_areas(paths, areas)
-    report["type_hint"] = type_hint(paths)
-
-    flags = []
-    for name, pattern in RISKS:
-        hits = [p for p in paths if pattern.search(p)]
-        if hits:
-            flags.append({"risk": name, "paths": hits[:8], "more": max(0, len(hits) - 8)})
-    deleted = [f["path"] for f in files if f["status"] == "D"]
-    if deleted:
-        flags.append({"risk": "deleted files", "paths": deleted[:8], "more": max(0, len(deleted) - 8)})
-    report["risk_flags"] = flags
-    report["added_dependencies"], report["changed_dependencies"] = dependency_changes(
-        base, [p for p in paths if RISKS[1][1].search(p)])
-
-    template, headings = template_headings(root)
-    report["pr_template"] = template
-    report["pr_template_headings"] = headings
-    report["recent_subjects"] = commits[:10]
-    report["diff"] = capped_diff([f"{base}...HEAD"], max_diff)
-    return report
-
-
 def current_branch() -> str:
     code, out = git("branch", "--show-current")
     return out.strip() if code == 0 and out.strip() else "(detached HEAD)"
@@ -406,13 +263,7 @@ def render(report: dict) -> str:
     branch = f"branch: {report['branch']}"
     if report.get("upstream"):
         branch += f"   upstream: {report['upstream']}"
-    if report.get("base"):
-        branch += f"   base: {report['base']}"
     out.append(branch)
-    if report.get("error"):
-        out.append(f"error: {report['error']}")
-        return "\n".join(out)
-
     areas = report.get("areas_detected") or []
     out.append(f"layout: split into areas ({', '.join(areas)})" if areas else
                "layout: single package - omit the `<area>/ ` prefix")
@@ -428,23 +279,17 @@ def render(report: dict) -> str:
         if len(items) > 60:
             out.append(f"  ... {len(items) - 60} more")
 
-    if report["mode"] == "commit":
-        listing("staged", report["staged"])
-        listing("unstaged", report["unstaged"])
-        listing("untracked", report["untracked"])
-        if not (report["staged"] or report["unstaged"] or report["untracked"]):
-            out.append("working tree clean - nothing to commit")
-    else:
-        out.append(f"commits ({report['commit_count']}):")
-        out.extend(f"  {c}" for c in report["commits"])
-        listing("changed files", report["files"])
+    listing("staged", report["staged"])
+    listing("unstaged", report["unstaged"])
+    listing("untracked", report["untracked"])
+    if not (report["staged"] or report["unstaged"] or report["untracked"]):
+        out.append("working tree clean - nothing to commit")
 
     touched = report.get("areas_touched") or {}
     if touched:
         line = "areas touched: " + ", ".join(f"{a} ({n})" for a, n in sorted(touched.items()))
         if len(touched) > 1:
-            line += " -> more than one area: propose separate commits" if report["mode"] == "commit" else \
-                " -> say so in the PR body"
+            line += " -> more than one area: propose separate commits"
         out.append(line)
 
     if report.get("do_not_stage"):
@@ -453,38 +298,19 @@ def render(report: dict) -> str:
             staged = " (ALREADY STAGED: unstage it)" if item.get("already_staged") else ""
             out.append(f"  {item['path']} - {item['reason']}{staged}")
 
-    if report.get("risk_flags"):
-        out.append("risk flags (put these at the top of the PR body):")
-        for flag in report["risk_flags"]:
-            more = f" (+{flag['more']} more)" if flag["more"] else ""
-            out.append(f"  {flag['risk']}: {', '.join(flag['paths'])}{more}")
-    if report.get("added_dependencies"):
-        out.append("new dependencies (check each is wanted and not a vulnerable floor): "
-                   + ", ".join(report["added_dependencies"]))
-    if report.get("changed_dependencies"):
-        out.append("dependency versions changed: " + ", ".join(report["changed_dependencies"]))
-
-    if report["mode"] == "pr":
-        if report.get("pr_template"):
-            out.append(f"PR template: {report['pr_template']} - fill in its headings, not the default layout")
-            out.extend(f"  {h}" for h in report.get("pr_template_headings", []))
-        else:
-            out.append("PR template: none")
-
     if report.get("type_hint"):
         out.append(f"type hint: {report['type_hint']}")
-    if report["mode"] == "commit":
-        out.append(f"style: {report['style']}")
-        if report["recent_subjects"]:
-            out.append("recent subjects:")
-            out.extend(f"  {s}" for s in report["recent_subjects"])
+    out.append(f"style: {report['style']}")
+    if report["recent_subjects"]:
+        out.append("recent subjects:")
+        out.extend(f"  {s}" for s in report["recent_subjects"])
 
     diff = report.get("diff") or {}
     if diff.get("lines"):
-        label = report.get("diff_of", f"{report.get('base')}...HEAD")
+        label = report["diff_of"]
         out.append(f"--- diff ({label}, {diff['total']} lines{', truncated' if diff['truncated'] else ''}) ---")
         out.extend(diff["lines"])
-        if report["mode"] == "commit" and report.get("untracked"):
+        if report.get("untracked"):
             out.append("--- untracked files are not in the diff above: read them before writing the message ---")
         if diff["truncated"]:
             out.append(f"--- {diff['total'] - len(diff['lines'])} more diff lines: read them per file with git diff -- <path> ---")
@@ -493,8 +319,7 @@ def render(report: dict) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("mode", choices=["commit", "pr"])
-    parser.add_argument("--base", help="base branch for pr mode (default: origin/HEAD, then main/master)")
+    parser.add_argument("mode", choices=["commit"])
     parser.add_argument("--max-diff-lines", type=int, default=400)
     parser.add_argument("--format", choices=["text", "json"], default="text")
     args = parser.parse_args()
@@ -509,11 +334,7 @@ def main() -> int:
         print("# git context\nerror: not a git repository (or git is not installed)")
         return 0
 
-    base = (args.base or "").strip()
-    if base in {"", "$ARGUMENTS", "${ARGUMENTS}"}:  # skill argument left unsubstituted
-        base = None
-    report = commit_report(root, args.max_diff_lines) if args.mode == "commit" else \
-        pr_report(root, base, args.max_diff_lines)
+    report = commit_report(root, args.max_diff_lines)
     print(json.dumps(report, indent=2) if args.format == "json" else render(report))
     return 0
 

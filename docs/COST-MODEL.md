@@ -24,7 +24,7 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 
 <!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
 
-**Always on — about 1 769 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 19 model-invoked skills and 4 agents, which is how the model decides to use them. The 9 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
+**Always on — about 2 081 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 24 model-invoked skills and 4 agents, which is how the model decides to use them.
 
 **Rules** — paid once per session, per file type touched:
 
@@ -35,11 +35,11 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | `knowledge-base` | 774 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
-| `error-handling-patterns` | 1 402 |
+| `error-handling-patterns` | 1 260 |
+| `python-coding-standards` | 1 584 |
 | `cpp-embedded-coding-standards` | 2 024 |
-| `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 4 953 tokens).
+A Python session touching `.py` files pays about 3 528 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 4 953 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -47,30 +47,26 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 |---|---|---:|---:|
 | `sdlc-implement` | skill | 99 | 6 655 |
 | `sdlc-plan` | skill | 116 | 3 428 |
+| `fastapi-patterns` | skill | 124 | 2 859 |
 | `sdlc-context` | skill | 113 | 2 460 |
 | `ui-verify` | skill | 86 | 2 328 |
 | `diagnosing-bugs` | skill | 43 | 2 189 |
 | `knowledge-base` | skill | 127 | 2 182 |
+| `react-patterns` | skill | 78 | 2 113 |
 | `jira-board-extractor` | skill | 54 | 2 017 |
-| `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |
 | `esp32-serial-monitor` | skill | 106 | 1 509 |
 | `adr` | skill | 136 | 1 462 |
-| `/ai-tools:security-scan` | command | 0 | 1 093 |
-| `sdlc-run` | skill | 125 | 1 028 |
-| `/ai-tools:fastapi-endpoint` | command | 0 | 963 |
-| `/ai-tools:onboard-project` | command | 0 | 922 |
-| `/ai-tools:commit` | command | 0 | 848 |
-| `api-design` | skill | 52 | 789 |
-| `/ai-tools:token-audit` | command | 0 | 773 |
+| `security-scan` | skill | 44 | 1 093 |
+| `sdlc-run` | skill | 125 | 1 018 |
+| `onboard-project` | skill | 54 | 922 |
+| `commit` | skill | 44 | 848 |
+| `token-audit` | skill | 54 | 773 |
 | `domain-modeling` | skill | 41 | 732 |
-| `git-workflows` | skill | 56 | 668 |
-| `/ai-tools:pr-description` | command | 0 | 642 |
-| `/ai-tools:react-feature` | command | 0 | 618 |
 | `database-design` | skill | 58 | 544 |
-| `/ai-tools:setup-ai-tools` | command | 0 | 506 |
+| `setup-ai-tools` | skill | 48 | 506 |
 | `grilling` | skill | 40 | 416 |
-| `/ai-tools:toolkit-validate` | command | 0 | 277 |
+| `toolkit-validate` | skill | 52 | 277 |
 | `grill-with-docs` | skill | 30 | 16 |
 | `grill-me` | skill | 15 | 6 |
 
@@ -83,7 +79,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 17 scripts (about 60 952 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 19 scripts (about 59 763 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 
@@ -103,17 +99,27 @@ Nothing was deleted. The Angular and React material moved into `angular-patterns
 `react-patterns`, where it loads only when the task is actually about that framework — and
 where editing a React component no longer drags in RxJS operator tables.
 
+The same applied to Python in 2.9.0: the FastAPI detail moved from `python-coding-standards` into the
+`fastapi-patterns` skill, and `error-handling-patterns` lost the text that named one project.
+
+| | Before (2.8) | After (2.9) | Change |
+|---|---:|---:|---|
+| Rules a Python session loads | ~4 968 tokens | ~3 528 tokens | **−29%** |
+| `python-coding-standards` | ~2 882 tokens | ~1 584 tokens | **−45%** |
+| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~1 260 tokens | −10% |
+| Always-on skill listing | ~1 633 tokens | ~1 730 tokens | +1 listing line |
+
 ## Deterministic tools: the fifth tier
 
 The four tiers above decide what the model *reads*. The cheaper move is to take work away from
 the model altogether. A procedure the model re-derives in every session — list the changes,
-map them to areas, look for a PR template, read a 2 000-line test log for the one failing
+map them to areas, read a 2 000-line test log for the one failing
 assertion — costs its output on every turn that follows, and gives a slightly different answer
 each time. A script does it once, deterministically, and the model reads a short report.
 
 | Mechanism | What the model pays | Example |
 |-----------|--------------------|---------|
-| `` !`script` `` in a skill | The script's output, once, injected before the model starts | `git_context.py` in `/commit`, `/pr-description` |
+| `` !`script` `` in a skill | The script's output, once, injected before the model starts | `git_context.py` in `/commit` |
 | Script the skill tells the model to run | One tool call plus the output | `plan_lint.py`, `drift_check.py`, `test_guard.py` |
 | PreToolUse hook that condenses output | The condensed output instead of the raw one | `quiet_run_hook.py` on test/lint/build commands |
 | Script that measures | Nothing during work; read when you audit | `transcript_audit.py` (`/ai-tools:token-audit`) |

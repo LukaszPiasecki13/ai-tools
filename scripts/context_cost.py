@@ -84,8 +84,9 @@ def render(data: dict) -> str:
     out.append(f"**Always on — about {number(always)} tokens per session.** The only part of the plugin "
                f"present before anything is used: the listing line of each of the {len(data['skills'])} "
                f"model-invoked skills and {len(data['agents'])} agents, which is how the model decides to "
-               f"use them. The {len(data['commands'])} commands cost nothing until typed: "
-               "`disable-model-invocation` keeps them out of the listing.")
+               "use them." + (f" The {len(data['commands'])} commands cost nothing until typed: "
+                              "`disable-model-invocation` keeps them out of the listing."
+                              if data["commands"] else ""))
     out.append("")
     out.append("**Rules** — paid once per session, per file type touched:")
     out.append("")

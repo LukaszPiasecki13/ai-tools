@@ -366,22 +366,29 @@ class GuardSecrets(unittest.TestCase):
 
 
 HOOKS_JSON = ROOT / "hooks" / "hooks.json"
-SCRIPT_REFERENCE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/hooks/scripts/([\w.]+\.py)")
-# Oldest Python the interpreter probe in hooks.json accepts; the hook scripts must parse under it.
+# Every hook command starts the launcher with the name of the hook module it runs.
+SCRIPT_REFERENCE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/hooks/scripts/run_hook\.py\"\s+(\w+)")
+LAUNCHER = HOOKS / "run_hook.py"
+# Oldest Python the launcher accepts (it exits 97 below this); the hook scripts must parse under it.
 PROBE_MINIMUM = (3, 7)
+
+
+def script_of(command: str) -> str:
+    match = SCRIPT_REFERENCE.search(command)
+    if not match:
+        raise AssertionError(f"hook command does not start run_hook.py <name>: {command[:120]}")
+    return match.group(1) + ".py"
 
 
 def hook_commands() -> dict[str, str]:
     """Script name -> the shell command hooks.json runs it with."""
     config = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))
-    commands = {}
-    for matchers in config["hooks"].values():
-        for matcher in matchers:
-            for hook in matcher["hooks"]:
-                match = SCRIPT_REFERENCE.search(hook["command"])
-                if match:
-                    commands[match.group(1)] = hook["command"]
-    return commands
+    return {
+        script_of(hook["command"]): hook["command"]
+        for matchers in config["hooks"].values()
+        for matcher in matchers
+        for hook in matcher["hooks"]
+    }
 
 
 def find_git_bash() -> str | None:
@@ -431,7 +438,7 @@ class HookCommand(unittest.TestCase):
     def test_hooks_json_matchers(self):
         config = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))
         matchers = {
-            (event, matcher["matcher"]): SCRIPT_REFERENCE.search(hook["command"]).group(1)
+            (event, matcher["matcher"]): script_of(hook["command"])
             for event, entries in config["hooks"].items()
             for matcher in entries
             for hook in matcher["hooks"]
@@ -439,8 +446,7 @@ class HookCommand(unittest.TestCase):
         self.assertEqual(
             matchers,
             {
-                ("PreToolUse", "Bash|PowerShell"): "guard_bash.py",
-                ("PreToolUse", "Bash"): "quiet_run_hook.py",
+                ("PreToolUse", "Bash|PowerShell"): "pre_bash.py",
                 ("PreToolUse", "Read|Edit|Write|NotebookEdit|Grep|Glob"): "guard_secrets.py",
                 ("PostToolUse", "Edit|Write"): "format_after_edit.py",
             },
@@ -451,7 +457,7 @@ class HookCommand(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             write_stub(Path(tmp), "python3", BROKEN_ALIAS)
             write_stub(Path(tmp), "python", f'exec "{Path(sys.executable).as_posix()}" "$@"')
-            result = self.run_command("guard_bash.py", {"tool_input": {"command": "git push --force"}}, tmp)
+            result = self.run_command("pre_bash.py", {"tool_input": {"command": "git push --force"}}, tmp)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
 
@@ -461,7 +467,7 @@ class HookCommand(unittest.TestCase):
             with self.subTest(root=root):
                 env = dict(os.environ, CLAUDE_PLUGIN_ROOT=root)
                 result = subprocess.run(
-                    [find_git_bash(), "-c", hook_commands()["guard_bash.py"]],
+                    [find_git_bash(), "-c", hook_commands()["pre_bash.py"]],
                     input="{}",
                     capture_output=True,
                     text=True,
@@ -471,18 +477,18 @@ class HookCommand(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 2, "exit 2 blocks the tool call")
 
     def test_hook_command_blocks_via_working_python(self):
-        result = self.run_command("guard_bash.py", {"tool_input": {"command": "git push --force"}}, None)
+        result = self.run_command("pre_bash.py", {"tool_input": {"command": "git push --force"}}, None)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
 
-        quiet = self.run_command("guard_bash.py", {"garbage": True}, None)
+        quiet = self.run_command("pre_bash.py", {"garbage": True}, None)
         self.assertEqual((quiet.returncode, quiet.stdout.strip()), (0, ""))
 
     def test_hook_command_warns_when_no_python(self):
         with tempfile.TemporaryDirectory() as tmp:
             write_stub(Path(tmp), "python3", BROKEN_ALIAS)
             write_stub(Path(tmp), "python", BROKEN_ALIAS)
-            # An interpreter that starts but is too old fails the version probe.
+            # An interpreter that starts but cannot run the launcher (any exit but 0 or 98) is skipped.
             write_stub(Path(tmp), "py", 'echo "Python 2.7.18"\nexit 1')
             for script in hook_commands():
                 with self.subTest(script=script):
@@ -491,6 +497,27 @@ class HookCommand(unittest.TestCase):
                     message = json.loads(result.stdout)["systemMessage"]
                     self.assertIn("inactive", message)
                     self.assertIn("Python 3", message)
+
+    def test_hook_command_falls_through_an_old_python(self):
+        """Under Python < 3.7 the launcher exits 97 before reading stdin; the next candidate runs
+        the hook, and nothing the old interpreter printed reaches Claude Code."""
+        with tempfile.TemporaryDirectory() as tmp:
+            write_stub(Path(tmp), "python3", 'echo "old python noise"\nexit 97')
+            write_stub(Path(tmp), "python", f'exec "{Path(sys.executable).as_posix()}" "$@"')
+            result = self.run_command("pre_bash.py", {"tool_input": {"command": "git push --force"}}, tmp)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_hook_failure_is_a_non_blocking_error(self):
+        """A hook that fails exits 1 (shown, never blocking) and is not retried with another Python."""
+        command = hook_commands()["pre_bash.py"].replace("run_hook.py\" pre_bash", "run_hook.py\" no_such_hook")
+        self.assertIn("no_such_hook", command)
+        env = dict(os.environ, CLAUDE_PLUGIN_ROOT=ROOT.as_posix())
+        result = subprocess.run([find_git_bash(), "-c", command], input="{}", capture_output=True,
+                                text=True, env=env, timeout=60)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), "")
+        self.assertEqual(result.stderr.count("unknown hook"), 1, result.stderr)
 
     def test_hook_scripts_parse_at_probe_minimum(self):
         for script in sorted(HOOKS.glob("*.py")):
@@ -508,9 +535,107 @@ class HookCommand(unittest.TestCase):
         scripts = {
             re.findall(r"`([^`]*)`", line)[2] for line in hooks_section.splitlines() if line.startswith("| `")
         }
-        self.assertEqual(
-            scripts, {"guard_bash.py", "guard_secrets.py", "quiet_run_hook.py", "format_after_edit.py"}
+        self.assertEqual(scripts, {"pre_bash.py", "guard_secrets.py", "format_after_edit.py"})
+
+
+class Launcher(unittest.TestCase):
+    """run_hook.py is the first file every candidate interpreter parses, old ones included."""
+
+    def run_launcher(self, name: str, payload: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, str(LAUNCHER), name], input=payload,
+                              capture_output=True, text=True, timeout=30)
+
+    def test_parses_on_old_pythons(self):
+        source = LAUNCHER.read_text(encoding="utf-8")
+        source.encode("ascii")  # Python 2 needs a coding line for anything else
+        tree = ast.parse(source)
+        statements = [node for node in tree.body if not isinstance(node, ast.Expr)]
+        self.assertIsInstance(statements[0], ast.Import, "import sys must come first")
+        self.assertIsInstance(statements[1], ast.If, "the version check must come before anything else")
+        self.assertIn("sys.version_info < (3, 7)", ast.get_source_segment(source, statements[1].test))
+        for node in ast.walk(tree):
+            self.assertNotIsInstance(node, (ast.JoinedStr, ast.AnnAssign, ast.ImportFrom), ast.dump(node)[:80])
+            if isinstance(node, ast.FunctionDef):
+                self.assertIsNone(node.returns)
+                self.assertTrue(all(arg.annotation is None for arg in node.args.args))
+
+    def test_known_hooks_exist_and_hooks_json_uses_only_them(self):
+        tree = ast.parse(LAUNCHER.read_text(encoding="utf-8"))
+        known = next(
+            ast.literal_eval(node.value) for node in tree.body
+            if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "HOOKS"
         )
+        for name in known:
+            self.assertTrue((HOOKS / f"{name}.py").is_file(), name)
+        self.assertLessEqual({script[:-3] for script in hook_commands()}, set(known))
+
+    def test_hook_modules_do_not_shadow_the_standard_library(self):
+        """The launcher imports hooks by name from their own directory, which is first on sys.path."""
+        stdlib = getattr(sys, "stdlib_module_names", None)
+        if stdlib is None:
+            self.skipTest("sys.stdlib_module_names needs Python 3.10+")
+        self.assertEqual({path.stem for path in HOOKS.glob("*.py")} & set(stdlib), set())
+
+    def test_runs_the_hook_and_exits_0(self):
+        result = self.run_launcher("pre_bash", json.dumps({"tool_input": {"command": "git push --force"}}))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_unknown_hook_exits_98(self):
+        for name in ("no_such_hook", "../tests/conftest", "os", ""):
+            with self.subTest(name=name):
+                self.assertEqual(self.run_launcher(name, "{}").returncode, 98)
+
+    def test_writes_no_bytecode_next_to_the_hooks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "scripts"
+            shutil.copytree(HOOKS, copy, ignore=shutil.ignore_patterns("__pycache__"))
+            subprocess.run([sys.executable, str(copy / "run_hook.py"), "pre_bash"], input="{}",
+                           capture_output=True, text=True, timeout=30, env=dict(os.environ, PYTHONDONTWRITEBYTECODE=""))
+            self.assertFalse((copy / "__pycache__").exists())
+
+
+def pre_bash(payload: dict) -> dict | None:
+    """Run pre_bash.py and return its hookSpecificOutput, or None when it printed nothing."""
+    result = subprocess.run([sys.executable, str(HOOKS / "pre_bash.py")], input=json.dumps(payload),
+                            capture_output=True, text=True, timeout=30)
+    if result.returncode != 0:
+        raise AssertionError(f"pre_bash.py exited {result.returncode}: {result.stderr[:400]}")
+    return json.loads(result.stdout)["hookSpecificOutput"] if result.stdout.strip() else None
+
+
+class PreBash(unittest.TestCase):
+    """The guard and the condenser in one process: the guard decides first."""
+
+    def test_deny_wins_over_a_rewrite(self):
+        output = pre_bash({"tool_name": "Bash", "tool_input": {"command": 'pytest -k "DROP TABLE users"'}})
+        self.assertEqual(output["permissionDecision"], "deny")
+        self.assertNotIn("updatedInput", output)
+
+    def test_allowed_test_command_is_condensed(self):
+        for payload in ({"tool_name": "Bash", "tool_input": {"command": "pytest -q"}},
+                        {"tool_input": {"command": "pytest -q"}}):  # no tool_name: treated as Bash
+            with self.subTest(payload=payload):
+                output = pre_bash(payload)
+                self.assertNotIn("permissionDecision", output)
+                self.assertIn("quiet_run.py", output["updatedInput"]["command"])
+
+    def test_powershell_is_guarded_but_never_rewritten(self):
+        self.assertIsNone(pre_bash({"tool_name": "PowerShell", "tool_input": {"command": "pytest -q"}}))
+        denied = pre_bash({"tool_name": "PowerShell", "tool_input": {"command": "Remove-Item -Recurse -Force C:\\"}})
+        self.assertEqual(denied["permissionDecision"], "deny")
+
+    def test_background_and_ordinary_commands_are_left_alone(self):
+        for tool_input in ({"command": "pytest", "run_in_background": True}, {"command": "git status"}):
+            with self.subTest(tool_input=tool_input):
+                self.assertIsNone(pre_bash({"tool_name": "Bash", "tool_input": tool_input}))
+
+    def test_fails_open_on_unexpected_payload(self):
+        for payload in ("not json", "[]", '{"tool_input": "x"}', '{"tool_input": {"command": 5}}', "{}"):
+            with self.subTest(payload=payload):
+                result = subprocess.run([sys.executable, str(HOOKS / "pre_bash.py")], input=payload,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual((result.returncode, result.stdout.strip()), (0, ""))
 
 
 def rewrite(payload: dict, env: dict | None = None) -> str | None:
@@ -721,6 +846,40 @@ class FormatAfterEdit(unittest.TestCase):
             decision("format_after_edit.py", {"tool_input": {"file_path": str(source)}, "cwd": tmp})
 
             self.assertEqual(source.read_text(encoding="utf-8"), original)
+
+    def format_with_stub(self, stub_body: str) -> tuple[str, str]:
+        """Edit app.py in a ruff-configured project whose `ruff` is a stub; return (stdout, file)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "pyproject.toml").write_text("[tool.ruff]\nline-length = 100\n", encoding="utf-8")
+            source = Path(tmp) / "app.py"
+            source.write_text("x   =    1\n", encoding="utf-8")
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            write_stub(bin_dir, "ruff", stub_body)
+            result = subprocess.run(
+                [sys.executable, str(HOOKS / "format_after_edit.py")],
+                input=json.dumps({"tool_input": {"file_path": str(source)}, "cwd": tmp}),
+                capture_output=True, text=True, timeout=30,
+                env=dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", "")),
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout, source.read_text(encoding="utf-8")
+
+    @unittest.skipIf(os.name == "nt", "the stub formatter is a POSIX shell script")
+    def test_reformat_names_the_formatter_without_forcing_a_full_reread(self):
+        """Claude Code shows the changed lines itself; a whole-file Read would be paid on every later turn."""
+        stdout, content = self.format_with_stub('printf "x = 1\\n" > "$2"')
+        self.assertEqual(content, "x = 1\n")
+        context = json.loads(stdout)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("by ruff", context)
+        self.assertIn("Keep that style", context)
+        self.assertIn("do not re-read the whole file", context)
+        self.assertNotIn("Re-read it before", context)
+
+    @unittest.skipIf(os.name == "nt", "the stub formatter is a POSIX shell script")
+    def test_formatter_that_changes_nothing_is_silent(self):
+        stdout, content = self.format_with_stub("exit 0")
+        self.assertEqual((stdout.strip(), content), ("", "x   =    1\n"))
 
 
 if __name__ == "__main__":

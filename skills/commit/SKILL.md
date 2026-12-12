@@ -1,7 +1,6 @@
 ---
 name: commit
-description: Stage the right files and write a Conventional Commits message from the actual diff.
-disable-model-invocation: true
+description: Stage the right files and write a Conventional Commits message from the actual diff. Use when the user asks to commit their changes; never commit on your own initiative.
 user-invocable: true
 argument-hint: "[optional scope or note]"
 allowed-tools: Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git add:*) Bash(git commit:*) Bash(git restore --staged:*) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *) Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/git_context.py" *)
