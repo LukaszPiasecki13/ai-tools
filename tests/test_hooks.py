@@ -847,6 +847,40 @@ class FormatAfterEdit(unittest.TestCase):
 
             self.assertEqual(source.read_text(encoding="utf-8"), original)
 
+    def format_with_stub(self, stub_body: str) -> tuple[str, str]:
+        """Edit app.py in a ruff-configured project whose `ruff` is a stub; return (stdout, file)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "pyproject.toml").write_text("[tool.ruff]\nline-length = 100\n", encoding="utf-8")
+            source = Path(tmp) / "app.py"
+            source.write_text("x   =    1\n", encoding="utf-8")
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            write_stub(bin_dir, "ruff", stub_body)
+            result = subprocess.run(
+                [sys.executable, str(HOOKS / "format_after_edit.py")],
+                input=json.dumps({"tool_input": {"file_path": str(source)}, "cwd": tmp}),
+                capture_output=True, text=True, timeout=30,
+                env=dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", "")),
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout, source.read_text(encoding="utf-8")
+
+    @unittest.skipIf(os.name == "nt", "the stub formatter is a POSIX shell script")
+    def test_reformat_names_the_formatter_without_forcing_a_full_reread(self):
+        """Claude Code shows the changed lines itself; a whole-file Read would be paid on every later turn."""
+        stdout, content = self.format_with_stub('printf "x = 1\\n" > "$2"')
+        self.assertEqual(content, "x = 1\n")
+        context = json.loads(stdout)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("by ruff", context)
+        self.assertIn("Keep that style", context)
+        self.assertIn("do not re-read the whole file", context)
+        self.assertNotIn("Re-read it before", context)
+
+    @unittest.skipIf(os.name == "nt", "the stub formatter is a POSIX shell script")
+    def test_formatter_that_changes_nothing_is_silent(self):
+        stdout, content = self.format_with_stub("exit 0")
+        self.assertEqual((stdout.strip(), content), ("", "x   =    1\n"))
+
 
 if __name__ == "__main__":
     unittest.main()
