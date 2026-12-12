@@ -88,7 +88,7 @@ For Arduino (AVR legacy), wrap PROGMEM reads with `pgm_read_byte()` / `pgm_read_
 
 ## Structured Serial Log Tagging
 
-Every line the firmware writes to the serial monitor carries a timestamp, a level and a short tag naming the subsystem (`BOOT`, `NET`, `MODEM`, `HTTP`, `LED`), in fixed columns so the message always starts in the same place. Route output through one logging macro or function instead of calling `Serial.print` directly; that keeps the format in one place and allows level filtering. Brackets around the tag (`[NET]`) are one valid style; pick one per project and use it everywhere.
+Every log line the firmware writes to the serial monitor carries a timestamp, a level and a short tag naming the subsystem (`BOOT`, `NET`, `MODEM`, `HTTP`, `LED`), in fixed columns so the message always starts in the same place. Route output through one logging macro or function instead of calling `Serial.print` directly; that keeps the format in one place and allows level filtering. Brackets around the tag (`[NET]`) are one valid style; pick one per project and use it everywhere. The example shows uptime until the clock is set, then wall-clock time in the same column width.
 
 ```
          2.415 INFO BOOT   == Network ==
@@ -110,7 +110,7 @@ Serial.println(statusCode);
 ```
 
 Success and failure markers should be explicit and easily searchable:
-- Success: lines containing "ok", "connected", "established", "200", or project-specific success flags.
+- Success: lines containing the word "ok" (match `\bok\b`, not a substring of "token"), "connected", "established", "200", or project-specific success flags.
 - Failure: lines containing "ERR", "FAIL", "TIMEOUT", "403", "timeout", or panic/backtrace indicators like `Guru Meditation Error`.
 
 A project may use another scheme (numbered steps such as `[1] Powering modem...`) — match whatever the file already uses rather than converting it. Document your project's own log vocabulary (tag list, level names, success/failure markers) in a project README or comments, especially if you plan to use log-parsing tools or agents.

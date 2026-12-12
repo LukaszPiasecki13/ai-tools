@@ -82,7 +82,8 @@ Don't assume a fixed log schema. Two common shapes:
 11-22 23:25:23 WARN NET    Registration lost, reconnecting
 ```
 
-`esp32_serial.py` parses both (`parse_log_line`). Grep the actual firmware's logging macro and
+`esp32_serial.py` parses both (`parse_log_line`, ANSI colour codes removed first). The ESP-IDF native
+format `E (1234) TAG: message` is not parsed. Grep the actual firmware's logging macro and
 `Serial.print`/`Serial.println` calls first to confirm the real convention (tag set, separator,
 whether a timestamp is even present, level names such as `ERR`/`ERROR`) before reusing a
 pattern. Treat the patterns above as a starting point, not a given.
