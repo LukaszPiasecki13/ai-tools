@@ -24,7 +24,7 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 
 <!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
 
-**Always on — about 2 013 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 24 model-invoked skills and 4 agents, which is how the model decides to use them.
+**Always on — about 1 983 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 24 model-invoked skills and 4 agents, which is how the model decides to use them.
 
 **Rules** — paid once per session, per file type touched:
 
@@ -62,7 +62,7 @@ A Python session touching `.py` files pays about 3 528 tokens (python-coding-sta
 | `commit` | skill | 44 | 848 |
 | `domain-modeling` | skill | 41 | 784 |
 | `token-audit` | skill | 54 | 773 |
-| `adr` | skill | 68 | 595 |
+| `adr` | skill | 38 | 575 |
 | `database-design` | skill | 58 | 544 |
 | `setup-ai-tools` | skill | 48 | 506 |
 | `grilling` | skill | 40 | 416 |

@@ -31,7 +31,7 @@ Loaded on demand when the description matches the task — free until used.
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `adr` | model or user | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/) |
+| `adr` | model or user | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
 | `angular-patterns` | model-invoked | Angular architecture - standalone components, signals, RxJS subscription management, state management, folder structure, and component testing |
 | `commit` | model or user | Stage the right files and write a Conventional Commits message from the actual diff |
 | `database-design` | model-invoked | Database modeling patterns for SQL, NoSQL (Firestore), BigQuery |
