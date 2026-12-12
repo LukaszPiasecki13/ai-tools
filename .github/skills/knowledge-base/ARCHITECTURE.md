@@ -238,7 +238,7 @@ przewidywalny, konkretny koszt.
 1. **Jeden fakt — jedno miejsce.** Wszędzie indziej link. *Koszt złamania:* N kopii rozjeżdża się w N wersji.
 2. **Twierdzenie normatywne ma źródło.** Kod, ADR albo dowód L4. *Koszt:* agent powiela zmyślenie z pełną pewnością siebie.
 3. **Decyzja mieszka w ADR.** Plan i dokument techniczny opisują skutek decyzji, nie podejmują jej. *Koszt:* decyzje podjęte w planach są niewidoczne i cicho unieważniane.
-4. **Nic nie jest kasowane — jest zastępowane.** Dopisek w treści + przeniesienie pliku. *Koszt:* tracisz uzasadnienie „dlaczego nie zrobiliśmy tego tamtędy" i wracasz do odrzuconego pomysłu.
+4. **L1/L2 opisują stan obecny; historię trzyma git.** Treść nieaktualna znika z dokumentu, bez dopisków „wcześniej było X". Uzasadnienie „dlaczego nie tamtędy" mieszka w ADR (sekcja alternatyw), a ADR zastępuje się nowym ADR-em, nie edycją. Zamknięty dokument L3 i dowód L4 nie są kasowane (§2). *Koszt złamania:* agent czyta historię jako stan i buduje na nieistniejącym zachowaniu; każdy odczyt płaci tokenami za archeologię.
 5. **Każdy dokument ma datę ostatniego przeglądu (`last_reviewed`).** Nie datę utworzenia. *Koszt:* nie da się odróżnić prawdy od archeologii.
 6. **Dokument bez wpisu w mapie nie istnieje.** *Koszt:* sierota, której agent nigdy nie znajdzie, a człowiek będzie nadal aktualizował.
 7. **Zmiana kodu objętego `applies_to` unieważnia weryfikację dokumentu.** *Koszt:* kontrakt L2 opisuje system sprzed trzech kwartałów, a agent buduje na jego podstawie.

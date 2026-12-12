@@ -19,6 +19,7 @@ modelu warstw ani limitów rozmiaru** — mają jedno źródło prawdy w skillu 
 | Front-matter: pola, `status`, `type`, kody walidatora | skill `knowledge-base`, plik `METADATA.md` |
 | Warstwy L0–L4, limity rozmiaru | skill `knowledge-base`, plik `ARCHITECTURE.md` |
 | Szablony dokumentów i ADR | skill `knowledge-base`, katalog `templates/` |
+| Styl treści, szkielety sekcji wg typu | skill `knowledge-base`, plik `STYLE.md` |
 
 Zasady niezależne od schematu:
 
@@ -36,16 +37,20 @@ Zasady niezależne od schematu:
 4. **Nowe pojęcie domenowe → `CONTEXT.md` natychmiast**, z listą `_Unikać_`.
 5. **Nieaktualne usuwasz, nie archiwizujesz.** Treść zastąpiona, wycofana lub
    przestarzała znika z dokumentu (historię trzyma git). W dokumencie nie zostaje
-   opis tego, jak było dawniej, ani wzmianka „zastąpiono X”. Wyjątek: ADR — decyzji
+   opis tego, jak było dawniej, ani wzmianka „zastąpiono X”. Wyjątki: ADR — decyzji
    nie edytuje się, by ją odwrócić; zastąpienie oznacza „Zastąpiony przez” w starym
-   ADR-ze i „Zastępuje” w nowym (reguła `architecture-decisions`).
+   ADR-ze i „Zastępuje” w nowym (reguła `architecture-decisions`); zamknięty plan
+   (L3) i dowód (L4) — zasady w skillu `knowledge-base`, `ARCHITECTURE.md` §2.
 6. **Zmiana nagłówka zrywa kotwice** — napraw linkujące dokumenty w tym commicie.
 7. **Nowy dokument → wpis w `docs/00_KNOWLEDGE-MAP.md`** w tym samym commicie.
 8. **Zmiana kodu z `applies_to`** → aktualizacja dokumentu i nowe `last_reviewed`,
    w tym samym commicie co kod.
 9. **`last_reviewed` podbija ten, kto sprawdził treść wobec rzeczywistości** — nie ten,
    kto poprawił literówkę.
-10. **Nomenklatura statusu zależy od typu.** Zwykłe dokumenty: front-matter `status: draft/current`.
+10. **Suche fakty w szkielecie typu.** Stan obecny, czas teraźniejszy; bez wstępów,
+    narracji i uzasadnień zduplikowanych z ADR. Sekcje w kolejności szkieletu typu
+    (moduł, procedura, problem rozwiązany) — `STYLE.md` w skillu `knowledge-base`.
+11. **Nomenklatura statusu zależy od typu.** Zwykłe dokumenty: front-matter `status: draft/current`.
     ADR-y (`type: decision`): front-matter `status: Proposed/Accepted`.
     Brak sekcji `## Status` w treści — informacja żyje w metadanych.
 

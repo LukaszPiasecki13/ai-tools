@@ -31,15 +31,15 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | Rule | ~tokens |
 |---|---:|
 | `architecture-decisions` | 605 |
-| `knowledge-base` | 654 |
 | `security-checklist` | 684 |
+| `knowledge-base` | 760 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 402 |
 | `cpp-embedded-coding-standards` | 2 024 |
 | `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 224 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -50,7 +50,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `sdlc-context` | skill | 113 | 2 460 |
 | `ui-verify` | skill | 86 | 2 328 |
 | `diagnosing-bugs` | skill | 43 | 2 189 |
-| `knowledge-base` | skill | 127 | 2 044 |
+| `knowledge-base` | skill | 127 | 2 182 |
 | `jira-board-extractor` | skill | 54 | 2 017 |
 | `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |

@@ -99,9 +99,10 @@ Dwa stany, celowo bez pośrednich:
 | `draft` | W opracowaniu, niezatwierdzone | Czyta wyłącznie na jawne wskazanie. Nigdy nie cytuje jako podstawy. Pomijany w sprawdzaniu przeterminowania. |
 | `current` | Obowiązuje | Normalny tryb. |
 
-**Nic nie jest kasowane** — ale dziś to konwencja treści i lokalizacji pliku
-(np. przeniesienie do `plans/archive/`, dopisek w treści), a nie osobny stan
-`status`. Zobacz listę rozważanych, nienarzuconych rozszerzeń w §2, jeśli
+**Treść nieaktualna w L1/L2 jest usuwana** (historię trzyma git); zamknięty
+dokument L3 przenosi się do `plans/archive/`, a ADR zastępuje nowym ADR-em
+([ARCHITECTURE.md](./ARCHITECTURE.md) §6, reguła 4). To konwencja treści i
+lokalizacji pliku, nie osobny stan `status`. Zobacz listę rozważanych, nienarzuconych rozszerzeń w §2, jeśli
 projekt faktycznie potrzebuje maszynowego rozróżnienia zastąpione/archiwalne.
 
 ### Przeterminowanie
