@@ -33,13 +33,13 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | `architecture-decisions` | 605 |
 | `knowledge-base` | 654 |
 | `security-checklist` | 684 |
-| `error-handling-patterns` | 729 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
+| `error-handling-patterns` | 1 260 |
 | `python-coding-standards` | 1 584 |
 | `cpp-embedded-coding-standards` | 2 024 |
 
-A Python session touching `.py` files pays about 2 997 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
+A Python session touching `.py` files pays about 3 528 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -106,13 +106,17 @@ where editing a React component no longer drags in RxJS operator tables.
 
 Version 2.9.0 applied the same rule to Python. The FastAPI examples and the composition pattern
 moved from `python-coding-standards` into the `fastapi-patterns` skill (the rule keeps six
-one-line invariants), and the half of `error-handling-patterns` that described one specific
-project moved to `templates/project/rules/error-contract.example.md`, which nothing installs:
+one-line invariants). `error-handling-patterns` lost the text that named one specific project
+(its ADR, its URN, its file paths) and kept what any project needs: the invariants, a default
+`{detail, code}` contract with an additive RFC 9457 path, the exception hierarchy and the
+handlers. A project that already uses that shape matches the rule as installed, and a project
+with its own contract follows its own.
 
 | | Before (2.8) | After (2.9) | Change |
 |---|---:|---:|---|
-| Rules a Python session loads | ~4 968 tokens | ~3 000 tokens | **−40%** |
-| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~730 tokens | **−48%** |
+| Rules a Python session loads | ~4 968 tokens | ~3 522 tokens | **−29%** |
+| `python-coding-standards` | ~2 882 tokens | ~1 584 tokens | **−45%** |
+| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~1 254 tokens | −11% |
 | Always-on skill listing | ~1 633 tokens | ~1 690 tokens | +1 listing line |
 
 ## Deterministic tools: the fifth tier
