@@ -1,22 +1,15 @@
 # -*- coding: utf-8 -*-
 """Run one ai-tools hook under the first Python that can, in a single process.
 
-hooks/hooks.json starts THIS file with `python3`, `python` and `py` in turn, so it is the
-first code any of them sees, and it must parse under every Python that might answer to those
-names - including 2.7. No f-strings, no annotations, no `from __future__`, no pathlib, no
-print statement, ASCII only. The hook modules, which need 3.7, are imported only after the
-version check below has passed.
+hooks/hooks.json starts this file with `python3`, `python` and `py` in turn, so it must parse
+under any Python that answers to those names, 2.7 included: ASCII only, no f-strings, annotations
+or `from __future__`. The hook modules (3.7+) are imported only after the version check.
 
 Exit status, read by the loop in hooks.json:
-  0    the hook ran; whatever it printed is the hook's answer
+  0    the hook ran; what it printed is its answer
   97   this interpreter is older than 3.7 - try the next one
-  98   the hook itself failed - reported as a non-blocking hook error (exit 1)
-Any other status means this interpreter could not run at all (127 not found, 49 the
-Microsoft Store alias as Git Bash sees it, 2 this file missing) - try the next one.
-
-This replaces a separate `python -c "<version check>"` probe that started a second
-interpreter for every hook call. Each hook script still runs on its own as well
-(`python guard_bash.py < payload.json`), which is how the tests call them.
+  98   the hook itself failed - a non-blocking hook error
+Any other status means this interpreter could not run (not found, Store alias, file missing).
 """
 import sys
 
@@ -37,8 +30,7 @@ def main():
         sys.stderr.write("ai-tools run_hook.py: unknown hook %r\n" % (name,))
         return HOOK_FAILED
 
-    # Nothing is written next to the sources: the plugin directory may be read-only or shared,
-    # and a measured run showed no gain from cached bytecode at this size.
+    # The plugin directory may be read-only or shared: write no bytecode there.
     sys.dont_write_bytecode = True
     # sys.path[0] is already this directory, because this file is run as a script.
     try:

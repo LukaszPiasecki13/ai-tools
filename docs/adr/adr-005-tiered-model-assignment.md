@@ -4,7 +4,7 @@
 Accepted
 
 ## Date
-2026-09-12. Revised 2026-12-12: the table lists the current agents, with `effort`.
+2026-09-12
 
 ## Context
 
@@ -34,9 +34,7 @@ error:
 | `opus` | — | none by default | Reserved for deliberate use on hard architecture work |
 
 Use family aliases (`haiku`, `sonnet`) rather than pinned model ids, so the newest allowed
-version is substituted automatically. Set `effort` next to `model` in every agent: the default
-differs per model and a level means a different amount of thinking on each generation, so an
-agent without it changes behaviour when an alias moves.
+version is substituted automatically.
 
 Context isolation is the other half of cost control and is orthogonal to model choice:
 `/ai-tools:security-scan` runs `context: fork` with `agent: code-reviewer`, so a wide audit

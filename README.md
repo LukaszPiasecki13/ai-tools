@@ -114,11 +114,8 @@ These are the part that does not depend on the model cooperating:
 Every pattern has a deny case and an allow case in [tests/test_hooks.py](tests/test_hooks.py);
 a guard with false positives gets switched off, and then it protects nothing.
 
-Hooks run before every tool call, so each one costs a Python start-up. Every tool event starts
-exactly one interpreter: `guard_bash` and `quiet_run_hook` run together in `pre_bash.py` (the
-guard decides first, a denied command is never rewritten), and `run_hook.py` checks the Python
-version in the same process instead of starting a separate probe. Measured on Linux, a Bash call
-went from two handlers taking 61 ms wall / 108 ms CPU to one taking 46 ms / 45 ms.
+Each tool event starts one Python process: `guard_bash` and `quiet_run_hook` run together in
+`pre_bash.py` (the guard decides first), and `run_hook.py` checks the Python version itself.
 
 The hooks need Python 3.7+ on `PATH` as `python3`, `python` or `py`; on Windows they run in
 Git Bash. Without a working interpreter they let every action through and show a warning that
@@ -126,9 +123,8 @@ the guards are inactive. Known limits, all best-effort: a `Grep` over a whole di
 contents of a `.env` inside it; a glob that hides the name (`.e*`) is not resolved; a shell
 command that names the secret file more than 300 characters after the read command, on a
 continuation line (`cat \` then a newline), or builds the name in a variable, is not caught. An
-interpreter that reads the hook payload and then dies (killed by a signal) leaves the next one an
-empty payload, so that single call goes through unchecked; interpreters that are missing, too old
-or a Store alias fail before reading it.
+interpreter that reads the payload and then dies leaves the next one an empty payload, so that one
+call is not checked.
 
 ## Layout
 

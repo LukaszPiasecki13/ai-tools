@@ -98,10 +98,8 @@ def main() -> None:
         sys.exit(0)
 
     if before != after:
-        # Name the formatter so Claude keeps its style instead of fighting it. No re-read: Claude
-        # Code itself shows the lines that changed on disk and refreshes what it knows of the file,
-        # so a following Edit works without one (observed in a live session, December 2026). A
-        # whole-file Read after every reformat would stay in the context for the rest of the session.
+        # No forced re-read: Claude Code shows the changed lines itself, and a whole-file Read
+        # would stay in the context for the rest of the session.
         json.dump(
             {
                 "hookSpecificOutput": {

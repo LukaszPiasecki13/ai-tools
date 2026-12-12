@@ -93,15 +93,12 @@ candidate from real transcripts; the reasoning is in `docs/adr/adr-006-determini
 
 **Hooks.** Hooks fail open: malformed input or a crashing script lets the action through, and
 nothing blocks on a formatting concern. Each command in `hooks/hooks.json` starts
-`hooks/scripts/run_hook.py <name>` with `python3, python, py` in turn, one process per call: the
-launcher exits 97 under Python < 3.7 and the loop tries the next interpreter (a Windows Store
-alias fails the same way); with no Python 3.7+ at all, it prints a `systemMessage` saying the
-hook is inactive.
-`run_hook.py` must parse under Python 2.7 (no f-strings or annotations); hook scripts must parse
-under 3.7. One handler per tool event: a second handler on the same matcher is a second
-interpreter on every call, so add the check to the existing script (`pre_bash.py` for shell
-commands). Add both a deny case and an allow case to `tests/test_hooks.py` for every pattern
-you introduce.
+`hooks/scripts/run_hook.py <name>` with `python3, python, py` in turn: the launcher exits 97 under
+Python < 3.7 and the loop tries the next interpreter; with no Python 3.7+ at all it prints a
+`systemMessage` saying the hook is inactive. `run_hook.py` must parse under Python 2.7 (no f-strings
+or annotations), hook scripts under 3.7. One handler per tool event: add a check to the existing
+script (`pre_bash.py` for shell commands), not a second handler. Add both a deny case and an allow
+case to `tests/test_hooks.py` for every pattern you introduce.
 
 ## Communication style
 

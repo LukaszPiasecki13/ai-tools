@@ -1,19 +1,11 @@
 #!/usr/bin/env python3
 """PreToolUse(Bash|PowerShell): the command guard, then the test-output condenser, in one process.
 
-They used to be two handlers, so every Bash call started two interpreters (four, counting the
-version probe each one ran first). Claude Code runs the handlers of one event in parallel, and
-how it combines one handler's deny with another's `updatedInput` is not documented. Here the
-order is explicit instead:
-
   1. `guard_bash.check` - a deny ends the hook; nothing is rewritten.
-  2. `quiet_run_hook.hook_output` - Bash only. A PowerShell command is never rewritten: the
-     rewrite is bash syntax (`set -o pipefail; ... | python quiet_run.py`). A payload with no
-     `tool_name` is treated as Bash, which is what the condenser did when it had its own
-     `Bash` matcher.
+  2. `quiet_run_hook.hook_output` - Bash only (the rewrite is bash syntax); a payload with no
+     `tool_name` counts as Bash.
 
-Both modules still run on their own (`python guard_bash.py`, `python quiet_run_hook.py`) and
-keep their own tests. Fails open: unexpected input means no decision and no rewrite.
+Both modules still run on their own. Fails open: unexpected input means no decision and no rewrite.
 
 Stdlib only; must keep parsing under Python 3.7 (run_hook.py's minimum).
 """

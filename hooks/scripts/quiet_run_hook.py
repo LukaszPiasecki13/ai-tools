@@ -37,8 +37,8 @@ import re
 import shlex
 import sys
 
-# os.path rather than pathlib: this module is imported on every Bash call (see pre_bash.py) and
-# pathlib is the slowest import it would need. Forward slashes, because the command runs in bash.
+# os.path, not pathlib: imported on every Bash call, and pathlib is the slowest import here.
+# Forward slashes, because the command runs in bash.
 FILTER = os.path.join(os.path.dirname(os.path.realpath(__file__)), "quiet_run.py").replace("\\", "/")
 
 # Shell features that mean the model already shaped the output, or that a pipe would change

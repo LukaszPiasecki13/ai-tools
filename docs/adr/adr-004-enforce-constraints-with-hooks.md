@@ -4,7 +4,7 @@
 Accepted
 
 ## Date
-2026-09-12. Revised 2026-12-12: the hook layout below is the current one (one process per tool event).
+2026-09-12
 
 ## Context
 
@@ -46,12 +46,9 @@ plugin, and keep the prose as a description of what the hook does.
 - `format_after_edit` (PostToolUse) — runs the project's own formatter, and only when that project
   already has it configured.
 
-`hooks/hooks.json` has one handler per tool event, and each starts one Python process:
-`hooks/scripts/run_hook.py <name>` checks the interpreter version in the same process instead of
-starting a separate probe first. `guard_bash` and the test-output condenser (`quiet_run_hook`, see
-[ADR-006](adr-006-deterministic-tools-before-model.md)) therefore run together in `pre_bash.py`:
-the guard decides first, and a denied command is never rewritten. Hooks run before every tool
-call, so a second handler on the same matcher costs a second interpreter start-up on every call.
+Each tool event has one handler and starts one Python process (`run_hook.py <name>`). `guard_bash`
+and the test-output condenser ([ADR-006](adr-006-deterministic-tools-before-model.md)) run together
+in `pre_bash.py`: the guard decides first, and a denied command is never rewritten.
 
 Three design constraints, each learned from how guards fail in practice:
 
@@ -78,9 +75,6 @@ Three design constraints, each learned from how guards fail in practice:
   denying only irreversible operations — and the denial message always states the alternative.
 - The hooks need Python 3.7+ on `PATH`. The command tries `python3`, `python` and `py` in turn; a
   missing or too old interpreter fails open and shows a message that the guards are inactive.
-- One known gap: an interpreter that reads the hook payload and then dies leaves the next
-  candidate an empty payload, so that single call goes through unchecked. Missing, too old and
-  Store-alias interpreters fail before reading it.
 - Every new pattern is now a code change with tests, not a line of prose. That is the intended
   trade: slower to add, actually effective.
 
