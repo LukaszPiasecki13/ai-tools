@@ -24,7 +24,7 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 
 <!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
 
-**Always on — about 1 633 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 18 model-invoked skills and 4 agents, which is how the model decides to use them. The 10 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
+**Always on — about 1 687 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 19 model-invoked skills and 4 agents, which is how the model decides to use them. The 10 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
 
 **Rules** — paid once per session, per file type touched:
 
@@ -33,13 +33,13 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | `architecture-decisions` | 605 |
 | `knowledge-base` | 654 |
 | `security-checklist` | 684 |
+| `error-handling-patterns` | 729 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
-| `error-handling-patterns` | 1 402 |
+| `python-coding-standards` | 1 584 |
 | `cpp-embedded-coding-standards` | 2 024 |
-| `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
+A Python session touching `.py` files pays about 2 997 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 118 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -54,10 +54,11 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `jira-board-extractor` | skill | 54 | 2 017 |
 | `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |
+| `fastapi-patterns` | skill | 54 | 1 682 |
 | `esp32-serial-monitor` | skill | 106 | 1 509 |
 | `/ai-tools:security-scan` | command | 0 | 1 093 |
 | `sdlc-run` | skill | 125 | 1 028 |
-| `/ai-tools:fastapi-endpoint` | command | 0 | 963 |
+| `/ai-tools:fastapi-endpoint` | command | 0 | 998 |
 | `/ai-tools:onboard-project` | command | 0 | 922 |
 | `/ai-tools:commit` | command | 0 | 848 |
 | `api-design` | skill | 52 | 789 |
@@ -102,6 +103,17 @@ version 2.0:
 Nothing was deleted. The Angular and React material moved into `angular-patterns` and
 `react-patterns`, where it loads only when the task is actually about that framework — and
 where editing a React component no longer drags in RxJS operator tables.
+
+Version 2.9.0 applied the same rule to Python. The FastAPI examples and the composition pattern
+moved from `python-coding-standards` into the `fastapi-patterns` skill (the rule keeps six
+one-line invariants), and the half of `error-handling-patterns` that described one specific
+project moved to `templates/project/rules/error-contract.example.md`, which nothing installs:
+
+| | Before (2.8) | After (2.9) | Change |
+|---|---:|---:|---|
+| Rules a Python session loads | ~4 968 tokens | ~3 000 tokens | **−40%** |
+| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~730 tokens | **−48%** |
+| Always-on skill listing | ~1 633 tokens | ~1 690 tokens | +1 listing line |
 
 ## Deterministic tools: the fifth tier
 

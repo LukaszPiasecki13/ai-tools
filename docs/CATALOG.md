@@ -48,6 +48,7 @@ Loaded on demand when the description matches the task — free until used.
 | `diagnosing-bugs` | model or user | Diagnosis loop for hard bugs and performance regressions |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model |
 | `esp32-serial-monitor` | model or user | Connect to an ESP32 device over USB serial, send commands, and capture/parse its tagged log output for interactive debugging and manual protocol testing |
+| `fastapi-patterns` | model-invoked | FastAPI conventions - routers, Pydantic schemas, Depends() query models, pydantic-settings, get_db, AsyncClient tests, wiring/dependencies/entrypoints split |
 | `git-workflows` | model-invoked | Git branching strategies, PR conventions, merge workflows, commit message standards, and conflict resolution patterns |
 | `grill-me` | model or user | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | model or user | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
@@ -73,7 +74,7 @@ Path-scoped standards. Installed with `scripts/install.py`; they load when a mat
 | `error-handling-patterns` | `**/*.py`, `**/*.{ts,tsx,js,jsx}` | Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, HTTP error contract, logging strategy |
 | `knowledge-base` | `docs/**/*.md`, `CONTEXT.md`, `PRODUCT.md`, `**/CONTEXT.md` | Konwencje bazy wiedzy dla agentów - reguły edycji dokumentów w docs/ |
 | `powershell-coding-standards` | `**/*.ps1`, `**/*.psm1` | PowerShell 7+ coding standards - script structure, naming, error handling, Pester tests |
-| `python-coding-standards` | `**/*.py` | Python 3.12+ coding standards - Ruff, mypy strict, FastAPI patterns, pytest |
+| `python-coding-standards` | `**/*.py` | Python 3.12+ coding standards - Ruff, mypy strict, pytest, FastAPI invariants (detail in the fastapi-patterns skill) |
 | `security-checklist` | `**/*.py`, `**/*.{ts,tsx,js,jsx}`, `**/*.{ps1,psm1}` | OWASP Top 10 security checklist - JWT auth, input validation, SQL injection, XSS, CSRF, rate limiting, secrets management |
 | `typescript-coding-standards` | `**/*.{ts,tsx,mts,cts}`, `**/*.{js,jsx,mjs,cjs}`, `**/*.{html,scss,css}` | Framework-agnostic TypeScript/JavaScript standards - strict mode, formatting, complexity limits, naming |
 

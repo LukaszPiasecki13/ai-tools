@@ -15,8 +15,10 @@ Requested: **$ARGUMENTS**
 
 Before writing a line, read one existing endpoint in the same app and match it: router
 location, dependency names, service boundaries, error mapping, test fixtures. The
-`python-coding-standards` rule is already in context; this step is about the conventions
-that rule does not cover because they are specific to this codebase.
+`python-coding-standards` rule is already in context; the general FastAPI conventions are in
+`${CLAUDE_SKILL_DIR}/../fastapi-patterns/SKILL.md` - read it now unless the `fastapi-patterns`
+skill is already loaded. This step is about the conventions neither covers because they are
+specific to this codebase.
 
 If the project has no endpoint yet, say so and propose the layering before generating it.
 
@@ -44,7 +46,7 @@ Query parameters go in their own `BaseModel` used with `Depends()` — even a si
 The route must stay thin enough that it has nothing to unit-test on its own.
 
 **Composing the service** — if the project follows the `wiring.py`/`dependencies.py`/
-`entrypoints.py` split (`python-coding-standards`, "Composing Services Outside HTTP
+`entrypoints.py` split (`fastapi-patterns`, "Composing Services Outside HTTP
 Requests"), add `build_<resource>_service(session)` to the module's `wiring.py`, not directly
 to `dependencies.py`:
 
