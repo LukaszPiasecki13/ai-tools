@@ -83,7 +83,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 17 scripts (about 60 004 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 19 scripts (about 61 270 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 

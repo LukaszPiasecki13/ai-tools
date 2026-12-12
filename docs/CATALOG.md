@@ -84,7 +84,6 @@ Deterministic enforcement — these run regardless of what the model decides.
 
 | Event | Matcher | Script | Action |
 |---|---|---|---|
-| `PreToolUse` | `Bash\|PowerShell` | `guard_bash.py` | Checking command safety |
+| `PreToolUse` | `Bash\|PowerShell` | `pre_bash.py` | Checking command safety |
 | `PreToolUse` | `Read\|Edit\|Write\|NotebookEdit\|Grep\|Glob` | `guard_secrets.py` | Checking for credential files |
-| `PreToolUse` | `Bash` | `quiet_run_hook.py` | Checking whether to condense test output |
 | `PostToolUse` | `Edit\|Write` | `format_after_edit.py` | Formatting |
