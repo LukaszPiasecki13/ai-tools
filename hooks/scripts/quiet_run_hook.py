@@ -25,7 +25,8 @@ It rewrites only when all of these hold, and otherwise prints nothing:
 It never decides permissions: no permissionDecision is returned, so the normal permission
 flow still applies. Fails open: any unexpected input means no rewrite.
 
-Stdlib only; must keep parsing under Python 3.7 (the hook probe's minimum).
+Runs inside pre_bash.py, after the command guard. Stdlib only; must keep parsing under Python 3.7
+(run_hook.py's minimum).
 """
 
 from __future__ import annotations

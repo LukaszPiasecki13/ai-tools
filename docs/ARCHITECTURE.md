@@ -78,7 +78,7 @@ is a summary of what the hook does rather than a request.
 Three layers, from advisory to absolute:
 
 1. **Instructions** — `CLAUDE.md`, rules, skills. Shape behaviour. Can be reasoned around.
-2. **Hooks** — `guard_bash` (Bash and PowerShell), `guard_secrets` (Read, Edit, Write,
+2. **Hooks** — `guard_bash` (Bash and PowerShell, run by `pre_bash.py`), `guard_secrets` (Read, Edit, Write,
    NotebookEdit, Grep, Glob). Deterministic, ship with the plugin, apply in every project that
    has it enabled. Fail open by design: a guard that crashes must not be able to halt all work.
    When no working Python 3 is found, the hook says so through a `systemMessage` instead of

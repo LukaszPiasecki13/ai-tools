@@ -100,7 +100,7 @@ These are the part that does not depend on the model cooperating:
   credential stores — `.gitignore` stops a commit, nothing else stops a read. It covers
   `Read`, `Edit`, `Write`, `NotebookEdit`, and `Grep`/`Glob` when their path or glob names
   such a file; wildcards that still spell the name out are caught (`**/.env*`, `*.pem`).
-- **`quiet_run_hook`** (Bash) is not a guard but a condenser: it appends a filter to recognised
+- **`quiet_run_hook`** (Bash only) is not a guard but a condenser: it appends a filter to recognised
   test, lint, typecheck and build commands so only the failures and the summary reach the model.
   It changes nothing about what runs, never decides permissions, and leaves piped, redirected,
   background and watch-mode commands alone.
@@ -113,6 +113,12 @@ These are the part that does not depend on the model cooperating:
 
 Every pattern has a deny case and an allow case in [tests/test_hooks.py](tests/test_hooks.py);
 a guard with false positives gets switched off, and then it protects nothing.
+
+Hooks run before every tool call, so each one costs a Python start-up. Every tool event starts
+exactly one interpreter: `guard_bash` and `quiet_run_hook` run together in `pre_bash.py` (the
+guard decides first, a denied command is never rewritten), and `run_hook.py` checks the Python
+version in the same process instead of starting a separate probe. Measured on Linux, a Bash call
+went from two handlers taking 61 ms wall / 108 ms CPU to one taking 46 ms / 45 ms.
 
 The hooks need Python 3.7+ on `PATH` as `python3`, `python` or `py`; on Windows they run in
 Git Bash. Without a working interpreter they let every action through and show a warning that

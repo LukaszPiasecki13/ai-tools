@@ -311,6 +311,9 @@ def check_hooks(report: Report) -> None:
                 command = str(hook.get("command", ""))
                 for match in re.finditer(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\"'\s]+)", command):
                     referenced.add(ROOT / match.group(1))
+                # `run_hook.py <name>` runs hooks/scripts/<name>.py, so that file must exist too.
+                for match in re.finditer(r"hooks/scripts/run_hook\.py\"\s+(\w+)", command):
+                    referenced.add(ROOT / "hooks" / "scripts" / f"{match.group(1)}.py")
                 if hook.get("type") == "command" and not command:
                     report.error(config, f"{event}: command hook with no command")
 
