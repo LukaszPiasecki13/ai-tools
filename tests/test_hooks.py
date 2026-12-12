@@ -488,7 +488,7 @@ class HookCommand(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             write_stub(Path(tmp), "python3", BROKEN_ALIAS)
             write_stub(Path(tmp), "python", BROKEN_ALIAS)
-            # An interpreter that starts but is too old fails the version probe.
+            # An interpreter that starts but cannot run the launcher (any exit but 0 or 98) is skipped.
             write_stub(Path(tmp), "py", 'echo "Python 2.7.18"\nexit 1')
             for script in hook_commands():
                 with self.subTest(script=script):
