@@ -114,9 +114,9 @@ with its own contract follows its own.
 
 | | Before (2.8) | After (2.9) | Change |
 |---|---:|---:|---|
-| Rules a Python session loads | ~4 968 tokens | ~3 522 tokens | **−29%** |
+| Rules a Python session loads | ~4 968 tokens | ~3 528 tokens | **−29%** |
 | `python-coding-standards` | ~2 882 tokens | ~1 584 tokens | **−45%** |
-| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~1 254 tokens | −11% |
+| `error-handling-patterns` (Python and TypeScript) | ~1 402 tokens | ~1 260 tokens | −10% |
 | Always-on skill listing | ~1 633 tokens | ~1 690 tokens | +1 listing line |
 
 ## Deterministic tools: the fifth tier
