@@ -132,7 +132,7 @@ jest w porządku jako dokument modułu; `notatki.md`, `analiza.md`, `różne.md`
 |---|---|---|---|
 | `CLAUDE.md` (L0) | 200 | 300 | ładowany zawsze, w każdym wywołaniu |
 | Reguła `.claude/rules/*` | 150 | 250 | ładowana automatycznie po ścieżce |
-| ADR (L1) | 80 | 150 | decyzja, która nie mieści się na 150 liniach, to dwie decyzje |
+| ADR / BDR (L1) | 80 (i 6000 B) | 150 | decyzja, która nie mieści się na 150 liniach, to dwie decyzje; cel i szkielet: skill `adr` |
 | `CONTEXT.md` (L1) | 200 | 400 | powyżej — podziel na konteksty i zrób `CONTEXT-MAP.md` |
 | Dokument L2 | 400 | 800 | powyżej — podziel po granicy odpowiedzialności |
 | Wpis `knowledge_base/` (L2) | 80 | 150 | dłuższy to dwa problemy albo dokument L2 w przebraniu |

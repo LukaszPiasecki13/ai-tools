@@ -15,7 +15,7 @@ generycznego szablonu. Zasady pisania treści: [STYLE.md](../STYLE.md).
 |---|---|---|---|
 | Punkt wejścia do całej bazy | [`KNOWLEDGE-MAP`](./KNOWLEDGE-MAP.template.md) | — | `docs/00_KNOWLEDGE-MAP.md` |
 | Nazewnictwo domeny | [`CONTEXT`](./CONTEXT.template.md) | L1 | `CONTEXT.md` (korzeń) |
-| Decyzję, której nie chcę tłumaczyć trzeci raz | [`adr`](./adr.template.md) | L1 | `docs/adr/` — nazwy wg reguły `architecture-decisions` |
+| Decyzję (ADR/BDR), której nie chcę tłumaczyć trzeci raz | [`adr`](./adr.template.md) + skill `adr` | L1 | wg skilla `adr` (domyślnie `docs/technical/adr/`, `docs/business/bdr/`) |
 | Opis zbudowanego modułu, komponentu, podsystemu | [`module`](./module.template.md) | L2 | `docs/technical/<obszar>/` |
 | Procedurę krok po kroku (runbook, how-to) | [`procedure`](./procedure.template.md) | L2 | `docs/technical/<obszar>/` |
 | Rozwiązany problem: objaw, przyczyna, naprawa | [`troubleshooting`](./troubleshooting.template.md) | L2 (fakt) | `docs/knowledge_base/<obszar>/` |
@@ -48,7 +48,7 @@ przez bazę wiedzy. Przy rozbieżności wygrywa komponent z kolumny „autorytet
 
 | Artefakt | Autorytet formy i nazewnictwa | Co dokłada ten katalog |
 |---|---|---|
-| ADR | reguła `architecture-decisions`, komenda `/adr`, kryteria w skillu `domain-modeling` | [`adr.template.md`](./adr.template.md) — front-matter, polskie nagłówki sekcji |
+| ADR / BDR | skill `adr` (kryteria, szkielet, limity, procedura); reguła `architecture-decisions` (niezmienniki) | [`adr.template.md`](./adr.template.md) — sam szkielet z front-matter |
 | Słownik | `CONTEXT-FORMAT.md` w skillu `domain-modeling` | [`CONTEXT.template.md`](./CONTEXT.template.md) — front-matter; treść haseł bez zmian |
 
 Ma to znaczenie praktyczne: dwa konkurencyjne szablony tego samego artefaktu to

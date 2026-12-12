@@ -40,7 +40,7 @@ wspomniano, w tym dokumencie opisujemy, podsumowując*.
 | Moduł / komponent (L2) | Jak zbudowany jest ten fragment systemu? | `docs/technical/<obszar>/` | [`module`](./templates/module.template.md) |
 | Procedura (L2) | Jak wykonać tę czynność? | `docs/technical/<obszar>/` | [`procedure`](./templates/procedure.template.md) |
 | Problem rozwiązany (KB) | Dlaczego to się tak zachowuje i jak to naprawić? | `docs/knowledge_base/<obszar>/` | [`troubleshooting`](./templates/troubleshooting.template.md) |
-| Decyzja | Dlaczego wybraliśmy X? | wg reguły `architecture-decisions` | [`adr`](./templates/adr.template.md) |
+| Decyzja (ADR/BDR) | Dlaczego wybraliśmy X? | wg skilla `adr` | [`adr`](./templates/adr.template.md) + skill `adr` |
 | Słownik | Jak to nazywamy? | `CONTEXT.md` | [`CONTEXT`](./templates/CONTEXT.template.md) |
 | Punkt wejścia | Gdzie to jest? | `docs/00_KNOWLEDGE-MAP.md` | [`KNOWLEDGE-MAP`](./templates/KNOWLEDGE-MAP.template.md) |
 | Inne (referencja sprzętowa, kontrakt, badanie, plan) | — | wg warstwy | [`generic`](./templates/generic.template.md) |

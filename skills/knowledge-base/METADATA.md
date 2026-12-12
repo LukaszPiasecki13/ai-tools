@@ -181,6 +181,8 @@ schemat nie wymaga przepisania pól, które już ma.
 | `W105` | `applies_to` nie dopasowuje żadnego istniejącego pliku |
 | `W106` | Wpis w `knowledge_base/` (poza `README.md`) bez wymaganych sekcji `Objaw`, `Rozwiązanie`, `Źródła` albo z sekcjami w złej kolejności ([STYLE.md](./STYLE.md) §2) |
 | `W107` | Zwroty o historii zamiast stanu obecnego (`pierwotnie`, `po poprawce`, `ważna korekta`…); pomijane w ADR/BDR, `plans/`, `research/`, `archive/` |
+| `W108` | Rekord decyzji (ADR/BDR: katalog `adr/` lub `bdr/`, nazwa `adr-*`/`bdr-*` albo `type: decision`) bez sekcji `Kontekst`, `Decyzja`, `Rozpatrywane alternatywy`, `Konsekwencje` albo z sekcją `## Status` (skill `adr`) |
+| `W109` | Rekord decyzji ma ponad 6000 B treści — rozwlekły; szczegóły wykonawcze do dokumentu modułu (skill `adr`, §3–4) |
 
 Podział jest celowy. **Błędy to naruszenia struktury** — zawsze możliwe do
 naprawienia natychmiast i zawsze warte zablokowania commitu. **Ostrzeżenia to

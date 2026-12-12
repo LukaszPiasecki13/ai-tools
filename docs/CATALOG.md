@@ -24,7 +24,6 @@ Typed deliberately. Hidden from automatic model invocation, so they never fire o
 
 | Command | Arguments | Context | Purpose |
 |---|---|---|---|
-| `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
 | `/ai-tools:commit` | `[optional scope or note]` | — | Stage the right files and write a Conventional Commits message from the actual diff. |
 | `/ai-tools:fastapi-endpoint` | `[METHOD /path - what it does]` | — | Scaffold a FastAPI endpoint end to end |
 | `/ai-tools:onboard-project` | `[path to project, default: current directory]` | — | Set up a repository for this toolkit |
@@ -42,6 +41,7 @@ Loaded on demand when the description matches the task — free until used.
 
 | Skill | Invocation | Purpose |
 |---|---|---|
+| `adr` | model or user | Pisanie i zmiana rekordu decyzji: ADR (techniczna) i BDR (biznesowa) |
 | `angular-patterns` | model-invoked | Angular architecture - standalone components, signals, RxJS subscription management, state management, folder structure, and component testing |
 | `api-design` | model-invoked | REST API design patterns, schema validation, versioning, error handling, and documentation |
 | `database-design` | model-invoked | Database modeling patterns for SQL, NoSQL (Firestore), BigQuery |
@@ -68,7 +68,7 @@ Path-scoped standards. Installed with `scripts/install.py`; they load when a mat
 
 | Rule | Applies to | Purpose |
 |---|---|---|
-| `architecture-decisions` | `docs/**/adr/**/*.md`, `docs/**/bdr/**/*.md`, `**/adr-*.md` | ADR (Architecture Decision Record) template and process |
+| `architecture-decisions` | `docs/**/adr/**/*.md`, `docs/**/bdr/**/*.md`, `**/adr-*.md` | Niezmienniki rekordów decyzji (ADR techniczne, BDR biznesowe) |
 | `cpp-embedded-coding-standards` | `**/*.cpp`, `**/*.h`, `**/*.hpp`, `**/*.ino` | Embedded C++/Arduino/ESP32 conventions - non-blocking loops, heap/String caution, PROGMEM, structured log tagging, pin safety, watchdog-safe loops |
 | `error-handling-patterns` | `**/*.py`, `**/*.{ts,tsx,js,jsx}` | Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, HTTP error contract, logging strategy |
 | `knowledge-base` | `docs/**/*.md`, `CONTEXT.md`, `PRODUCT.md`, `**/CONTEXT.md` | Konwencje bazy wiedzy dla agentów - reguły edycji dokumentów w docs/ |

@@ -46,6 +46,10 @@ LIST_FIELDS = {"applies_to"}
 # (miękki, twardy) limit linii dla dokumentów spoza ADR.
 SIZE_LIMIT: tuple[int, int] = (400, 800)
 ADR_LIMITS = (80, 150)
+# Rekord decyzji (ADR/BDR): wymagane sekcje i miękki limit w bajtach (skill `adr`, §3).
+# Bajty, bo rozwlekły rekord ma zwykle mało, ale bardzo długich linii.
+DECISION_SECTIONS = ["Kontekst", "Decyzja", "Rozpatrywane alternatywy", "Konsekwencje"]
+DECISION_SOFT_BYTES = 6000
 
 # Ile miesięcy od `last_reviewed` dokument liczy się jako świeży (status: current).
 DEFAULT_REVIEW_MONTHS = 6
@@ -416,9 +420,34 @@ def check_links(root: Path, doc: Document, by_path: dict[str, Document]) -> list
     return out
 
 
+def is_decision(doc: Document) -> bool:
+    """ADR albo BDR: po katalogu, nazwie pliku albo `type: decision`."""
+    rel = "/" + doc.rel
+    name = Path(doc.rel).name.lower()
+    return (
+        "/adr/" in rel or "/bdr/" in rel or name.startswith(("adr-", "bdr-"))
+        or str(doc.meta.get("type", "")) == "decision"
+    )
+
+
+def check_decision(doc: Document) -> list[Diagnostic]:
+    """W108: rekord decyzji bez wymaganej sekcji albo z sekcją `## Status`. W109: rekord rozwlekły."""
+    if not is_decision(doc):
+        return []
+    out: list[Diagnostic] = []
+    missing = [s for s in DECISION_SECTIONS if slugify(s) not in doc.headings]
+    if missing:
+        out.append(Diagnostic("W108", doc.rel, f"rekord decyzji bez sekcji: {', '.join(missing)}"))
+    if slugify("Status") in doc.headings:
+        out.append(Diagnostic("W108", doc.rel, "sekcja `## Status` w treści - status żyje w front-matterze"))
+    size = len(doc.body.encode("utf-8"))
+    if size > DECISION_SOFT_BYTES:
+        out.append(Diagnostic("W109", doc.rel, f"rekord decyzji ma {size} B treści, miękki limit {DECISION_SOFT_BYTES} B"))
+    return out
+
+
 def check_size(doc: Document) -> list[Diagnostic]:
-    is_adr = "/adr/" in doc.rel or Path(doc.rel).name.startswith(("adr-", "ADR-"))
-    soft, hard = ADR_LIMITS if is_adr else SIZE_LIMIT
+    soft, hard = ADR_LIMITS if is_decision(doc) else SIZE_LIMIT
     if doc.line_count > hard:
         return [Diagnostic("E008", doc.rel, f"{doc.line_count} linii, twardy limit {hard} - dokument do rozbicia")]
     if doc.line_count > soft:
@@ -592,6 +621,7 @@ def run(
         diags += check_links(root, doc, by_path)
         diags += check_size(doc)
         diags += check_structure(doc)
+        diags += check_decision(doc)
         diags += check_history(doc)
         diags += check_freshness(root, doc, today)
     diags += check_ids(docs)

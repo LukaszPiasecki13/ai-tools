@@ -33,7 +33,7 @@ Zasady niezależne od schematu:
 2. **Twierdzenie normatywne ma źródło** (kod, ADR, dowód L4). Bez źródła → w treści
    `> **[HIPOTEZA]** … Podstawa: …`.
 3. **Decyzja idzie do ADR**, nie do planu. Warunki łącznie: nieodwracalna,
-   nieoczywista, był realny wybór. Format ADR ustala reguła `architecture-decisions`.
+   nieoczywista, był realny wybór. Zapis ADR/BDR: skill `adr`.
 4. **Nowe pojęcie domenowe → `CONTEXT.md` natychmiast**, z listą `_Unikać_`.
 5. **L1/L2: nieaktualną treść usuwasz, nie archiwizujesz.** Treść zastąpiona, wycofana lub
    przestarzała znika z dokumentu (historię trzyma git). W dokumencie nie zostaje

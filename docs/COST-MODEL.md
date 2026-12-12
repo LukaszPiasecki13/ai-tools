@@ -24,22 +24,22 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 
 <!-- BEGIN GENERATED: context-cost (python scripts/sync_copilot.py) -->
 
-**Always on — about 1 633 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 18 model-invoked skills and 4 agents, which is how the model decides to use them. The 10 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
+**Always on — about 1 769 tokens per session.** The only part of the plugin present before anything is used: the listing line of each of the 19 model-invoked skills and 4 agents, which is how the model decides to use them. The 9 commands cost nothing until typed: `disable-model-invocation` keeps them out of the listing.
 
 **Rules** — paid once per session, per file type touched:
 
 | Rule | ~tokens |
 |---|---:|
-| `architecture-decisions` | 605 |
+| `architecture-decisions` | 320 |
 | `security-checklist` | 684 |
-| `knowledge-base` | 780 |
+| `knowledge-base` | 774 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 402 |
 | `cpp-embedded-coding-standards` | 2 024 |
 | `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 244 tokens).
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 4 953 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -55,18 +55,18 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `react-patterns` | skill | 78 | 1 979 |
 | `angular-patterns` | skill | 75 | 1 718 |
 | `esp32-serial-monitor` | skill | 106 | 1 509 |
+| `adr` | skill | 136 | 1 462 |
 | `/ai-tools:security-scan` | command | 0 | 1 093 |
 | `sdlc-run` | skill | 125 | 1 028 |
 | `/ai-tools:fastapi-endpoint` | command | 0 | 963 |
 | `/ai-tools:onboard-project` | command | 0 | 922 |
 | `/ai-tools:commit` | command | 0 | 848 |
 | `api-design` | skill | 52 | 789 |
-| `domain-modeling` | skill | 41 | 774 |
 | `/ai-tools:token-audit` | command | 0 | 773 |
+| `domain-modeling` | skill | 41 | 732 |
 | `git-workflows` | skill | 56 | 668 |
 | `/ai-tools:pr-description` | command | 0 | 642 |
 | `/ai-tools:react-feature` | command | 0 | 618 |
-| `/ai-tools:adr` | command | 0 | 574 |
 | `database-design` | skill | 58 | 544 |
 | `/ai-tools:setup-ai-tools` | command | 0 | 506 |
 | `grilling` | skill | 40 | 416 |
@@ -83,7 +83,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 17 scripts (about 60 607 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 17 scripts (about 60 952 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 

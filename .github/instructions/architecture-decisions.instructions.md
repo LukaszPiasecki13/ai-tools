@@ -1,6 +1,6 @@
 ---
 name: architecture-decisions
-description: ADR (Architecture Decision Record) template and process. Auto-loaded when working in any docs/**/adr/ or docs/**/bdr/ directory (e.g. docs/adr/, docs/business/bdr/, docs/technical/adr/) or on files named adr-*.
+description: Niezmienniki rekordów decyzji (ADR techniczne, BDR biznesowe). Ładowane przy pracy w docs/**/adr/ i docs/**/bdr/. Szkielet, limity zwięzłości i procedura żyją w skillu adr.
 applyTo: docs/**/adr/**/*.md,docs/**/bdr/**/*.md,**/adr-*.md
 ---
 
@@ -8,70 +8,22 @@ applyTo: docs/**/adr/**/*.md,docs/**/bdr/**/*.md,**/adr-*.md
      Source: rules/architecture-decisions.md
      Regenerate: python scripts/sync_copilot.py -->
 
-# Architecture Decision Records (ADR)
+# Rekordy decyzji (ADR / BDR)
 
-Use ADRs for decisions that affect multiple files, teams, or are hard to reverse.
+**Przed napisaniem, zmianą albo skróceniem ADR lub BDR wywołaj skill `adr`.** Tam są kryteria
+„czy to rekord”, szkielet sekcji z limitami, to, co nie wchodzi do rekordu, i procedura.
 
-## When to Write an ADR
+Niezmienniki, które obowiązują zawsze:
 
-- Choosing a framework, library, or tool
-- Changing authentication or authorization approach
-- Altering database schema strategy
-- Selecting state management pattern
-- Defining API versioning approach
-- Any decision you would want to explain to a new team member
-
-## File Naming and Location
-
-- Technical decisions: `docs/technical/adr/NNNN-slug.md` (ADR-NNNN)
-- Business decisions: `docs/business/bdr/NNNN-slug.md` (BDR-NNNN, Business Decision Record)
-- The slug is in the repo's documentation language (e.g., `0027-warstwa-domeny.md`)
-- Number sequentially per directory (each directory starts at 0001), never reuse numbers, pad to 4 digits
-- In text, always refer to a decision with its prefix: `ADR-0027`, `BDR-0004`
-- If the repo already has an ADR directory with a different layout, follow the existing one. This
-  includes business decisions: when `docs/business/adr/` exists and `docs/business/bdr/` does not,
-  business decisions go to `docs/business/adr/` with the prefix that directory already uses
-
-## Front-matter
-
-```yaml
----
-id: adr-0027-domain-layer   # bdr-NNNN-... for BDR; slug in English
-status: Proposed            # Proposed | Accepted
-last_reviewed: YYYY-MM-DD
-type: decision
-scope: backend/domain
----
-```
-
-- The agent always writes `Proposed`. Only a human sets `Accepted` after review.
-- There is no `Deprecated` or `Superseded` status. To replace a decision, add the note
-  "Zastąpiony przez ADR-NNNN" in the old ADR's `## Notatki` (its `status` stays `Accepted`)
-  and "Zastępuje ADR-NNNN" in the new one. Never edit an ADR to reverse its own decision.
-- There is no `## Status` section in the body: the status lives in the front-matter only
-  (see the `knowledge-base` rule).
-
-## Template
-
-```markdown
-# {Tytuł decyzji w formie zdania oznajmującego}
-
-{1-3 zdania: co postanowiono i dlaczego, z linkami do powiązanych dokumentów}
-
-## Kontekst
-Jaki problem? Jakie fakty i ograniczenia?
-
-## Decyzja
-Co wybrano i dlaczego (konkretne kompromisy).
-
-## Rozpatrywane alternatywy
-Czemu zostały odrzucone?
-
-## Konsekwencje
-Ułatwia, utrudnia, zamyka?
-
-## Notatki
-Opcjonalnie: co nierozstrzygnięte, "Powiązane:" z linkami, "Zastępuje/Zastąpiony przez".
-```
-
-Required: `Kontekst`, `Decyzja`, `Rozpatrywane alternatywy`, `Konsekwencje`. `Notatki` is optional.
+1. **Miejsce i numer.** Techniczne: `docs/technical/adr/NNNN-slug.md` (`ADR-NNNN`), biznesowe:
+   `docs/business/bdr/NNNN-slug.md` (`BDR-NNNN`). Istniejący układ repo wygrywa. Numeracja osobna
+   per katalog, 4 cyfry, nigdy ponownie. W tekście zawsze z prefiksem.
+2. **Status w front-matterze** (`status: Proposed | Accepted`, `type: decision`). Agent pisze `Proposed`;
+   `Accepted` ustawia człowiek. Brak sekcji `## Status`, brak statusów `Deprecated`/`Superseded`.
+3. **Sekcje wymagane:** `## Kontekst`, `## Decyzja`, `## Rozpatrywane alternatywy`, `## Konsekwencje`;
+   `## Notatki` opcjonalna.
+4. **Zwięźle.** Rekord zapisuje wybór, alternatywy i cenę; szczegóły wykonawcze (stałe, nazwy funkcji,
+   sekwencje, tabele pól) żyją w dokumencie modułu i są linkowane. Cel ≤ 60 linii i ≤ 4 KB.
+5. **Nie odwracasz decyzji edycją.** Nowy rekord z `Zastępuje ADR-NNNN`, w starym `Zastąpiony przez
+   ADR-NNNN` w `## Notatki`. Sprostowanie faktu bez zmiany decyzji: popraw i dopisz
+   `Sprostowano YYYY-MM-DD: …` w `## Notatki`.
