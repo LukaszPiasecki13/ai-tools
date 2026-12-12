@@ -62,8 +62,8 @@ repository": load it as a plugin rather than opening both repositories side by s
 | | Count | |
 |---|---|---|
 | **Agents** | 4 | `explorer`, `code-reviewer`, `test-writer`, `esp32-firmware-engineer` |
-| **Commands** | 10 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `fastapi-endpoint`, `react-feature`, `toolkit-validate`, `token-audit` |
-| **Skills** | 18 | API and database design, React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
+| **Commands** | 9 | `/ai-tools:commit`, `pr-description`, `adr`, `security-scan`, `onboard-project`, `setup-ai-tools`, `react-feature`, `toolkit-validate`, `token-audit` |
+| **Skills** | 19 | API and database design, FastAPI (also `/ai-tools:fastapi-patterns <METHOD /path>` to scaffold an endpoint), React and Angular patterns, git workflows, debugging, domain modelling, knowledge base, grilling (`grill-me`, `grill-with-docs`), UI verification, the `sdlc-run` pipeline (`sdlc-context`, `sdlc-plan`, `sdlc-implement`), Jira extraction, ESP32 serial monitoring |
 | **Rules** | 8 | Python, TypeScript, PowerShell, embedded C++, security, error handling, ADRs, knowledge base |
 | **Hooks** | 4 | destructive-command guard, credential-read guard, test-output condenser, format-on-edit |
 
@@ -100,7 +100,7 @@ These are the part that does not depend on the model cooperating:
   credential stores — `.gitignore` stops a commit, nothing else stops a read. It covers
   `Read`, `Edit`, `Write`, `NotebookEdit`, and `Grep`/`Glob` when their path or glob names
   such a file; wildcards that still spell the name out are caught (`**/.env*`, `*.pem`).
-- **`quiet_run_hook`** (Bash) is not a guard but a condenser: it appends a filter to recognised
+- **`quiet_run_hook`** (Bash only) is not a guard but a condenser: it appends a filter to recognised
   test, lint, typecheck and build commands so only the failures and the summary reach the model.
   It changes nothing about what runs, never decides permissions, and leaves piped, redirected,
   background and watch-mode commands alone.
@@ -114,12 +114,17 @@ These are the part that does not depend on the model cooperating:
 Every pattern has a deny case and an allow case in [tests/test_hooks.py](tests/test_hooks.py);
 a guard with false positives gets switched off, and then it protects nothing.
 
+Each tool event starts one Python process: `guard_bash` and `quiet_run_hook` run together in
+`pre_bash.py` (the guard decides first), and `run_hook.py` checks the Python version itself.
+
 The hooks need Python 3.7+ on `PATH` as `python3`, `python` or `py`; on Windows they run in
 Git Bash. Without a working interpreter they let every action through and show a warning that
 the guards are inactive. Known limits, all best-effort: a `Grep` over a whole directory can still return the
 contents of a `.env` inside it; a glob that hides the name (`.e*`) is not resolved; a shell
 command that names the secret file more than 300 characters after the read command, on a
-continuation line (`cat \` then a newline), or builds the name in a variable, is not caught.
+continuation line (`cat \` then a newline), or builds the name in a variable, is not caught. An
+interpreter that reads the payload and then dies leaves the next one an empty payload, so that one
+call is not checked.
 
 ## Layout
 

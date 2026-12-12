@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" -c \"import sys; sys.exit(sys.version_info < (3, 7))\" </dev/null >/dev/null 2>&1 || continue; \"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/guard_bash.py\"; rc=$?; [ \"$rc\" -eq 2 ] && rc=1; exit \"$rc\"; done; echo '{\"systemMessage\": \"ai-tools command guard inactive: no working Python 3.7+ found (tried python3, python, py)\"}'",
+            "command": "for p in python3 python py; do command -v \"$p\" >/dev/null 2>&1 || continue; out=$(\"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/run_hook.py\" pre_bash); rc=$?; [ \"$rc\" -eq 98 ] && exit 1; [ \"$rc\" -eq 0 ] && { printf '%s' \"$out\"; exit 0; }; done; echo '{\"systemMessage\": \"ai-tools command guard and test-output condenser inactive: no working Python 3.7+ found (tried python3, python, py) or hooks/scripts/run_hook.py is missing\"}'",
             "timeout": 10,
             "statusMessage": "Checking command safety..."
           }
@@ -17,20 +17,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" -c \"import sys; sys.exit(sys.version_info < (3, 7))\" </dev/null >/dev/null 2>&1 || continue; \"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/guard_secrets.py\"; rc=$?; [ \"$rc\" -eq 2 ] && rc=1; exit \"$rc\"; done; echo '{\"systemMessage\": \"ai-tools credential-file guard inactive: no working Python 3.7+ found (tried python3, python, py)\"}'",
+            "command": "for p in python3 python py; do command -v \"$p\" >/dev/null 2>&1 || continue; out=$(\"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/run_hook.py\" guard_secrets); rc=$?; [ \"$rc\" -eq 98 ] && exit 1; [ \"$rc\" -eq 0 ] && { printf '%s' \"$out\"; exit 0; }; done; echo '{\"systemMessage\": \"ai-tools credential-file guard inactive: no working Python 3.7+ found (tried python3, python, py) or hooks/scripts/run_hook.py is missing\"}'",
             "timeout": 10,
             "statusMessage": "Checking for credential files..."
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "for p in python3 python py; do \"$p\" -c \"import sys; sys.exit(sys.version_info < (3, 7))\" </dev/null >/dev/null 2>&1 || continue; \"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/quiet_run_hook.py\"; rc=$?; [ \"$rc\" -eq 2 ] && rc=1; exit \"$rc\"; done; echo '{\"systemMessage\": \"ai-tools test-output condenser inactive: no working Python 3.7+ found (tried python3, python, py)\"}'",
-            "timeout": 10,
-            "statusMessage": "Checking whether to condense test output..."
           }
         ]
       }
@@ -41,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" -c \"import sys; sys.exit(sys.version_info < (3, 7))\" </dev/null >/dev/null 2>&1 || continue; \"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/format_after_edit.py\"; rc=$?; [ \"$rc\" -eq 2 ] && rc=1; exit \"$rc\"; done; echo '{\"systemMessage\": \"ai-tools auto-format inactive: no working Python 3.7+ found (tried python3, python, py)\"}'",
+            "command": "for p in python3 python py; do command -v \"$p\" >/dev/null 2>&1 || continue; out=$(\"$p\" \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/run_hook.py\" format_after_edit); rc=$?; [ \"$rc\" -eq 98 ] && exit 1; [ \"$rc\" -eq 0 ] && { printf '%s' \"$out\"; exit 0; }; done; echo '{\"systemMessage\": \"ai-tools auto-format inactive: no working Python 3.7+ found (tried python3, python, py) or hooks/scripts/run_hook.py is missing\"}'",
             "timeout": 30,
             "statusMessage": "Formatting..."
           }

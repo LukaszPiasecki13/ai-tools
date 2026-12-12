@@ -26,7 +26,6 @@ Typed deliberately. Hidden from automatic model invocation, so they never fire o
 |---|---|---|---|
 | `/ai-tools:adr` | `[decision title]` | — | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
 | `/ai-tools:commit` | `[optional scope or note]` | — | Stage the right files and write a Conventional Commits message from the actual diff. |
-| `/ai-tools:fastapi-endpoint` | `[METHOD /path - what it does]` | — | Scaffold a FastAPI endpoint end to end |
 | `/ai-tools:onboard-project` | `[path to project, default: current directory]` | — | Set up a repository for this toolkit |
 | `/ai-tools:pr-description` | `[base branch, default: main]` | — | Write a pull request title and body from the branch's actual diff against its base. |
 | `/ai-tools:react-feature` | `[feature name - what it does]` | — | Scaffold a React feature slice |
@@ -48,6 +47,7 @@ Loaded on demand when the description matches the task — free until used.
 | `diagnosing-bugs` | model or user | Diagnosis loop for hard bugs and performance regressions |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model |
 | `esp32-serial-monitor` | model or user | Connect to an ESP32 device over USB serial, send commands, and capture/parse its tagged log output for interactive debugging and manual protocol testing |
+| `fastapi-patterns` | model or user | FastAPI conventions and the workflow for adding an endpoint end to end - routers, Pydantic request/response schemas, Depends() query models, pydantic-settings,… |
 | `git-workflows` | model-invoked | Git branching strategies, PR conventions, merge workflows, commit message standards, and conflict resolution patterns |
 | `grill-me` | model or user | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | model or user | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
@@ -70,10 +70,10 @@ Path-scoped standards. Installed with `scripts/install.py`; they load when a mat
 |---|---|---|
 | `architecture-decisions` | `docs/**/adr/**/*.md`, `docs/**/bdr/**/*.md`, `**/adr-*.md` | ADR (Architecture Decision Record) template and process |
 | `cpp-embedded-coding-standards` | `**/*.cpp`, `**/*.h`, `**/*.hpp`, `**/*.ino` | Embedded C++/Arduino/ESP32 conventions - non-blocking loops, heap/String caution, PROGMEM, structured log tagging, pin safety, watchdog-safe loops |
-| `error-handling-patterns` | `**/*.py`, `**/*.{ts,tsx,js,jsx}` | Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, HTTP error contract, logging strategy |
+| `error-handling-patterns` | `**/*.py`, `**/*.{ts,tsx,js,jsx}` | Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, a default {detail, code} HTTP error contract with an additive RFC 945… |
 | `knowledge-base` | `docs/**/*.md`, `CONTEXT.md`, `PRODUCT.md`, `**/CONTEXT.md` | Konwencje bazy wiedzy dla agentów - reguły edycji dokumentów w docs/ |
 | `powershell-coding-standards` | `**/*.ps1`, `**/*.psm1` | PowerShell 7+ coding standards - script structure, naming, error handling, Pester tests |
-| `python-coding-standards` | `**/*.py` | Python 3.12+ coding standards - Ruff, mypy strict, FastAPI patterns, pytest |
+| `python-coding-standards` | `**/*.py` | Python 3.12+ coding standards - Ruff, mypy strict, pytest, FastAPI invariants (detail in the fastapi-patterns skill) |
 | `security-checklist` | `**/*.py`, `**/*.{ts,tsx,js,jsx}`, `**/*.{ps1,psm1}` | OWASP Top 10 security checklist - JWT auth, input validation, SQL injection, XSS, CSRF, rate limiting, secrets management |
 | `typescript-coding-standards` | `**/*.{ts,tsx,mts,cts}`, `**/*.{js,jsx,mjs,cjs}`, `**/*.{html,scss,css}` | Framework-agnostic TypeScript/JavaScript standards - strict mode, formatting, complexity limits, naming |
 
@@ -84,7 +84,6 @@ Deterministic enforcement — these run regardless of what the model decides.
 
 | Event | Matcher | Script | Action |
 |---|---|---|---|
-| `PreToolUse` | `Bash\|PowerShell` | `guard_bash.py` | Checking command safety |
+| `PreToolUse` | `Bash\|PowerShell` | `pre_bash.py` | Checking command safety |
 | `PreToolUse` | `Read\|Edit\|Write\|NotebookEdit\|Grep\|Glob` | `guard_secrets.py` | Checking for credential files |
-| `PreToolUse` | `Bash` | `quiet_run_hook.py` | Checking whether to condense test output |
 | `PostToolUse` | `Edit\|Write` | `format_after_edit.py` | Formatting |

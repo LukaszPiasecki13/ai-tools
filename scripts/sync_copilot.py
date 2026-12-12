@@ -137,7 +137,11 @@ def catalog_table(headers: list[str], rows: list[list[str]]) -> str:
 
 
 def hook_script_name(command: str) -> str:
-    """The script a hook command runs; the command wraps it in an interpreter probe."""
+    """The script a hook command runs. Commands start `hooks/scripts/run_hook.py <name>`, which
+    runs `<name>.py` under the first working interpreter; a direct script reference also works."""
+    match = re.search(r"hooks/scripts/run_hook\.py\"\s+(\w+)", command)
+    if match:
+        return f"{match.group(1)}.py"
     match = re.search(r"hooks/scripts/([\w.]+)", command)
     return match.group(1) if match else command
 

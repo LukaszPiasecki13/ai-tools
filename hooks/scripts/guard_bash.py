@@ -201,44 +201,61 @@ def reads_secret(command: str) -> bool:
     return False
 
 
-def main() -> None:
-    try:
-        payload = json.load(sys.stdin)
-        command = payload.get("tool_input", {}).get("command", "")
-    except Exception:
-        sys.exit(0)  # fail open
-
-    if not isinstance(command, str) or not command.strip():
-        sys.exit(0)
-
+def check(command: str) -> tuple[str, str] | None:
+    """The (reason, alternative) of the first rule this command breaks, or None when it is allowed."""
     for pattern, reason, alternative in RULES:
         if pattern.search(command):
-            deny(reason, alternative)
+            return reason, alternative
 
     if RM_RECURSIVE_FORCE.search(command) and DANGEROUS_RM_TARGETS.search(command):
-        deny(
+        return (
             "recursive delete of a root, home or wildcard path",
             "delete the specific directory by its full relative path",
         )
 
     if any(is_broad_powershell_delete(segment) for segment in segments(command)):
-        deny(
+        return (
             "recursive delete of a root, home or wildcard path",
             "delete the specific directory by its full relative path",
         )
 
     if reads_secret(command):
-        deny(
+        return (
             "this reads a file that holds credentials",
             "read the variable names from the .env.example file, and keep the values in the environment",
         )
 
     if BARE_PIP_INSTALL.search(command) and not VENV_PIP_MARKERS.search(command):
-        deny(
+        return (
             "pip install outside the project virtual environment pollutes the system interpreter",
             "activate the project venv first, or call it explicitly "
             "(.venv/bin/python -m pip install ... / .venv\\Scripts\\python -m pip install ...)",
         )
+
+    return None
+
+
+def command_of(payload: object) -> str | None:
+    """The command string of a Bash/PowerShell payload, or None when there is nothing to check."""
+    if not isinstance(payload, dict):
+        return None
+    tool_input = payload.get("tool_input")
+    command = tool_input.get("command") if isinstance(tool_input, dict) else None
+    return command if isinstance(command, str) and command.strip() else None
+
+
+def main() -> None:
+    try:
+        command = command_of(json.load(sys.stdin))
+    except Exception:
+        sys.exit(0)  # fail open
+
+    if command is None:
+        sys.exit(0)
+
+    blocked = check(command)
+    if blocked:
+        deny(*blocked)
 
     sys.exit(0)
 

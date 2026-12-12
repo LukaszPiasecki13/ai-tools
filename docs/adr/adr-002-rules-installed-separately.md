@@ -48,8 +48,8 @@ in a firmware project.
 
 ### Positive
 - Rules keep the stronger guarantee: present whenever a matching file is touched.
-- Selective installation keeps irrelevant standards out of context — all seven rules total
-  roughly 7 400 tokens, while a Python backend session needs about 3 200 of them.
+- Selective installation keeps irrelevant standards out of context: a Python session loads less
+  than half of what all eight rules would cost (figures in [COST-MODEL.md](../COST-MODEL.md)).
 - Re-running the installer is idempotent and cleans up its own stale files.
 
 ### Negative

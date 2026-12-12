@@ -37,14 +37,18 @@ Options considered:
 Express the constraints that must not be negotiable as `PreToolUse` hooks that ship with the
 plugin, and keep the prose as a description of what the hook does.
 
-- `guard_bash` — denies force pushes, `reset --hard`, `clean -f`, wholesale `checkout .` /
+- `guard_bash` (PreToolUse, Bash and PowerShell) — denies force pushes, `reset --hard`, `clean -f`, wholesale `checkout .` /
   `restore .`, `branch -D`, `--no-verify`, recursive deletes of root/home/wildcard paths,
   `chmod 777`, piping a downloaded script into a shell, `DROP TABLE`, reading `.env` through
   `cat`, and `pip install` outside a virtual environment.
-- `guard_secrets` — denies reads of `.env`, private keys, service-account files and credential
+- `guard_secrets` (PreToolUse, file tools) — denies reads of `.env`, private keys, service-account files and credential
   stores, while allowing `.env.example` and friends.
-- `format_after_edit` — runs the project's own formatter, and only when that project already
-  has it configured.
+- `format_after_edit` (PostToolUse) — runs the project's own formatter, and only when that project
+  already has it configured.
+
+Each tool event has one handler and starts one Python process (`run_hook.py <name>`). `guard_bash`
+and the test-output condenser ([ADR-006](adr-006-deterministic-tools-before-model.md)) run together
+in `pre_bash.py`: the guard decides first, and a denied command is never rewritten.
 
 Three design constraints, each learned from how guards fail in practice:
 
@@ -52,9 +56,8 @@ Three design constraints, each learned from how guards fail in practice:
    guard that can halt all work will be removed, and then it guards nothing.
 2. **Deny only the irreversible.** `rm -rf node_modules` stays allowed; `rm -rf ~` does not.
    Every extra pattern buys a false positive somewhere.
-3. **Test both directions.** `tests/test_hooks.py` carries 19 commands that must be denied and
-   19 that must be allowed, plus the secret-path equivalents. The allow list is the half that
-   keeps the guard usable.
+3. **Test both directions.** `tests/test_hooks.py` carries a deny case and an allow case for every
+   pattern, including the secret paths. The allow cases are the half that keeps the guard usable.
 
 `templates/project/settings.json` restores the `permissions.deny` layer for projects, and
 `/ai-tools:onboard-project` installs it.
@@ -70,8 +73,8 @@ Three design constraints, each learned from how guards fail in practice:
 ### Negative
 - A false positive blocks a legitimate command. Mitigated by the allow-case tests and by
   denying only irreversible operations — and the denial message always states the alternative.
-- The hooks need Python on `PATH`. The command resolves `python3` or `python` at runtime, and
-  a missing interpreter fails open.
+- The hooks need Python 3.7+ on `PATH`. The command tries `python3`, `python` and `py` in turn; a
+  missing or too old interpreter fails open and shows a message that the guards are inactive.
 - Every new pattern is now a code change with tests, not a line of prose. That is the intended
   trade: slower to add, actually effective.
 
