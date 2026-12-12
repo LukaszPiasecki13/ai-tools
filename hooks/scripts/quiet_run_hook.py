@@ -35,9 +35,10 @@ import os
 import re
 import shlex
 import sys
-from pathlib import Path
 
-FILTER = Path(__file__).resolve().parent / "quiet_run.py"
+# os.path rather than pathlib: this module is imported on every Bash call (see pre_bash.py) and
+# pathlib is the slowest import it would need. Forward slashes, because the command runs in bash.
+FILTER = os.path.join(os.path.dirname(os.path.realpath(__file__)), "quiet_run.py").replace("\\", "/")
 
 # Shell features that mean the model already shaped the output, or that a pipe would change
 # the command's meaning. `&&` is the one operator allowed (after `cd` segments only).
@@ -112,46 +113,51 @@ def wrapped(command: str) -> str | None:
     if not RECOGNISED.match(" ".join(tokens)):
         return None
 
-    if not sys.executable or not FILTER.is_file():
+    if not sys.executable or not os.path.isfile(FILTER):
         return None
 
     label = " ".join(tokens)
     if len(label) > 80:
         label = label[:77] + "..."
-    python = shlex.quote(Path(sys.executable).as_posix())
-    script = shlex.quote(FILTER.as_posix())
+    python = shlex.quote(sys.executable.replace("\\", "/"))
+    script = shlex.quote(FILTER)
     # pipefail: the pipeline then exits with the runner's status instead of the filter's.
     return f"set -o pipefail; {command.rstrip()} 2>&1 | {python} {script} --label {shlex.quote(label)}"
+
+
+def hook_output(tool_input: object) -> dict | None:
+    """The PreToolUse answer that routes this Bash call through the filter, or None to leave it alone."""
+    if not isinstance(tool_input, dict) or tool_input.get("run_in_background"):
+        return None
+    command = tool_input.get("command", "")
+    if not isinstance(command, str):
+        return None
+    try:
+        replacement = wrapped(command)
+    except Exception:
+        return None  # fail open
+    if replacement is None:
+        return None
+
+    updated = dict(tool_input)
+    updated["command"] = replacement
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "updatedInput": updated,
+        }
+    }
 
 
 def main() -> None:
     try:
         payload = json.load(sys.stdin)
-        tool_input = payload.get("tool_input", {})
-        command = tool_input.get("command", "")
+        output = hook_output(payload.get("tool_input", {}))
     except Exception:
         sys.exit(0)  # fail open
 
-    if not isinstance(tool_input, dict) or not isinstance(command, str):
-        sys.exit(0)
-    if tool_input.get("run_in_background"):
-        sys.exit(0)
-
-    try:
-        replacement = wrapped(command)
-    except Exception:
-        sys.exit(0)  # fail open
-    if replacement is None:
-        sys.exit(0)
-
-    updated = dict(tool_input)
-    updated["command"] = replacement
-    print(json.dumps({
-        "hookSpecificOutput": {
-            "hookEventName": "PreToolUse",
-            "updatedInput": updated,
-        }
-    }))
+    if output is not None:
+        print(json.dumps(output))
     sys.exit(0)
 
 
