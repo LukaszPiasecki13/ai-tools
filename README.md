@@ -125,7 +125,10 @@ Git Bash. Without a working interpreter they let every action through and show a
 the guards are inactive. Known limits, all best-effort: a `Grep` over a whole directory can still return the
 contents of a `.env` inside it; a glob that hides the name (`.e*`) is not resolved; a shell
 command that names the secret file more than 300 characters after the read command, on a
-continuation line (`cat \` then a newline), or builds the name in a variable, is not caught.
+continuation line (`cat \` then a newline), or builds the name in a variable, is not caught. An
+interpreter that reads the hook payload and then dies (killed by a signal) leaves the next one an
+empty payload, so that single call goes through unchecked; interpreters that are missing, too old
+or a Store alias fail before reading it.
 
 ## Layout
 
