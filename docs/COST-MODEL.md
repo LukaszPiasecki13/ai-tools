@@ -32,14 +32,14 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 |---|---:|
 | `architecture-decisions` | 605 |
 | `security-checklist` | 684 |
-| `knowledge-base` | 786 |
+| `knowledge-base` | 780 |
 | `powershell-coding-standards` | 865 |
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 402 |
 | `cpp-embedded-coding-standards` | 2 024 |
 | `python-coding-standards` | 2 882 |
 
-A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 250 tokens).
+A Python session touching `.py` files pays about 4 968 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 244 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -83,7 +83,7 @@ A Python session touching `.py` files pays about 4 968 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 17 scripts (about 60 004 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 17 scripts (about 60 607 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 

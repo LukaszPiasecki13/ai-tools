@@ -69,8 +69,8 @@ tylko wtedy, gdy faktycznie ich potrzebujesz, i wtedy zgłoś zmianę do tego pl
 - `type: hypothesis` — dla treści świadomie niesprawdzonej (dziś: opisz to w
   treści dokumentu, np. blockquote `> **[HIPOTEZA]** ...`).
 - `status: superseded` / `status: archived` — dziś bez osobnego stanu maszynowego:
-  zamknięty L3 dostaje dopisek w treści i trafia do `plans/archive/`, L4 dopisuje,
-  czym został zastąpiony; L1/L2 usuwa nieaktualną treść (§4), ADR zastępuje nowy ADR.
+  L4 dopisuje, czym został zastąpiony; L1/L2 usuwa nieaktualną treść (§4),
+  ADR zastępuje nowy ADR.
 - `sources` — dziś źródła faktów żyją w treści dokumentu, nie w metadanych.
 
 ---
@@ -99,10 +99,9 @@ Dwa stany, celowo bez pośrednich:
 | `draft` | W opracowaniu, niezatwierdzone | Czyta wyłącznie na jawne wskazanie. Nigdy nie cytuje jako podstawy. Pomijany w sprawdzaniu przeterminowania. |
 | `current` | Obowiązuje | Normalny tryb. |
 
-**Treść nieaktualna w L1/L2 jest usuwana** (historię trzyma git); zamknięty
-dokument L3 przenosi się do `plans/archive/`, a ADR zastępuje nowym ADR-em
-([ARCHITECTURE.md](./ARCHITECTURE.md) §6, reguła 4). To konwencja treści i
-lokalizacji pliku, nie osobny stan `status`. Zobacz listę rozważanych, nienarzuconych rozszerzeń w §2, jeśli
+**Treść nieaktualna w L1/L2 jest usuwana** (historię trzyma git), a ADR zastępuje
+się nowym ADR-em ([ARCHITECTURE.md](./ARCHITECTURE.md) §6, reguła 4). To
+konwencja treści, nie osobny stan `status`. Zobacz listę rozważanych, nienarzuconych rozszerzeń w §2, jeśli
 projekt faktycznie potrzebuje maszynowego rozróżnienia zastąpione/archiwalne.
 
 ### Przeterminowanie
@@ -180,6 +179,8 @@ schemat nie wymaga przepisania pól, które już ma.
 | `W103` | Sierota — dokument nieosiągalny z mapy wiedzy |
 | `W104` | Przekroczony miękki limit rozmiaru |
 | `W105` | `applies_to` nie dopasowuje żadnego istniejącego pliku |
+| `W106` | Wpis w `knowledge_base/` (poza `README.md`) bez wymaganych sekcji `Objaw`, `Rozwiązanie`, `Źródła` albo z sekcjami w złej kolejności ([STYLE.md](./STYLE.md) §2) |
+| `W107` | Zwroty o historii zamiast stanu obecnego (`pierwotnie`, `po poprawce`, `ważna korekta`…); pomijane w ADR/BDR, `plans/`, `research/`, `archive/` |
 
 Podział jest celowy. **Błędy to naruszenia struktury** — zawsze możliwe do
 naprawienia natychmiast i zawsze warte zablokowania commitu. **Ostrzeżenia to

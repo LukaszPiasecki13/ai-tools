@@ -198,7 +198,7 @@ z ADR + luki w kontrakcie L2; wykrywanie modułów kodu bez dokumentu L2; audyt
 | Pisania ADR bez człowieka | ADR zapisuje **wybór**, a wyboru nie da się wyprowadzić z kodu. Agent przygotowuje szkic i alternatywy; decyzję i status `accepted` nadaje człowiek. |
 | Słownika z kodu | Nazwy w kodzie są skutkiem słownika, nie jego źródłem. Odwrócenie kierunku utrwala każdą złą nazwę. |
 | Podbijania `last_reviewed` przy każdym commicie | Data przeglądu, która podnosi się sama, przestaje cokolwiek znaczyć. Podbija ją ten, kto faktycznie sprawdził. |
-| Kasowania „nieaktualnych" dokumentów | Automat nie odróżnia nieaktualnego od niewygodnego. Usunięcie treści L1/L2 i przeniesienie L3 do archiwum robi człowiek albo agent w zadaniu — nigdy skrypt sam z siebie. |
+| Kasowania „nieaktualnych" dokumentów | Automat nie odróżnia nieaktualnego od niewygodnego. Usunięcie nieaktualnej treści L1/L2 robi człowiek albo agent w zadaniu — nigdy skrypt sam z siebie. |
 | Streszczania L4 do L1 | Skrót dowodu gubi zastrzeżenia i niepewność, a zostawia liczbę, która wygląda na pewnik. |
 
 ---

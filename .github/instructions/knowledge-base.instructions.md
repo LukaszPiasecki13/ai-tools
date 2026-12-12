@@ -39,8 +39,8 @@ Zasady niezależne od schematu:
    przestarzała znika z dokumentu (historię trzyma git). W dokumencie nie zostaje
    opis tego, jak było dawniej, ani wzmianka „zastąpiono X”. Wyjątki: ADR — decyzji
    nie edytuje się, by ją odwrócić; zastąpienie oznacza „Zastąpiony przez” w starym
-   ADR-ze i „Zastępuje” w nowym (reguła `architecture-decisions`); zamknięty plan
-   (L3) i dowód (L4) — zasady w skillu `knowledge-base`, `ARCHITECTURE.md` §2.
+   ADR-ze i „Zastępuje” w nowym (reguła `architecture-decisions`); dowód (L4) —
+   zasady w skillu `knowledge-base`, `ARCHITECTURE.md` §2.
    Dokument L1/L2, którego przedmiot przestał istnieć, kasujesz razem z wpisem w mapie.
 6. **Zmiana nagłówka zrywa kotwice** — napraw linkujące dokumenty w tym commicie.
 7. **Nowy dokument → wpis w `docs/00_KNOWLEDGE-MAP.md`** w tym samym commicie.

@@ -25,10 +25,11 @@ Podstawa: [Effective context engineering for AI agents](https://www.anthropic.co
 | S9 | **Stały szkielet wg typu** (§2). Kolejność sekcji stała; sekcja bez treści znika, nie zostaje pusta. | układ wymyślony per dokument | szkielet typu |
 
 Wyjątki od S1: **ADR** (zapis decyzji z chwili jej podjęcia; zmiana tylko nowym ADR-em),
-**L3** (plan opisuje zamiar, nie stan; zamknięty przenosisz wg [ARCHITECTURE.md](./ARCHITECTURE.md) §2)
+**L3** (plan opisuje zamiar, nie stan)
 i **L4** (datowany dowód, append-only). S2–S9 obowiązują wszystkie warstwy.
 
-Wskaźniki tekstu do usunięcia (przegląd, nie automatyczna blokada): *wcześniej, pierwotnie,
+Walidator zgłasza wąski zestaw takich zwrotów jako `W107`, a brak sekcji szkieletu wpisu KB jako `W106`
+(ostrzeżenia, nie blokada). Wskaźniki tekstu do usunięcia w przeglądzie: *wcześniej, pierwotnie,
 dawniej, poprzednia wersja, po poprawce, okazało się, warto pamiętać, należy zauważyć, jak
 wspomniano, w tym dokumencie opisujemy, podsumowując*.
 

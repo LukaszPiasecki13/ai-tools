@@ -50,6 +50,22 @@ ADR_LIMITS = (80, 150)
 # Ile miesięcy od `last_reviewed` dokument liczy się jako świeży (status: current).
 DEFAULT_REVIEW_MONTHS = 6
 
+# Szkielet wpisu bazy problemów (STYLE.md §2, templates/troubleshooting.template.md).
+# Pliki w katalogu `knowledge_base/` (poza README.md): wymagane sekcje i ich kolejność.
+KB_ENTRY_DIR = "knowledge_base"
+KB_REQUIRED_SECTIONS = ["Objaw", "Rozwiązanie", "Źródła"]
+KB_SECTION_ORDER = ["Objaw", "Środowisko", "Przyczyna", "Rozwiązanie", "Weryfikacja", "Zapobieganie", "Źródła"]
+
+# Zwroty opisujące przeszłość dokumentu zamiast jego stanu obecnego (STYLE.md S1).
+# Celowo wąska lista: zwykłe „wcześniej" bywa poprawną polszczyzną. Pomijane: ADR/BDR (zapis
+# decyzji), plany (L3), badania (L4) i archiwum.
+HISTORY_RE = re.compile(
+    r"\b(ważna korekta|pierwotnie|pierwotna wersja|pierwotna rada|po poprawce|okazało się|"
+    r"poprzednia wersja|wcześniejsza wersja|w pierwszej wersji|stara wersja|dotychczas)\b",
+    re.IGNORECASE,
+)
+HISTORY_EXEMPT = ("/adr/", "/bdr/", "/plans/", "/research/", "/archive/")
+
 # Domyślnie skanowane ścieżki, względem root.
 DEFAULT_SCAN = ["docs"]
 DEFAULT_EXTRA_FILES = ["CONTEXT.md", "PRODUCT.md"]
@@ -410,6 +426,32 @@ def check_size(doc: Document) -> list[Diagnostic]:
     return []
 
 
+def check_structure(doc: Document) -> list[Diagnostic]:
+    """W106: wpis bazy problemów nie ma wymaganych sekcji albo ma je w złej kolejności."""
+    parts = ("/" + doc.rel).split("/")
+    if KB_ENTRY_DIR not in parts[:-1] or parts[-1].lower() == "readme.md" or doc.status == "draft":
+        return []
+    positions = {name: doc.headings.index(slugify(name)) for name in KB_SECTION_ORDER if slugify(name) in doc.headings}
+    out: list[Diagnostic] = []
+    missing = [n for n in KB_REQUIRED_SECTIONS if n not in positions]
+    if missing:
+        out.append(Diagnostic("W106", doc.rel, f"brak wymaganych sekcji szkieletu: {', '.join(missing)}"))
+    present = [n for n in KB_SECTION_ORDER if n in positions]
+    if [positions[n] for n in present] != sorted(positions[n] for n in present):
+        out.append(Diagnostic("W106", doc.rel, f"sekcje w złej kolejności; oczekiwana: {' · '.join(present)}"))
+    return out
+
+
+def check_history(doc: Document) -> list[Diagnostic]:
+    """W107: treść opisuje przeszłość dokumentu zamiast stanu obecnego."""
+    if doc.status == "draft" or any(seg in "/" + doc.rel for seg in HISTORY_EXEMPT):
+        return []
+    found = sorted({m.group(1).lower() for m in HISTORY_RE.finditer(strip_noise(doc.body))})
+    if not found:
+        return []
+    return [Diagnostic("W107", doc.rel, "zwroty o historii zamiast stanu obecnego: " + ", ".join(found[:5]))]
+
+
 def check_freshness(root: Path, doc: Document, today: date) -> list[Diagnostic]:
     out: list[Diagnostic] = []
     if doc.status == "draft":
@@ -549,6 +591,8 @@ def run(
         diags += check_metadata(doc)
         diags += check_links(root, doc, by_path)
         diags += check_size(doc)
+        diags += check_structure(doc)
+        diags += check_history(doc)
         diags += check_freshness(root, doc, today)
     diags += check_ids(docs)
 
