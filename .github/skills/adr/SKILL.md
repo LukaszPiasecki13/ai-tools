@@ -1,49 +1,117 @@
 ---
 name: adr
-description: "Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/)."
+description: "Pisanie i zmiana rekordu decyzji: ADR (techniczna) i BDR (biznesowa). Jedno źródło zasad: kiedy decyzja zasługuje na rekord, gdzie leży, numer, front-matter, szkielet sekcji z limitami zwięzłości, co nie wchodzi do rekordu, zastępowanie i sprostowania. Use whenever an agent writes, drafts, edits, shortens, supersedes or reviews an ADR or BDR, when the user says 'zapisz decyzję', 'nowy ADR', 'napisz BDR', 'architecture decision record', 'decyzja biznesowa', or when a design discussion produces a hard-to-reverse choice worth recording."
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.
      Source: skills/adr/SKILL.md
      Regenerate: python scripts/sync_copilot.py -->
 
-# Write an ADR
+# ADR / BDR — rekord decyzji
 
-Decision to record: **$ARGUMENTS** 
+Decyzja do zapisania (gdy podana): $ARGUMENTS
 
-## Process
+Rekord decyzji odpowiada na jedno pytanie: **co wybraliśmy, zamiast czego i jaką cenę za to płacimy.**
+Nie jest specyfikacją ani dziennikiem dyskusji. Agent czyta go w całości przy każdej pracy w danym
+obszarze, więc każde zdanie, które nie wiąże, kosztuje.
 
-1. **Find the directory and the next number.** The `architecture-decisions` rule sets the
-   convention: technical decisions go to `docs/technical/adr/NNNN-slug.md`, business ones to
-   `docs/business/bdr/NNNN-slug.md`, numbered independently per directory and never reusing a
-   number. Glob `docs/**/adr/` and `docs/**/bdr/` first: if the repo already has a different
-   layout (e.g. `docs/adr/`, or business decisions in `docs/business/adr/`), follow it, including
-   its numbering prefix. If none exists, ask where decisions should live before creating one.
+## 1. Czy to w ogóle rekord decyzji
 
-2. **Check for a superseded decision.** Grep existing ADRs for the same subject. If this
-   decision replaces one, the new ADR says "Zastępuje ADR-NNNN" in `## Notatki` and the old
-   one gets "Zastąpiony przez ADR-NNNN" in its `## Notatki`. An ADR is never edited to reverse
-   its own decision — the record of what was decided and when is the point.
+Piszesz, gdy spełnione są **trzy warunki naraz**:
 
-3. **Write it.** The `architecture-decisions` rule loads automatically in these directories and
-   governs the format (front-matter, section order). Write `status: Proposed`; only a human
-   sets `Accepted`. The bar for each section:
+1. **Trudne do odwrócenia:** zmiana zdania kosztuje realnie (model danych, granica modułów, protokół, dostawca).
+2. **Nieoczywiste:** czytelnik za rok zapyta „dlaczego tak?”.
+3. **Był realny wybór:** istniała alternatywa odrzucona z konkretnego powodu.
 
-   - **Context** — the forces in play: constraints, deadlines, existing commitments,
-     what breaks if nothing changes. A reader in a year must be able to tell whether the
-     context still holds.
-   - **Decision** — one sentence in active voice, present tense: "We use X for Y."
-   - **Alternatives** — what else was on the table and the specific reason each lost.
-     An ADR with no rejected alternatives records a preference, not a decision.
-   - **Consequences** — what this makes easy, what it makes hard, what it locks in,
-     and what would have to change to reverse it.
+Bez któregoś z warunków: komentarz w kodzie albo dokument modułu (L2). Wybór lokalny, łatwy do
+cofnięcia albo wynikający z istniejącej reguły nie dostaje rekordu.
 
-4. **Do not invent context.** Everything in the ADR comes from this conversation, the code,
-   or the user. Where a fact is needed and missing, ask rather than plausibly fill it in.
+| Rodzaj | Kiedy | Domyślne miejsce | Prefiks |
+|---|---|---|---|
+| ADR | technika: architektura, dane, bezpieczeństwo, protokoły, narzędzia | `docs/technical/adr/NNNN-slug.md` | `ADR-NNNN` |
+| BDR | biznes: zakres produktu, model przychodowy, to, co dostaje klient | `docs/business/bdr/NNNN-slug.md` | `BDR-NNNN` |
 
-## When an ADR is not the answer
+Istniejący układ repo wygrywa: przed zapisem zrób glob `docs/**/adr/` i `docs/**/bdr/`. Numeracja jest
+osobna w każdym katalogu, 4 cyfry, nigdy nie używasz numeru ponownie. W tekście zawsze z prefiksem
+(`ADR-0027`, nie „0027”). Slug w języku dokumentacji repo.
 
-Decisions that are cheap to reverse, local to one module, or implied by a rule already in the
-toolkit belong in a code comment or the module's docs. Reserve ADRs for choices that are
-expensive to unwind: frameworks, data models, auth, deployment topology, cross-cutting
-conventions.
+## 2. Front-matter
+
+```yaml
+---
+id: adr-0027-domain-layer      # bdr-NNNN-... dla BDR; slug po angielsku, stały
+status: Proposed               # agent pisze zawsze Proposed; Accepted ustawia człowiek
+last_reviewed: YYYY-MM-DD
+type: decision
+scope: backend/domain
+---
+```
+
+Nie ma sekcji `## Status` w treści ani statusów `Deprecated`/`Superseded`.
+
+## 3. Szkielet i limity
+
+Szablon: `${CLAUDE_SKILL_DIR}/../knowledge-base/templates/adr.template.md`. Sekcje w tej kolejności,
+nagłówki dosłownie jak niżej (walidator sprawdza je jako `W108`).
+
+| Element | Zawiera | Limit |
+|---|---|---|
+| `# Tytuł` | decyzja jako zdanie oznajmujące („Telemetria trafia do tabeli partycjonowanej po miesiącu”) | 1 zdanie |
+| streszczenie | co postanowiono i dlaczego, linki do powiązanych rekordów | 1–2 zdania |
+| `## Kontekst` | fakty i ograniczenia, które wymusiły decyzję: liczba z jednostką, źródło (kod, pomiar, regulacja) | ≤ 5 punktów |
+| `## Decyzja` | zdanie rozstrzygające + tylko to, co wiąże: granice, zakazy, limity i kody błędów będące kontraktem, kolejność wdrożenia | ≤ 7 punktów, każdy ≤ 2 zdania |
+| `## Rozpatrywane alternatywy` | każda: `**Wariant** — odrzucone: konkretny powód` (albo `odłożone: warunek powrotu`) | ≥ 1, każda 1 linia |
+| `## Konsekwencje` | w obie strony: co ułatwia, co utrudnia, zaakceptowane ryzyka, co zamyka | ≤ 6 punktów |
+| `## Notatki` | opcjonalnie: `Powiązane:`, `Zastępuje ADR-NNNN`, `Zastąpiony przez ADR-NNNN`, `Sprostowano …` | ≤ 5 linii |
+
+**Całość: cel ≤ 60 linii i ≤ 4 KB.** Walidator ostrzega powyżej 6000 B (`W109`) i 80 linii (`W104`);
+150 linii to błąd. Rekord, który nie mieści się w limicie, to zwykle dwie decyzje albo specyfikacja
+w przebraniu.
+
+## 4. Co nie wchodzi do rekordu
+
+| Treść | Gdzie | W rekordzie |
+|---|---|---|
+| Stałe, timeouty, nazwy funkcji i plików, układ katalogów, sekwencje kroków, tabele pól i endpointów | dokument modułu (L2) | link `plik.md#sekcja` |
+| Etapy wdrożenia, zadania, terminy | plan (L3) | nic albo link |
+| Analiza rynku, pomiary, porównania dostawców | dowody (L4) | wniosek + link |
+| Przebieg dyskusji, kto co proponował, wcześniejsze wersje rekordu | nigdzie (historia jest w gicie) | nic |
+| Treść innego rekordu | tamten rekord | link `ADR-NNNN` |
+
+Wyjątek: wartość, która **jest** decyzją (limit kontraktu współdzielony przez dwa systemy, kod błędu, który
+zna druga strona), zostaje w `Decyzja`.
+
+## 5. Styl
+
+- Punkty, nie akapity. Jeden fakt na punkt. Bez wstępów („W tym ADR opisujemy…”) i podsumowań.
+- Konkret: liczba z jednostką, nazwa systemu, kod błędu. Bez „zwykle”, „może”, „w przyszłości warto”.
+- Nie wymyślasz kontekstu: każdy fakt pochodzi z kodu, rozmowy albo od użytkownika. Brakuje faktu — zapytaj.
+
+## 6. Zmiana istniejącego rekordu
+
+| Sytuacja | Postępowanie |
+|---|---|
+| Decyzja się zmienia (także częściowo) | nowy rekord; w nowym `Zastępuje ADR-NNNN` (albo „zmienia część ADR-NNNN: …”), w starym w `Notatki` `Zastąpiony przez ADR-NNNN`; status starego zostaje |
+| Fakt w rekordzie jest nieprawdziwy wobec kodu, decyzja bez zmian | popraw zdanie; w `Notatki`: `Sprostowano YYYY-MM-DD: <co>` |
+| Skrócenie, usunięcie powtórzeń lub szczegółów wykonawczych | dozwolone bez zmiany sensu; szczegół przenieś do L2 przed usunięciem; żadna decyzja, alternatywa ani konsekwencja nie znika |
+| Status | tylko człowiek przełącza `Proposed` → `Accepted` |
+
+Rekordu nigdy nie edytujesz tak, by odwrócić zapisaną w nim decyzję.
+
+## 7. Procedura
+
+1. Sprawdź trzy warunki (§1). Któregoś brak — powiedz to i nie pisz rekordu.
+2. Ustal katalog i następny numer (§1). Grep istniejących rekordów po temacie: zastępujesz albo zmieniasz któryś?
+3. Skopiuj szablon, wypełnij front-matter (§2) i sekcje w limitach (§3).
+4. Szczegóły wykonawcze zapisz w dokumencie L2 modułu i zlinkuj (§4). Nowe pojęcie → `CONTEXT.md`.
+5. Dopisz rekord do mapy wiedzy (`docs/00_KNOWLEDGE-MAP.md`), jeśli repo ją ma.
+6. Uruchom walidator bazy wiedzy (`kb_validate.py`, skill `knowledge-base`), jeśli repo go używa.
+
+## 8. Test przed zapisaniem
+
+- [ ] Tytuł to decyzja, nie temat. Streszczenie mówi co i dlaczego.
+- [ ] Każdy punkt `Decyzja` wiąże; usunięcie któregoś zmieniłoby to, co wolno zrobić.
+- [ ] Każda alternatywa ma konkretny powód odrzucenia.
+- [ ] Konsekwencje zawierają koszt, nie tylko zalety.
+- [ ] Zero stałych wykonawczych, które nie są kontraktem; zero historii dyskusji.
+- [ ] `status: Proposed`, brak sekcji `## Status`, ≤ 60 linii / 4 KB.

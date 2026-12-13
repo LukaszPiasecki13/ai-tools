@@ -6,18 +6,22 @@ usuwasz po wypełnieniu.
 
 ## Wybór szablonu
 
-Cztery pliki, nie więcej. Trzy mają własną, nieprzenośną formę i front-matter
-odmienny od reszty bazy — te zostają osobno. Wszystko inne, niezależnie od
-warstwy, zaczyna się od jednego generycznego szablonu.
+Trzy szablony mają własną, nieprzenośną formę (mapa, słownik, ADR). Trzy
+kolejne to szkielety typów, które powtórzyły się w praktyce wielokrotnie
+(moduł, procedura, problem rozwiązany). Wszystko inne zaczyna się od
+generycznego szablonu. Zasady pisania treści: [STYLE.md](../STYLE.md).
 
 | Chcę zapisać… | Szablon | Warstwa | Gdzie |
 |---|---|---|---|
 | Punkt wejścia do całej bazy | [`KNOWLEDGE-MAP`](./KNOWLEDGE-MAP.template.md) | — | `docs/00_KNOWLEDGE-MAP.md` |
 | Nazewnictwo domeny | [`CONTEXT`](./CONTEXT.template.md) | L1 | `CONTEXT.md` (korzeń) |
-| Decyzję, której nie chcę tłumaczyć trzeci raz | [`adr`](./adr.template.md) | L1 | `docs/adr/` — nazwy wg reguły `architecture-decisions` |
-| Cokolwiek innego: opis modułu, kontrakt API, runbook, zadanie do zlecenia, notatka z badania, eksperyment produktowy… | [`generic`](./generic.template.md) | L2 / L3 / L4 (do wyboru) | `docs/technical/`, `docs/plans/` albo `docs/research/` — wg warstwy |
+| Decyzję (ADR/BDR), której nie chcę tłumaczyć trzeci raz | [`adr`](./adr.template.md) + skill `adr` | L1 | wg skilla `adr` (domyślnie `docs/technical/adr/`, `docs/business/bdr/`) |
+| Opis zbudowanego modułu, komponentu, podsystemu | [`module`](./module.template.md) | L2 | `docs/technical/<obszar>/` |
+| Procedurę krok po kroku (runbook, how-to) | [`procedure`](./procedure.template.md) | L2 | `docs/technical/<obszar>/` |
+| Rozwiązany problem: objaw, przyczyna, naprawa | [`troubleshooting`](./troubleshooting.template.md) | L2 (fakt) | `docs/knowledge_base/<obszar>/` |
+| Cokolwiek innego: referencja sprzętowa, kontrakt API, zadanie do zlecenia, notatka z badania… | [`generic`](./generic.template.md) | L2 / L3 / L4 (do wyboru) | `docs/technical/`, `docs/plans/` albo `docs/research/` — wg warstwy |
 
-### Dlaczego jeden szablon zamiast dziesięciu wyspecjalizowanych
+### Dlaczego generyczny szablon zamiast dziesięciu wyspecjalizowanych
 
 Nie da się z góry przewidzieć wszystkich typów dokumentów, jakich zażąda
 konkretny projekt — a szablon, którego nikt nie użył, jest samym kosztem bez
@@ -32,6 +36,9 @@ konkretnego dokumentu.
 sekcji powtórzy się kilkukrotnie dla jednego typu dokumentu w praktyce — nie
 zanim to nastąpi. Wydzielenie z realnego powtórzenia daje szablon dopasowany
 do tego, czego faktycznie potrzebujesz; wydzielenie z góry daje zgadywankę.
+`module`, `procedure` i `troubleshooting` powstały w ten sposób: z dokumentów
+modułów i wpisów bazy problemów o powtarzającym się kształcie w projekcie-konsumencie
+tego toolkitu.
 
 ## Miejsce wśród istniejących komponentów toolkitu
 
@@ -41,7 +48,7 @@ przez bazę wiedzy. Przy rozbieżności wygrywa komponent z kolumny „autorytet
 
 | Artefakt | Autorytet formy i nazewnictwa | Co dokłada ten katalog |
 |---|---|---|
-| ADR | reguła `architecture-decisions`, komenda `/adr`, kryteria w skillu `domain-modeling` | [`adr.template.md`](./adr.template.md) — front-matter, polskie nagłówki sekcji |
+| ADR / BDR | skill `adr` (kryteria, szkielet, limity, procedura); reguła `architecture-decisions` (niezmienniki) | [`adr.template.md`](./adr.template.md) — sam szkielet z front-matter |
 | Słownik | `CONTEXT-FORMAT.md` w skillu `domain-modeling` | [`CONTEXT.template.md`](./CONTEXT.template.md) — front-matter; treść haseł bez zmian |
 
 Ma to znaczenie praktyczne: dwa konkurencyjne szablony tego samego artefaktu to

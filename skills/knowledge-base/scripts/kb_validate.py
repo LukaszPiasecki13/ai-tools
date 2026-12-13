@@ -46,9 +46,29 @@ LIST_FIELDS = {"applies_to"}
 # (miękki, twardy) limit linii dla dokumentów spoza ADR.
 SIZE_LIMIT: tuple[int, int] = (400, 800)
 ADR_LIMITS = (80, 150)
+# Rekord decyzji (ADR/BDR): wymagane sekcje i miękki limit w bajtach (skill `adr`, §3).
+# Bajty, bo rozwlekły rekord ma zwykle mało, ale bardzo długich linii.
+DECISION_SECTIONS = ["Kontekst", "Decyzja", "Rozpatrywane alternatywy", "Konsekwencje"]
+DECISION_SOFT_BYTES = 6000
 
 # Ile miesięcy od `last_reviewed` dokument liczy się jako świeży (status: current).
 DEFAULT_REVIEW_MONTHS = 6
+
+# Szkielet wpisu bazy problemów (STYLE.md §2, templates/troubleshooting.template.md).
+# Pliki w katalogu `knowledge_base/` (poza README.md): wymagane sekcje i ich kolejność.
+KB_ENTRY_DIR = "knowledge_base"
+KB_REQUIRED_SECTIONS = ["Objaw", "Rozwiązanie", "Źródła"]
+KB_SECTION_ORDER = ["Objaw", "Środowisko", "Przyczyna", "Rozwiązanie", "Weryfikacja", "Zapobieganie", "Źródła"]
+
+# Zwroty opisujące przeszłość dokumentu zamiast jego stanu obecnego (STYLE.md S1).
+# Celowo wąska lista: zwykłe „wcześniej" bywa poprawną polszczyzną. Pomijane: ADR/BDR (zapis
+# decyzji), plany (L3), badania (L4) i archiwum.
+HISTORY_RE = re.compile(
+    r"\b(ważna korekta|pierwotnie|pierwotna wersja|pierwotna rada|po poprawce|okazało się|"
+    r"poprzednia wersja|wcześniejsza wersja|w pierwszej wersji|stara wersja|dotychczas)\b",
+    re.IGNORECASE,
+)
+HISTORY_EXEMPT = ("/adr/", "/bdr/", "/plans/", "/research/", "/archive/")
 
 # Domyślnie skanowane ścieżki, względem root.
 DEFAULT_SCAN = ["docs"]
@@ -400,14 +420,65 @@ def check_links(root: Path, doc: Document, by_path: dict[str, Document]) -> list
     return out
 
 
+def is_decision(doc: Document) -> bool:
+    """ADR albo BDR: po katalogu, nazwie pliku albo `type: decision`."""
+    rel = "/" + doc.rel
+    name = Path(doc.rel).name.lower()
+    return (
+        "/adr/" in rel or "/bdr/" in rel or name.startswith(("adr-", "bdr-"))
+        or str(doc.meta.get("type", "")) == "decision"
+    )
+
+
+def check_decision(doc: Document) -> list[Diagnostic]:
+    """W108: rekord decyzji bez wymaganej sekcji albo z sekcją `## Status`. W109: rekord rozwlekły."""
+    if not is_decision(doc):
+        return []
+    out: list[Diagnostic] = []
+    missing = [s for s in DECISION_SECTIONS if slugify(s) not in doc.headings]
+    if missing:
+        out.append(Diagnostic("W108", doc.rel, f"rekord decyzji bez sekcji: {', '.join(missing)}"))
+    if slugify("Status") in doc.headings:
+        out.append(Diagnostic("W108", doc.rel, "sekcja `## Status` w treści - status żyje w front-matterze"))
+    size = len(doc.body.encode("utf-8"))
+    if size > DECISION_SOFT_BYTES:
+        out.append(Diagnostic("W109", doc.rel, f"rekord decyzji ma {size} B treści, miękki limit {DECISION_SOFT_BYTES} B"))
+    return out
+
+
 def check_size(doc: Document) -> list[Diagnostic]:
-    is_adr = "/adr/" in doc.rel or Path(doc.rel).name.startswith(("adr-", "ADR-"))
-    soft, hard = ADR_LIMITS if is_adr else SIZE_LIMIT
+    soft, hard = ADR_LIMITS if is_decision(doc) else SIZE_LIMIT
     if doc.line_count > hard:
         return [Diagnostic("E008", doc.rel, f"{doc.line_count} linii, twardy limit {hard} - dokument do rozbicia")]
     if doc.line_count > soft:
         return [Diagnostic("W104", doc.rel, f"{doc.line_count} linii, miękki limit {soft}")]
     return []
+
+
+def check_structure(doc: Document) -> list[Diagnostic]:
+    """W106: wpis bazy problemów nie ma wymaganych sekcji albo ma je w złej kolejności."""
+    parts = ("/" + doc.rel).split("/")
+    if KB_ENTRY_DIR not in parts[:-1] or parts[-1].lower() == "readme.md" or doc.status == "draft":
+        return []
+    positions = {name: doc.headings.index(slugify(name)) for name in KB_SECTION_ORDER if slugify(name) in doc.headings}
+    out: list[Diagnostic] = []
+    missing = [n for n in KB_REQUIRED_SECTIONS if n not in positions]
+    if missing:
+        out.append(Diagnostic("W106", doc.rel, f"brak wymaganych sekcji szkieletu: {', '.join(missing)}"))
+    present = [n for n in KB_SECTION_ORDER if n in positions]
+    if [positions[n] for n in present] != sorted(positions[n] for n in present):
+        out.append(Diagnostic("W106", doc.rel, f"sekcje w złej kolejności; oczekiwana: {' · '.join(present)}"))
+    return out
+
+
+def check_history(doc: Document) -> list[Diagnostic]:
+    """W107: treść opisuje przeszłość dokumentu zamiast stanu obecnego."""
+    if doc.status == "draft" or any(seg in "/" + doc.rel for seg in HISTORY_EXEMPT):
+        return []
+    found = sorted({m.group(1).lower() for m in HISTORY_RE.finditer(strip_noise(doc.body))})
+    if not found:
+        return []
+    return [Diagnostic("W107", doc.rel, "zwroty o historii zamiast stanu obecnego: " + ", ".join(found[:5]))]
 
 
 def check_freshness(root: Path, doc: Document, today: date) -> list[Diagnostic]:
@@ -549,6 +620,9 @@ def run(
         diags += check_metadata(doc)
         diags += check_links(root, doc, by_path)
         diags += check_size(doc)
+        diags += check_structure(doc)
+        diags += check_decision(doc)
+        diags += check_history(doc)
         diags += check_freshness(root, doc, today)
     diags += check_ids(docs)
 

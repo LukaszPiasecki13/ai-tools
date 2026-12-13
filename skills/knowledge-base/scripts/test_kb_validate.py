@@ -177,6 +177,102 @@ class TestRegulyNaRepo(unittest.TestCase):
         (self.root / "docs" / "a.md").write_text(doc("a") + "# A\n" + "x\n" * 900, encoding="utf-8")
         self.assertIn("E008", self.codes())
 
+    def test_wpis_kb_ze_szkieletem_bez_uwag(self) -> None:
+        kb_dir = self.root / "docs" / "knowledge_base"
+        kb_dir.mkdir()
+        (kb_dir / "a.md").write_text(
+            doc("kb-a") + "# Objaw\n## Objaw\nx\n## Przyczyna\nx\n## Rozwiązanie\nx\n## Źródła\nx\n",
+            encoding="utf-8",
+        )
+        self.assertNotIn("W106", self.codes())
+
+    def test_wpis_kb_bez_wymaganej_sekcji(self) -> None:
+        kb_dir = self.root / "docs" / "knowledge_base"
+        kb_dir.mkdir()
+        (kb_dir / "a.md").write_text(doc("kb-a") + "# A\n## Objaw\nx\n## Rozwiązanie\nx\n", encoding="utf-8")
+        diags = [d for d in self.run_validator() if d.code == "W106"]
+        self.assertEqual(len(diags), 1)
+        self.assertIn("Źródła", diags[0].message)
+
+    def test_wpis_kb_zla_kolejnosc_sekcji(self) -> None:
+        kb_dir = self.root / "docs" / "knowledge_base"
+        kb_dir.mkdir()
+        (kb_dir / "a.md").write_text(
+            doc("kb-a") + "# A\n## Rozwiązanie\nx\n## Objaw\nx\n## Źródła\nx\n", encoding="utf-8"
+        )
+        self.assertIn("W106", self.codes())
+
+    def test_readme_kb_poza_szkieletem(self) -> None:
+        kb_dir = self.root / "docs" / "knowledge_base"
+        kb_dir.mkdir()
+        (kb_dir / "README.md").write_text(doc("kb-readme") + "# Baza\n", encoding="utf-8")
+        self.assertNotIn("W106", self.codes())
+
+    def test_zwrot_o_historii_to_ostrzezenie(self) -> None:
+        (self.root / "docs" / "a.md").write_text(
+            doc("a") + "# A\nPo poprawce moduł działa. Ważna korekta: adres.\n", encoding="utf-8"
+        )
+        diags = [d for d in self.run_validator() if d.code == "W107"]
+        self.assertEqual(len(diags), 1)
+        self.assertFalse(diags[0].is_error)
+
+    def test_zwykle_wczesniej_nie_jest_historia(self) -> None:
+        (self.root / "docs" / "a.md").write_text(
+            doc("a") + "# A\nUruchom generator wcześniej niż testy.\n", encoding="utf-8"
+        )
+        self.assertNotIn("W107", self.codes())
+
+    def test_historia_w_adr_dozwolona(self) -> None:
+        adr_dir = self.root / "docs" / "adr"
+        adr_dir.mkdir()
+        (adr_dir / "0001-a.md").write_text(
+            doc("adr-0001", status="Accepted").replace("type: fact", "type: decision")
+            + "# A\nPierwotnie rozważano inny wariant.\n",
+            encoding="utf-8",
+        )
+        self.assertNotIn("W107", self.codes())
+
+    def adr(self, body: str, name: str = "0001-a.md", folder: str = "adr") -> None:
+        adr_dir = self.root / "docs" / folder
+        adr_dir.mkdir(exist_ok=True)
+        meta = doc("adr-0001", status="Accepted").replace("type: fact", "type: decision")
+        (adr_dir / name).write_text(meta + body, encoding="utf-8")
+
+    def test_rekord_ze_szkieletem_bez_uwag(self) -> None:
+        self.adr("# Decyzja X\n## Kontekst\nx\n## Decyzja\nx\n## Rozpatrywane alternatywy\nx\n## Konsekwencje\nx\n")
+        codes = self.codes()
+        self.assertNotIn("W108", codes)
+        self.assertNotIn("W109", codes)
+
+    def test_rekord_bez_alternatyw(self) -> None:
+        self.adr("# Decyzja X\n## Kontekst\nx\n## Decyzja\nx\n## Konsekwencje\nx\n")
+        diags = [d for d in self.run_validator() if d.code == "W108"]
+        self.assertEqual(len(diags), 1)
+        self.assertIn("Rozpatrywane alternatywy", diags[0].message)
+
+    def test_rekord_z_sekcja_status(self) -> None:
+        self.adr("# X\n## Status\nAccepted\n## Kontekst\nx\n## Decyzja\nx\n"
+                 "## Rozpatrywane alternatywy\nx\n## Konsekwencje\nx\n")
+        self.assertIn("W108", self.codes())
+
+    def test_bdr_tez_jest_rekordem(self) -> None:
+        self.adr("# X\n## Decyzja\nx\n", folder="bdr")
+        self.assertIn("W108", self.codes())
+
+    def test_rozwlekly_rekord_to_ostrzezenie(self) -> None:
+        long_line = "Długie zdanie o szczegółach wykonawczych. " * 200
+        self.adr("# X\n## Kontekst\n" + long_line + "\n## Decyzja\nx\n## Rozpatrywane alternatywy\nx\n"
+                 "## Konsekwencje\nx\n")
+        diags = [d for d in self.run_validator() if d.code == "W109"]
+        self.assertEqual(len(diags), 1)
+        self.assertFalse(diags[0].is_error)
+
+    def test_zwykly_dokument_nie_jest_rekordem(self) -> None:
+        (self.root / "docs" / "a.md").write_text(doc("a") + "# A\n", encoding="utf-8")
+        codes = self.codes()
+        self.assertNotIn("W108", codes)
+        self.assertNotIn("W109", codes)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

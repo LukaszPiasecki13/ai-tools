@@ -31,7 +31,7 @@ Loaded on demand when the description matches the task — free until used.
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `adr` | model or user | Record an architecture or business decision as a numbered ADR/BDR in the repo's decision directory (default docs/technical/adr/ or docs/business/bdr/). |
+| `adr` | model or user | Pisanie i zmiana rekordu decyzji: ADR (techniczna) i BDR (biznesowa) |
 | `angular-patterns` | model-invoked | Angular architecture - standalone components, signals, RxJS subscription management, state management, folder structure, and component testing |
 | `commit` | model or user | Stage the right files and write a Conventional Commits message from the actual diff |
 | `database-design` | model-invoked | Database modeling patterns for SQL, NoSQL (Firestore), BigQuery |
@@ -63,7 +63,7 @@ Path-scoped standards. Installed with `scripts/install.py`; they load when a mat
 
 | Rule | Applies to | Purpose |
 |---|---|---|
-| `architecture-decisions` | `docs/**/adr/**/*.md`, `docs/**/bdr/**/*.md`, `**/adr-*.md` | ADR (Architecture Decision Record) template and process |
+| `architecture-decisions` | `docs/**/adr/**/*.md`, `docs/**/bdr/**/*.md`, `**/adr-*.md` | Niezmienniki rekordów decyzji (ADR techniczne, BDR biznesowe) |
 | `cpp-embedded-coding-standards` | `**/*.cpp`, `**/*.h`, `**/*.hpp`, `**/*.ino` | Embedded C++/Arduino/ESP32 conventions - non-blocking loops, heap/String caution, PROGMEM, structured log tagging, pin safety, watchdog-safe loops |
 | `error-handling-patterns` | `**/*.py`, `**/*.{ts,tsx,js,jsx}` | Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, a default {detail, code} HTTP error contract with an additive RFC 945… |
 | `knowledge-base` | `docs/**/*.md`, `CONTEXT.md`, `PRODUCT.md`, `**/CONTEXT.md` | Konwencje bazy wiedzy dla agentów - reguły edycji dokumentów w docs/ |

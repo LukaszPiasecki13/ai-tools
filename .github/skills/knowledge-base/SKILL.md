@@ -21,6 +21,7 @@ Ta różnica rządzi każdą decyzją poniżej.
 | Plik | Kiedy czytać |
 |---|---|
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Projektujesz strukturę, rozstrzygasz gdzie coś umieścić, rozbijasz duży dokument |
+| [STYLE.md](./STYLE.md) | Piszesz albo skracasz treść: suche fakty, stan obecny, stały szkielet sekcji wg typu dokumentu |
 | [METADATA.md](./METADATA.md) | Piszesz front-matter, ustalasz statusy, definiujesz reguły walidacji |
 | [AUTOMATION.md](./AUTOMATION.md) | Wdrażasz walidację, hooki, pakiety kontekstu, pętlę zadanie→kod→baza |
 | [ANTIPATTERNS.md](./ANTIPATTERNS.md) | Audytujesz istniejącą bazę albo diagnozujesz, dlaczego agent pracuje na złym materiale |
@@ -156,9 +157,11 @@ Metryki zdrowia: [AUTOMATION.md](./AUTOMATION.md), sekcja końcowa.
    niż zakłada plan, systematycznie.
 3. **Budżet L0.** `CLAUDE.md` ≤ 300 linii. Reszta to reguły ścieżkowe i skille.
 4. **Plan to nie stan.** Stan systemu opisuje wyłącznie L2 z linkami do kodu.
+5. **Suche fakty w stałym szkielecie.** Stan obecny, bez historii i narracji; sekcje
+   w kolejności szkieletu typu dokumentu — [STYLE.md](./STYLE.md).
 
 Reszta reguł strukturalnych (jeden fakt jedno miejsce, decyzja mieszka w ADR,
-nic nie kasujesz, twierdzenie ma źródło, i trzy więcej) żyje w jednym miejscu,
+L1/L2 tylko stan obecny, twierdzenie ma źródło, i trzy więcej) żyje w jednym miejscu,
 nie tutaj — [ARCHITECTURE.md](./ARCHITECTURE.md) §6, z uzasadnieniem kosztu
 złamania każdej.
 
@@ -168,6 +171,8 @@ złamania każdej.
 |---|---|
 | „Gdzie zapisać, że wybraliśmy Postgres?" | ADR (L1). Dokument architektury (L2) opisuje skutek i linkuje. |
 | „Dokument ma 1500 linii, dzielić?" | Tak, po adresowalności. Oryginał zostaje rozdzielaczem z linkami. |
+| „Opisać rozwiązany problem (objaw → naprawa)" | `docs/knowledge_base/<obszar>/`, szablon [`troubleshooting`](./templates/troubleshooting.template.md). |
+| „W dokumencie L2 jest „wcześniej było X"" | Usuń; zostaje stan obecny. Historia jest w gicie, uzasadnienie w ADR. |
 | „Analiza konkurencji — gdzie?" | L4 `docs/research/`. Wnioski wiążące → osobny ADR. |
 | „Nowe pojęcie w rozmowie" | `CONTEXT.md` natychmiast, z listą `_Unikać_`. |
 | „Dokumentacja API — L1 czy L2?" | L2, z `applies_to` na kod endpointów. |
