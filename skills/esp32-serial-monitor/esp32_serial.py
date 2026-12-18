@@ -25,6 +25,41 @@ import serial.tools.list_ports
 KNOWN_USB_SERIAL_IDS = ["1A86:55D3", "10C4:EA60", "067B:2303"]
 
 
+ANSI_SGR = re.compile(r"\x1b\[[0-9;]*m")
+BRACKETED = re.compile(r"\[(\d+)?\]\[([\w.-]+)\].*?(\w+)\s*-?\s*(.*)")
+COLUMNS = re.compile(
+    r"^\s*(\d+\.\d{3}|\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s+(ERR|ERROR|WARN|INFO|DBG|DEBUG)\s+\[?([\w.-]+)\]?\s*(.*)$"
+)
+
+
+def parse_log_line(line: str) -> Optional[Dict]:
+    """Extract tag, level, timestamp from a log line, or None.
+
+    Understands `[timestamp][TAG] LEVEL - message` (bracketed; timestamp as int or None) and
+    `<time> LEVEL TAG message` in fixed columns, tag optionally bracketed (timestamp kept as the
+    printed string, e.g. `12.345` or `11-22 23:25:23`). ANSI colour codes are removed first. The
+    level is returned as printed (`ERR` and `ERROR` are not merged). In the column style the first
+    word after the level is taken as the tag, so a line without a tag is misread. Both are common
+    conventions, not universal ones - confirm the project's actual log format (grep its logging
+    macro / Serial.print calls) before relying on them.
+    """
+    line = ANSI_SGR.sub("", line)
+    match = BRACKETED.match(line)
+    if match:
+        timestamp, tag, level, message = match.groups()
+        return {
+            "timestamp": int(timestamp) if timestamp else None,
+            "tag": tag,
+            "level": level or "INFO",
+            "message": message.strip(),
+        }
+    match = COLUMNS.match(line)
+    if match:
+        timestamp, level, tag, message = match.groups()
+        return {"timestamp": timestamp, "tag": tag, "level": level, "message": message.strip()}
+    return None
+
+
 class ESP32SerialMonitor:
     def __init__(self, port: Optional[str] = None, baudrate: int = 115200):
         self.baudrate = baudrate
@@ -78,21 +113,8 @@ class ESP32SerialMonitor:
         return self.read_until_timeout(timeout_ms)
 
     def parse_log_line(self, line: str) -> Optional[Dict]:
-        """Extract tag, level, timestamp from a `[timestamp][TAG] LEVEL - message` line.
-
-        This is a common convention, not a universal one - confirm the project's actual
-        log format (grep its Serial.print/Serial.println calls) before relying on it.
-        """
-        match = re.match(r"\[(\d+)?\]\[(\w+)\].*?(\w+)\s*-?\s*(.*)", line)
-        if match:
-            timestamp, tag, level, message = match.groups()
-            return {
-                "timestamp": int(timestamp) if timestamp else None,
-                "tag": tag,
-                "level": level or "INFO",
-                "message": message.strip(),
-            }
-        return None
+        """Extract tag, level, timestamp from a log line; see the module-level parse_log_line."""
+        return parse_log_line(line)
 
     def close(self) -> None:
         """Close the serial connection."""

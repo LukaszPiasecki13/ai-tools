@@ -37,9 +37,9 @@ block below and CI fails when it is stale, so these figures cannot drift from th
 | `typescript-coding-standards` | 970 |
 | `error-handling-patterns` | 1 260 |
 | `python-coding-standards` | 1 584 |
-| `cpp-embedded-coding-standards` | 2 024 |
+| `cpp-embedded-coding-standards` | 2 244 |
 
-A Python session touching `.py` files pays about 3 528 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 4 953 tokens).
+A Python session touching `.py` files pays about 3 528 tokens (python-coding-standards + error-handling-patterns + security-checklist) and never the other 5 rules (about 5 173 tokens).
 
 **Skills and commands** — the listing is always on for skills; the body is paid only when it loads. Largest bodies first:
 
@@ -55,7 +55,7 @@ A Python session touching `.py` files pays about 3 528 tokens (python-coding-sta
 | `react-patterns` | skill | 78 | 2 113 |
 | `jira-board-extractor` | skill | 54 | 2 017 |
 | `angular-patterns` | skill | 75 | 1 718 |
-| `esp32-serial-monitor` | skill | 106 | 1 509 |
+| `esp32-serial-monitor` | skill | 106 | 1 569 |
 | `adr` | skill | 136 | 1 462 |
 | `security-scan` | skill | 44 | 1 093 |
 | `sdlc-run` | skill | 125 | 1 018 |
@@ -79,7 +79,7 @@ A Python session touching `.py` files pays about 3 528 tokens (python-coding-sta
 | `explorer` | haiku | 73 | 524 |
 | `test-writer` | sonnet | 79 | 540 |
 
-**Scripts — 0 tokens.** 19 scripts (about 59 763 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
+**Scripts — 0 tokens.** 19 scripts (about 60 019 tokens of source) run outside the context; only what they print is paid for. Moving a procedure from skill prose into a script moves its cost from every use to none.
 
 <!-- END GENERATED: context-cost -->
 
