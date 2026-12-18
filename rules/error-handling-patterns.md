@@ -1,15 +1,16 @@
 ---
 paths: ["**/*.py", "**/*.{ts,tsx,js,jsx}"]
-description: Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, HTTP error contract, logging strategy. Framework-neutral; the exact response shape is a per-project decision. Auto-loaded for Python and TypeScript files.
+description: Error handling patterns for Python backend and TypeScript frontend - exception hierarchy, a default {detail, code} HTTP error contract with an additive RFC 9457 path, logging strategy. A project's own contract wins. Auto-loaded for Python and TypeScript files.
 ---
 
 # Error Handling Patterns
 
 Rules: validate at entry points, catch only known exceptions, log once, never expose internal details in responses.
 
-**The exact class names and response shape are a per-project decision** — record it in a project
-ADR and follow it. If the project already has an error contract, extend it additively; do not
-introduce a second one. The rules below describe the invariants that apply to any contract choice.
+**A project's own error contract wins.** If it has one (an ADR, an existing handler), follow it
+and extend it additively; never introduce a second one. The invariants below hold for any
+contract; the default contract after them is for a project that has none, and is shaped so that
+a project already on `{detail, code}` matches it.
 
 ## Invariants (every project)
 
@@ -28,9 +29,7 @@ introduce a second one. The rules below describe the invariants that apply to an
 7. **Validation errors follow the same envelope** as domain errors, with per-field detail in a
    dedicated array (`errors[]`), not smuggled into the `detail` field.
 
-## This Project: Waterworks Monitoring Platform
-
-**Current contract** (shipped, read by frontend and firmware per ADR-0006):
+## Default contract (a project that has none)
 
 ```json
 {
@@ -39,19 +38,20 @@ introduce a second one. The rules below describe the invariants that apply to an
 }
 ```
 
-- `detail`: human-readable message (always a string)
-- `code`: machine-readable error identifier (always present on domain errors)
-- Validation errors: `detail` is an array of Pydantic `ValidationError.errors()`
+- `detail`: human-readable message, always a string.
+- `code`: machine-readable identifier, always present on domain errors.
+- Validation errors: per-field detail in `errors[]` (invariant 7). A project whose clients already
+  read the Pydantic error array from `detail` keeps that until they are migrated.
 
-**Direction: additive migration to RFC 9457**
-
-No breaking changes. Plan: add RFC 9457 fields (`type`, `title`, `status`) alongside
-existing `detail`/`code`, migrate client code to read from RFC 9457 fields first (with
-fallback to `detail`/`code`), then remove old fields in a later major version. Example target:
+**Moving to RFC 9457 is additive, never a flag day.** Add `type`, `title` and `status` next to
+`detail` and `code`; both formats coexist. `type` is `urn:<project>:error:` + the kebab-case of
+`code`, `title` is a short label derived from `code`, `detail` stays the full context. Clients
+read the new fields first and fall back to `detail`/`code`; the old fields go only in a later
+major version. Check non-browser consumers (firmware, other services) before changing a field.
 
 ```json
 {
-  "type": "urn:waterworks:error:device-not-found",
+  "type": "urn:<project>:error:device-not-found",
   "title": "Device not found",
   "status": 404,
   "detail": "Device 42 does not exist in this organization",
@@ -59,13 +59,6 @@ fallback to `detail`/`code`), then remove old fields in a later major version. E
   "errors": [{"field": "email", "message": "..."}]
 }
 ```
-
-**Implementation notes:**
-- `type` is always `urn:waterworks:error:` + kebab-case of `code`
-- `title` is a short label (from `code`); `detail` is the full context
-- Validation `errors[]` replaces the current practice of putting `ValidationError.errors()` into `detail`
-- Migration step 1: update handler to emit RFC fields; both formats coexist
-- Firmware may need a bridge if it reads validation responses (unlikely in device auth flow)
 
 ## Reference: Generic codes (for projects that have none)
 
@@ -81,34 +74,24 @@ fallback to `detail`/`code`), then remove old fields in a later major version. E
 
 Prefer specific codes (`DEVICE_NOT_FOUND`, `ACTIVATION_CODE_EXPIRED`) over generic fallbacks.
 
-## Python Backend (Waterworks Monitoring Platform)
+## Python Backend
 
-### Exception hierarchy
+**Exception hierarchy.** One base `APIError(Exception)` carrying `message`, `code` and a status.
+Subclasses fix the status where it never varies (`NotFoundError` 404, `ConflictError` 409,
+`ForbiddenError` 403, `AuthenticationError` 401, `ValidationException` 422, `GoneError` 410); for other
+domain logic raise
+`BadRequestError` with a specific `code`. Services never raise `HTTPException`; the API layer
+catches `APIError` and maps it.
 
-The project uses `APIError(Exception)` as base with `message`, `code`, and status; subclasses
-are `NotFoundError`, `AuthenticationError`, `ForbiddenError`, `ConflictError`, `ValidationException`,
-and `GoneError`. All carry a `code` or accept one at construction.
+**Exception handlers**, registered in one module (for example `app/core/errors.py`):
 
-- Use a specific subclass when the status code is always the same (e.g., `NotFoundError` →
-  404; `ConflictError` → 409).
-- For custom domain logic, raise `BadRequestError` with a specific `code`.
-- Never raise `HTTPException` from services; let the API layer catch `APIError` and map it.
+- `APIError` handler: logs at `info` (4xx) or `error` (5xx), returns `{detail, code}`.
+- Validation handler: returns the validation array (`errors[]`, see invariant 7).
+- Catch-all: logs the exception and returns a fixed `"Internal server error"`, no internals.
 
-### FastAPI exception handler
+To add the RFC 9457 fields, change the one function that builds the response body.
 
-Registered in `app/core/errors.py`:
-
-- `APIError` handler logs to `info` (4xx) or `error` (5xx) and returns `{"detail", "code"}`.
-- `ValidationError` (Pydantic) handler returns validation array in `detail` (to be migrated to
-  `errors[]` per migration plan above).
-- Catch-all handler logs unhandled exceptions and returns fixed `"Internal server error"` with
-  no `code`.
-
-**To add RFC 9457 fields:**
-Update `_error_response()` to emit `type`, `title`, `status` alongside `detail` and `code`.
-Both formats coexist until clients (frontend, firmware) are fully migrated.
-
-### Logging
+## Logging
 
 - Structured logging: `logger.info("...", extra={"key": value})`.
 - 4xx errors at `info`, 5xx errors at `error`, unhandled exceptions at `exception`.

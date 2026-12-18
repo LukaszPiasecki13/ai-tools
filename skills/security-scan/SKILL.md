@@ -1,7 +1,6 @@
 ---
 name: security-scan
-description: Audit the current changes against the OWASP security checklist in an isolated subagent.
-disable-model-invocation: true
+description: Audit the current changes against the OWASP security checklist in an isolated subagent. Use when the user asks for a security scan, audit or review of their changes.
 user-invocable: true
 argument-hint: "[optional path or base branch]"
 context: fork

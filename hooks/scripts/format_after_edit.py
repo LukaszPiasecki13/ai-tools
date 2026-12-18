@@ -98,15 +98,17 @@ def main() -> None:
         sys.exit(0)
 
     if before != after:
-        # Tell Claude the file on disk no longer matches what it just wrote, so it re-reads
-        # before editing again instead of working from a stale copy.
+        # No forced re-read: Claude Code shows the changed lines itself, and a whole-file Read
+        # would stay in the context for the rest of the session.
         json.dump(
             {
                 "hookSpecificOutput": {
                     "hookEventName": "PostToolUse",
                     "additionalContext": (
-                        f"{target.name} was reformatted on disk by {binary}. "
-                        "Re-read it before making further edits."
+                        f"{target.name} was reformatted on disk by {binary}. Keep that style. "
+                        "Claude Code shows the changed lines, so do not re-read the whole file; "
+                        "re-read it only if an Edit reports that the file changed or the shown "
+                        "lines look cut off."
                     ),
                 }
             },

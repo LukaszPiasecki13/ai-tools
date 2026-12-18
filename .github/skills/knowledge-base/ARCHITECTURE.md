@@ -70,7 +70,8 @@ Opis zbudowanego systemu, weryfikowalny wobec kodu:
 - architektura (warstwy, zależności, zakazy),
 - moduł/komponent (odpowiedzialność, publiczne API, niezmienniki),
 - kontrakt interfejsu (REST, format telemetrii, schemat zdarzeń, rejestr czujników),
-- runbook (procedura operacyjna: provisioning, wdrożenie, recovery).
+- runbook (procedura operacyjna: provisioning, wdrożenie, recovery),
+- problem rozwiązany (objaw → przyczyna → naprawa), domyślnie w `docs/knowledge_base/`.
 
 Każdy dokument L2 ma w metadanych `applies_to` — glob ścieżek kodu, których
 dotyczy. To ten jeden atrybut zamienia bazę z biblioteki w mechanizm: pozwala
@@ -131,9 +132,10 @@ jest w porządku jako dokument modułu; `notatki.md`, `analiza.md`, `różne.md`
 |---|---|---|---|
 | `CLAUDE.md` (L0) | 200 | 300 | ładowany zawsze, w każdym wywołaniu |
 | Reguła `.claude/rules/*` | 150 | 250 | ładowana automatycznie po ścieżce |
-| ADR (L1) | 80 | 150 | decyzja, która nie mieści się na 150 liniach, to dwie decyzje |
+| ADR / BDR (L1) | 80 (i 6000 B) | 150 | decyzja, która nie mieści się na 150 liniach, to dwie decyzje; cel i szkielet: skill `adr` |
 | `CONTEXT.md` (L1) | 200 | 400 | powyżej — podziel na konteksty i zrób `CONTEXT-MAP.md` |
 | Dokument L2 | 400 | 800 | powyżej — podziel po granicy odpowiedzialności |
+| Wpis `knowledge_base/` (L2) | 80 | 150 | dłuższy to dwa problemy albo dokument L2 w przebraniu |
 | Dokument L3/L4 | 400 | 800 | powyżej — podziel po jednostce zadania/badania |
 
 Twardy limit nie jest estetyką. Dokument na 1700 linii to ~25 tys. tokenów —
@@ -205,11 +207,15 @@ repo/
     │   ├── backend/
     │   ├── frontend/
     │   └── firmware/
+    ├── knowledge_base/             # L2 — problemy rozwiązane, jeden plik na problem
     ├── plans/                      # L3 — plany, briefy, specyfikacje
     │   └── archive/                # L3 — zamknięte, zachowane
     └── research/                   # L4 — dowody, badania, analizy
         └── competitors/
 ```
+
+**`docs/knowledge_base/` to nazwa domyślna** — konwencja zapisana w projekcie wygrywa,
+tak jak przy ADR niżej.
 
 **Jeden katalog `docs/adr/` jest domyślny, nie obowiązkowy.** Numeracja wspólna
 dla decyzji biznesowych i technicznych ułatwia jedno pytanie: „wszystkie
@@ -238,7 +244,7 @@ przewidywalny, konkretny koszt.
 1. **Jeden fakt — jedno miejsce.** Wszędzie indziej link. *Koszt złamania:* N kopii rozjeżdża się w N wersji.
 2. **Twierdzenie normatywne ma źródło.** Kod, ADR albo dowód L4. *Koszt:* agent powiela zmyślenie z pełną pewnością siebie.
 3. **Decyzja mieszka w ADR.** Plan i dokument techniczny opisują skutek decyzji, nie podejmują jej. *Koszt:* decyzje podjęte w planach są niewidoczne i cicho unieważniane.
-4. **Nic nie jest kasowane — jest zastępowane.** Dopisek w treści + przeniesienie pliku. *Koszt:* tracisz uzasadnienie „dlaczego nie zrobiliśmy tego tamtędy" i wracasz do odrzuconego pomysłu.
+4. **L1/L2 opisują stan obecny; historię trzyma git.** Treść nieaktualna znika z dokumentu, bez dopisków „wcześniej było X". Uzasadnienie „dlaczego nie tamtędy" mieszka w ADR (sekcja alternatyw), a ADR zastępuje się nowym ADR-em, nie edycją. Zamknięty dokument L3 i dowód L4 nie są kasowane (§2). *Koszt złamania:* agent czyta historię jako stan i buduje na nieistniejącym zachowaniu; każdy odczyt płaci tokenami za archeologię.
 5. **Każdy dokument ma datę ostatniego przeglądu (`last_reviewed`).** Nie datę utworzenia. *Koszt:* nie da się odróżnić prawdy od archeologii.
 6. **Dokument bez wpisu w mapie nie istnieje.** *Koszt:* sierota, której agent nigdy nie znajdzie, a człowiek będzie nadal aktualizował.
 7. **Zmiana kodu objętego `applies_to` unieważnia weryfikację dokumentu.** *Koszt:* kontrakt L2 opisuje system sprzed trzech kwartałów, a agent buduje na jego podstawie.

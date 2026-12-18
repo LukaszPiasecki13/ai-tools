@@ -1,6 +1,6 @@
 ---
 name: token-audit
-description: Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts.
+description: Measure where Claude Code sessions spend tokens from the local transcripts, and turn recurring mechanical work into scripts. Use when the user asks where tokens or session cost go, or to audit token usage.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.

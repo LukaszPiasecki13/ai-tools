@@ -20,7 +20,7 @@ sdlc-implement (testy najpierw, kod, static checks + testy, review kodu, E2E, do
   (`{sdlc_state} show` zwraca `next_stage`; mapowanie na akcje: [SKILL.md](./SKILL.md)). Każdy etap
   działa też samodzielnie.
 - Orkiestrator kończy pracę raportem z `sdlc-implement`. Commita ani PR nie wykonuje; po raporcie może
-  tylko zaproponować skille `commit` i `pr-description`.
+  tylko zaproponować skill `commit`.
 - Tier `trivial`: przebieg kończy się radą "implementuj bezpośrednio", bez planu. Zwykle dzieje się to
   w Kroku 0 `sdlc-context` (bez artefaktów); jeśli user obniży tier dopiero w dialogu, katalog
   `{task_dir}` zostaje (zasady: sekcja 5).

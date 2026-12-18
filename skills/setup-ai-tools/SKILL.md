@@ -1,7 +1,6 @@
 ---
 name: setup-ai-tools
-description: Automated setup for new repository - run this once in new repo to install templates and all coding rules at once.
-disable-model-invocation: true
+description: Automated setup for new repository - run this once in new repo to install templates and all coding rules at once. Use when the user asks to set up AI tools in a new repository.
 user-invocable: true
 ---
 

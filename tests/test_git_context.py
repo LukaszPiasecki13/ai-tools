@@ -1,4 +1,4 @@
-"""Tests for skills/commit/scripts/git_context.py, the one-call context for /commit and /pr.
+"""Tests for skills/commit/scripts/git_context.py, the one-call context for the commit skill.
 
 Each test builds a throwaway repository, so the results do not depend on the state of this one.
 """
@@ -134,36 +134,6 @@ class CommitMode(Repo):
         self.write("a.txt")
         self.commit_all("chore: init")
         self.assertIn("working tree clean", self.text("commit"))
-
-
-class PrMode(Repo):
-    def setUp(self) -> None:
-        super().setUp()
-        self.write("package.json", '{\n  "dependencies": {\n    "react": "^18.3.1"\n  }\n}\n')
-        self.write("src/app.ts")
-        self.commit_all("feat: init")
-        self.git("checkout", "-q", "-b", "feature/x")
-
-    def test_risk_flags_dependencies_and_template(self):
-        self.write("package.json", '{\n  "dependencies": {\n    "react": "^18.3.2",\n    "left-pad": "1.3.0"\n  }\n}\n')
-        self.write("migrations/0002_add_column.sql", "ALTER TABLE t ADD c int;\n")
-        self.write("src/auth/session.ts")
-        self.write(".github/pull_request_template.md", "## Summary\n\n## Testing\n")
-        self.commit_all("feat: add things")
-        report = self.context("pr")
-        self.assertEqual(report["base"], "main")
-        risks = {flag["risk"] for flag in report["risk_flags"]}
-        self.assertTrue({"migration", "dependencies", "auth/security"} <= risks, risks)
-        self.assertEqual(report["added_dependencies"], ["left-pad (package.json)"])
-        self.assertEqual(report["changed_dependencies"], ["react (package.json)"])
-        self.assertEqual(report["pr_template_headings"], ["## Summary", "## Testing"])
-        self.assertEqual(report["commit_count"], 1)
-
-    def test_explicit_and_missing_base(self):
-        self.assertEqual(self.context("pr", "--base", "main")["base"], "main")
-        self.assertIn("not found", self.context("pr", "--base", "nope")["error"])
-        # A skill argument that was never substituted means "no base given".
-        self.assertEqual(self.context("pr", "--base", "$ARGUMENTS")["base"], "main")
 
 
 class OutsideARepo(unittest.TestCase):

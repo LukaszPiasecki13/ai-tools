@@ -16,10 +16,11 @@ robocza), L4 (dowody). Nie jest to skrót jakości: różnią się wymaganymi
 polami front-matter (patrz komentarze wyżej i METADATA.md) i tym, na co
 kładziesz nacisk w treści — nie strukturą pliku.
 
-Cztery szablony, które MAJĄ własną, odrębną formę i zostają osobno:
-PRODUCT, CONTEXT, adr, KNOWLEDGE-MAP. Wszystko inne — opis modułu, kontrakt
-API, runbook, specyfikacja zadania, notatka z badania, eksperyment — zaczyna
-się od tego pliku. Jeśli po kilku użyciach ten sam kształt sekcji powtarza się
+Dedykowane szablony mają pierwszeństwo: CONTEXT, adr, KNOWLEDGE-MAP (własna
+forma) oraz module, procedure, troubleshooting (szkielety typów, STYLE.md §2).
+Ten plik jest dla reszty: kontrakt API, referencja sprzętowa, specyfikacja
+zadania, notatka z badania, eksperyment. Treść L2 pisz wg STYLE.md (suche
+fakty, stan obecny); L3 i L4 mogą opisywać zamiar i datowany dowód. Jeśli po kilku użyciach ten sam kształt sekcji powtarza się
 w kółko dla jednego typu dokumentu, to jest sygnał, żeby wydzielić dla niego
 osobny szablon — nie zanim to się stanie.
 
@@ -29,14 +30,13 @@ Test kontrolny tytułu: to PYTANIE, na które dokument odpowiada, nie temat.
 
 # <Tytuł>
 
-<!-- Jedno-dwa zdania: po co ten dokument istnieje i kto go potrzebuje. -->
+<!-- Jedno zdanie: na jakie pytanie odpowiada dokument. Bez wstępu i motywacji. -->
 
 ## Kontekst
 
 <!--
-Skąd się to wzięło. Dla L2: jaki problem rozwiązuje ten fragment systemu.
-Dla L3: co wywołało to zadanie. Dla L4: co skłoniło do tego badania.
-Fakty i ograniczenia z linkiem do źródła — nie uzasadnienie wyboru (to niżej).
+Tylko L3/L4: co wywołało zadanie albo badanie. Dla L2 sekcję usuń — zakres
+mieści się w zdaniu pod tytułem, a uzasadnienie wyboru to link do ADR.
 -->
 
 ## <Właściwa treść — nazwij sekcję pytaniem, na które odpowiada>
@@ -49,7 +49,7 @@ L2 (kontrakt / moduł / interfejs):
   • Co to gwarantuje, czego NIE gwarantuje
   • Niezmienniki — warunki, które muszą być prawdą, a kod ich nie wymusza
   • Publiczny interfejs z linkiem do kodu: [`plik.py#L42`](../../src/plik.py#L42)
-  • Dlaczego tak, a nie prościej — z linkiem do ADR, jeśli istnieje
+  • Uzasadnienie wyboru — wyłącznie link do ADR, bez akapitu
 
 L3 (specyfikacja zadania / plan / brief):
   • W zakresie / poza zakresem — obie listy, nie tylko pierwsza
@@ -66,8 +66,8 @@ L4 (badanie / dowód / analiza):
 ## Otwarte punkty / znane ograniczenia
 
 <!--
-Co jest niedokończone albo niepewne w chwili `last_reviewed`. Pusta sekcja jest
-podejrzana — zwykle znaczy, że nikt nie szukał.
+Co jest niedokończone albo niepewne w chwili `last_reviewed`. Gdy nic — usuń
+sekcję (STYLE.md S9), ale najpierw faktycznie poszukaj.
 -->
 
 ## Powiązania

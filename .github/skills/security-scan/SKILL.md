@@ -1,6 +1,6 @@
 ---
 name: security-scan
-description: Audit the current changes against the OWASP security checklist in an isolated subagent.
+description: Audit the current changes against the OWASP security checklist in an isolated subagent. Use when the user asks for a security scan, audit or review of their changes.
 ---
 
 <!-- GENERATED FILE - DO NOT EDIT.
