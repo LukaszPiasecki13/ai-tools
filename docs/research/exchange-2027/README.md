@@ -1,4 +1,4 @@
-# Marco Polo exchange 2027/28: biology at four partner universities (plus a quick review of the rest)
+# Marco Polo exchange 2027/28: biology at five partner universities (plus a quick review of the rest)
 
 An overview for a Campus Fryslân (CF) **Global Responsibility & Leadership** student picking a
 Marco Polo destination for the Fall 2027 minor semester. The focus is biology courses, specifically
@@ -14,20 +14,20 @@ mostly not published yet, so most dates below are the **2026 pattern** and are l
 
 ## The short answer
 
-| | Newcastle (AU) | Wellington (NZ) | Fudan (CN) | HKUST (HK) |
-|---|---|---|---|---|
-| Marco Polo spots | **1** | **1** | **1** | **2** |
-| Host term that matches the CF fall minor | Semester 2 | Trimester 2 | Fall semester | Fall term |
-| Approx. dates | mid-Aug – late Nov *(2026 pattern)* | ~5 Jul – early Nov 2027 | 30 Aug – 9 Jan *(2026/27 calendar)* | late Aug – 19 Dec *(2026 pattern)* |
-| Length | ~15 weeks incl. exams | ~18 weeks incl. exams | 18 weeks (16 teaching + 2 exam) | 13 teaching weeks + 2 exam weeks |
-| English-taught biology that fits you | Some (marine/coastal, conservation); assume 2nd-year ecology (advisory only) | Strong in marine, but BIOL 271 needs 60 pts **including BIOL 114** (Trimester 2, 2027 catalogue) | **Thin**: ~10 relevant of 142 English courses | **Strongest**: ocean science, ecology, health |
-| Courses across faculties? | Yes (health may be restricted) | Yes, with a restriction list | Yes, if online registration succeeds | Yes, if places and prerequisites allow |
-| Student housing | **Not guaranteed** | **Disputed**: VUW pages and partner sheets differ | **None on campus**: private housing only | **Guaranteed** and expected |
-| English test | IELTS 6.0 (each band 6.0) / TOEFL 70 / Duolingo 110, or a B2 letter | IELTS 6.0, no band below 5.5 | TOEFL iBT 90 / IELTS 6.5 (no band below 6.0) | Proof not normally required; expected level IELTS 6.0 / TOEFL iBT 80 |
-| Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | GPA not found; nominate by 15 Apr, apply by 1 May 2027 | **GPA 3.0/4.0**; nominate by 10 Apr, apply by 21 Apr | HKUST application window early Feb – 31 Mar *(2026 pattern)*; expects 2 completed years of study |
-| Est. cost per semester, zł (no flights) | **24,100–38,500** (visa ≈ 5,600 zł; ≈ 6,800 zł if the full A$2,500 applies) | **16,100–28,300** flatting; **24,100–27,200** hall *(hall inputs unverified)* | **15,300–25,000** (X2 visa not included) | **22,000–29,800** (visa, hall and insurance inside) |
-| Global-health-type courses | None found for undergraduates | **HLWB 201 Global Health and Wellbeing** (15 pt) exists, but it is **Trimester 1 only** and needs 30 pts of HLWB 101–110; the realistic options are HLWB 103 and 109 | 2 public-health courses (1–2 credits) | Population Health, Environment and Health, Microbiology |
-| Housing outside the university | Hard (tight market; on-campus not guaranteed) | Moderate | Required; many short-stay options at a premium | Only with special approval |
+| | Newcastle (AU) | Wellington (NZ) | Fudan (CN) | HKUST (HK) | Monash (AU) |
+|---|---|---|---|---|---|
+| Marco Polo spots | **1** | **1** | **1** | **2** | **1** |
+| Host term that matches the CF fall minor | Semester 2 | Trimester 2 | Fall semester | Fall term | Semester 2 |
+| Approx. dates | mid-Aug – late Nov *(2026 pattern)* | ~5 Jul – early Nov 2027 | 30 Aug – 9 Jan *(2026/27 calendar)* | late Aug – 19 Dec *(2026 pattern)* | ~late Jul – Nov *(unverified; on-campus contract about 9 Jul – 6 Dec)* |
+| Length | ~15 weeks incl. exams | ~18 weeks incl. exams | 18 weeks (16 teaching + 2 exam) | 13 teaching weeks + 2 exam weeks | not verified |
+| English-taught biology that fits you | Some (marine/coastal, conservation); assume 2nd-year ecology (advisory only) | Strong in marine, but BIOL 271 needs 60 pts **including BIOL 114** (Trimester 2, 2027 catalogue) | **Thin**: ~10 relevant of 142 English courses | **Strongest**: ocean science, ecology, health | **Unconfirmed.** BIO3021 Marine Biology runs in **Semester 1** (February field course), so it is not a fall option. No relevant Semester 2 unit confirmed |
+| Courses across faculties? | Yes (health may be restricted) | Yes, with a restriction list | Yes, if online registration succeeds | Yes, if places and prerequisites allow | Per-unit "open to exchange" flag; 4th-year honours mostly closed |
+| Student housing | **Not guaranteed** | **Disputed**: VUW pages and partner sheets differ | **None on campus**: private housing only | **Guaranteed** and expected | **Not guaranteed** (Clayton halls were full for Semester 2 2026) |
+| English test | IELTS 6.0 (each band 6.0) / TOEFL 70 / Duolingo 110, or a B2 letter | IELTS 6.0, no band below 5.5 | TOEFL iBT 90 / IELTS 6.5 (no band below 6.0) | Proof not normally required; expected level IELTS 6.0 / TOEFL iBT 80 | IELTS 6.5 (no band below 6.0), or a C1 certificate from the home institution *(search excerpt of the official page)* |
+| Minimum GPA / partner deadline | GPA 2.0/4.0; apply by 30 April | GPA not found; nominate by 15 Apr, apply by 1 May 2027 | **GPA 3.0/4.0**; nominate by 10 Apr, apply by 21 Apr | HKUST application window early Feb – 31 Mar *(2026 pattern)*; expects 2 completed years of study | GPA not found; apply by 1 April 2027 |
+| Est. cost per semester, zł (no flights) | **24,100–38,500** (visa ≈ 5,600 zł; ≈ 6,800 zł if the full A$2,500 applies) | **16,100–28,300** flatting; **24,100–27,200** hall *(hall inputs unverified)* | **15,300–25,000** (X2 visa not included) | **22,000–29,800** (visa, hall and insurance inside) | Housing alone ≈ 20,000–25,700 zł; **total not computed** |
+| Global-health-type courses | None found for undergraduates | **HLWB 201 Global Health and Wellbeing** (15 pt) exists, but it is **Trimester 1 only** and needs 30 pts of HLWB 101–110; the realistic options are HLWB 103 and 109 | 2 public-health courses (1–2 credits) | Population Health, Environment and Health, Microbiology | None confirmed at undergraduate level (the global health units found are postgraduate) |
+| Housing outside the university | Hard (tight market; on-campus not guaranteed) | Moderate | Required; many short-stay options at a premium | Only with special approval | Likely needed; not researched |
 
 **Suggestion** (my judgement, not a CF rule): for your interests, rank **HKUST first**. It has the
 widest English-taught marine, ecology and health catalogue, guaranteed housing and two spots.
@@ -54,6 +54,13 @@ requisite does), and your ecology coursework covers much of it. Its real drawbac
 - housing is not guaranteed;
 - fewer relevant courses than HKUST;
 - one spot.
+
+**Monash** (added after the slide list; 1 spot) goes **fourth, provisionally**. Its official pages were
+blocked for me, so this rests on search excerpts. The one marine course I found, BIO3021, runs in Semester 1,
+on-campus housing is not guaranteed, the English bar is higher (IELTS 6.5), and I confirmed no relevant
+Semester 2 biology or global health unit. It would move up, possibly above Newcastle, if the 2027 handbook
+shows suitable units marked open to exchange. I put it above Fudan because Fudan has no on-campus housing,
+the highest GPA bar and thin biology, but Fudan has more confirmed relevant courses, so this order is close.
 
 Pick **Fudan** only if China itself is the priority. For biology it is the weakest of the four, and it has no on-campus housing and the highest GPA bar (3.0).
 You may list up to three choices.
@@ -348,6 +355,33 @@ Watch the exclusions: LIFS 1020 excludes LIFS 2060 (Biodiversity), so you would 
 between them. Closed or hard for you: OCES 2005 (majors only), OCES 4204/4301/4203 (year 3–4 majors only), and
 courses that need university chemistry, physics or programming (OCES 2002, 2003, 3301).
 
+## Monash University, Melbourne, Australia (1 spot)
+
+Added after the slide list. **Monash's own pages return 403 to my tools**, so everything below is from search
+excerpts of its pages or third-party copies, and none of it is from the 2027 exchange fact sheet.
+Read that fact sheet before relying on any of it.
+
+- **Term and deadline.** Semester 2 runs roughly July–November. The exchange application deadline for
+  Semester 2 2027 is **1 April 2027**, and the on-campus contract runs about 9 July – 6 December
+  ([key dates](https://www.monash.edu/study-abroad/inbound/apply/key-dates), via search). The exact teaching
+  weeks and orientation date were not found. Check them against UG's resit window (to 9 July 2027), as with
+  Wellington.
+- **English.** IELTS Academic 6.5 with no band below 6.0, or a certificate of English from the home institution at
+  C1 ([English requirements](https://www.monash.edu/study-abroad/inbound/apply/english-requirements), via search). The TOEFL
+  line on the page was unclear. This is higher than Newcastle (6.0), so ask CF whether it can issue the C1 certificate.
+- **Courses.** Each handbook unit carries an "open to exchange or study abroad" flag, and 4th-year honours units
+  are usually closed. **BIO3021 Marine Biology** is a third-year Clayton unit with a compulsory February field
+  course and 12 points of level-2 biology as the prerequisite, so it is a Semester 1 unit and not a fall
+  option for you. I found no Semester 2 undergraduate global health unit; the global health units I found
+  (e.g. MPH5251) are postgraduate. BMS1042 (public health principles, Semester 2 Clayton in the 2020 handbook)
+  may be worth a look, but I have not seen current prerequisites or exchange status.
+- **Housing.** Not guaranteed. A Monash Google Sites page says applications for the Clayton halls were closed
+  for Semester 2 2026 because of demand. Monash's cost-of-living page gives **A$350–450 per week** on campus
+  (undated). For about 21 weeks that is A$7,350–9,450, roughly **20,000–25,700 zł for housing alone**.
+  Visa, OSHC and living costs are not included, and I did not compute a full total.
+- **Fit.** Monash is a large research university, so a wide English-language science catalogue is likely, but I
+  could not confirm a single suitable fall unit. It is a long shot for biology until the 2027 handbook says otherwise.
+
 ## Budget in PLN (one semester)
 
 **Exchange rates** (NBP mid rates, 3 December 2026, from [api.nbp.pl](https://api.nbp.pl/)):
@@ -475,20 +509,19 @@ University of Geneva is the one to ask about (it is a global-health hub, but its
 
 | Route | Deadline | Notes |
 |---|---|---|
-| Marco Polo (outside Europe) | **3 January 2027** | **16 universities**: 24 spots on the slide list, plus **Monash** (added later; its number of spots is not in the slides) |
+| Marco Polo (outside Europe) | **3 January 2027** | 16 universities, 25 spots in total (the slide list had 15 universities and 24 spots; Monash, 1 spot, was added later) |
 | Erasmus+ (Europe) | 14 February 2027 (window 25 Jan – 14 Feb) | 20 universities, 33 spots; grant €330–390 per month |
 | Erasmus+ ICM (non-EU) | February 2027 (TBD) | Published early 2027; tuition waiver, some grants; needs faculty nomination |
 | Free mover | own arrangement | You pay tuition at the host; **no grants**; extra fees possible |
 | Internship + courses | 1 April 2027 (recommended) | NL or abroad; BoEx approval and an internship plan |
 | Personal minor (NL) / University minor or pre-master | 1 April 2027 / May–July 2027 | University minors need no BoEx approval |
 
-### The other 12 Marco Polo partners
+### The other 11 Marco Polo partners
 
 "Fit" is my read of what I found. Most course lists are not published until summer 2027.
 
 | University | Spots | Term and language | Fit for biology / ecology / health | Watch out for |
 |---|---|---|---|---|
-| **Monash** (Melbourne, Australia) — *added after the slide list* | **not given** | Semester 2 runs roughly July–November (search excerpt; exact 2027 dates not read). Apply by **1 April 2027** for Semester 2 per Monash's key-dates page (excerpt). English | Science and health courses exist, but I found **no confirmed biology or global health unit** open to exchange students. A third-party list names BIO3021 Marine Biology (third year; exchange availability **unconfirmed**). Each Monash unit has an "open to exchange" flag in the handbook; 4th-year honours units are usually closed | Monash's pages return 403 to my tools, so nothing here is from the 2027 fact sheet. **On-campus housing is not guaranteed**: Clayton halls were closed for Semester 2 2026 because of demand (a Monash Google Sites page, not the official page); contract about 9 Jul – 6 Dec; Monash's cost-of-living page gives A$350–450 per week on campus (undated). That is about 7,350–9,450 A$ for 21 weeks, roughly 20,000–25,700 zł for housing alone, **before** visa, OSHC and living. Cost level is likely close to Newcastle (my guess) |
 | **Dalhousie** (Canada) | 1 | Fall about 8 Sep – 11 Dec (2026 pattern), English | **Marine biology: strong.** Courses include BIOL 3761 Marine Ecology (fall) and OCEA 2002 The Blue Planet (no prerequisite) | **Fall-only exchange students are not eligible for residence**. Biology majors need six core 2000-level courses; check prerequisites. Dalhousie's own deadline: 1 May |
 | **National Taiwan University** | 3 | Fall Sep–Dec. Most courses in Mandarin, but 1,800+ English-taught classes | **Biology: good.** College of Life Science offers "a diverse" set of English bio-related courses | Dorm: **not guaranteed** (NTU's own exchange page). NTU's engineering faculty says English-taught courses are mostly graduate level, so check the undergraduate list. English: about TOEFL 72 / IELTS 5.5 |
 | **Gadjah Mada** (Indonesia) | 4 | Fall Aug–Dec. English programmes | English offer: economics, management, international relations, public policy, **environmental geography**. No biology or public health found | Medicine and dentistry are not open. Most spots of any partner |
@@ -518,7 +551,7 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 
 ### Quick verdict
 
-- **Monash** is the fifth Australian-or-NZ option, but I could not confirm any biology or global health course for exchange students, so it is not ranked. Read its 2027 fact sheet and handbook "open to exchange" flags first.
+- **Monash** is covered in its own section above and ranked fourth, provisionally.
 - **Best alternatives to the four for your interests:**
   1. **National Taiwan University** (3 spots, English life-science courses).
   2. **Dalhousie** (marine biology, but you would need to find your own housing).
@@ -528,7 +561,7 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 
 ## Questions to bring to the CF exchange team (Q&A, 10 December)
 
-1. **How many places does Monash have, and is it a central MFE place or a CF agreement?** It was added after the slide list.
+1. **Is Monash a central MFE place or a CF agreement,** and can CF issue the C1 English certificate it accepts?
 2. **Which of the four are central MFE places and which are CF agreements?** It changes who
    nominates you and possibly the deadlines.
 3. **How many host credits count as 30 EC** at each partner? For example 40 UON units,
@@ -563,7 +596,7 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 - Not researched: Thapar, NTUST, Åbo Akademi, Graz, Poitiers, Eötvös Loránd; Korea University and
   Gadjah Mada have no biology or housing detail.
 - Global health at the other partners (Geneva, Yonsei, NTU) was not verified.
-- **Monash** was added after the slide list: its number of spots, term dates, English test, housing rules and courses are **not verified** (its pages return 403 to my tools; the facts above are search excerpts).
+- **Monash** was added after the slide list (1 spot, per the user). Its term dates, English test, housing rules and courses are **not verified** (its pages return 403 to my tools; everything is from search excerpts), and its ranking is provisional.
 
 ## Verification log (second pass + independent review, 3 December 2026)
 
@@ -598,4 +631,4 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 | Newcastle has no undergraduate global health course | ⚠️ Not found (absence of evidence) | UON course pages via search |
 | NTU: housing not guaranteed; English TOEFL 72 / IELTS 5.5 | ✅ Confirmed (corrected after review) | isss.ntu.edu.tw |
 | Other partners (Dalhousie, Gadjah Mada, Yonsei, Korea, Tohoku, Presidency, Colombia, Turku, Jagiellonian, Geneva) | ⚠️ Partial, search excerpts and partner fact sheets; Gadjah Mada, Korea, Presidency, Antioquia, Javeriana, Thapar, NTUST and the Erasmus+ grant amount were not independently checked | see the table |
-| Monash: Semester 2 exchange deadline 1 Apr 2027; on-campus about 9 Jul – 6 Dec; A$350–450 per week | ⚠️ Search excerpts only; official pages blocked (403); spots unknown | Monash key-dates and cost-of-living pages via search |
+| Monash: 1 spot (told by the user); Semester 2 deadline 1 Apr 2027; IELTS 6.5; BIO3021 runs in Semester 1; on-campus about 9 Jul – 6 Dec and A$350–450 per week | ⚠️ Search excerpts only; official pages blocked (403) | Monash key-dates, English-requirements, handbook and cost-of-living pages via search |
