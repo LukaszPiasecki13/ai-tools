@@ -475,19 +475,20 @@ University of Geneva is the one to ask about (it is a global-health hub, but its
 
 | Route | Deadline | Notes |
 |---|---|---|
-| Marco Polo (outside Europe) | **3 January 2027** | 15 universities, 24 spots in total |
+| Marco Polo (outside Europe) | **3 January 2027** | **16 universities**: 24 spots on the slide list, plus **Monash** (added later; its number of spots is not in the slides) |
 | Erasmus+ (Europe) | 14 February 2027 (window 25 Jan – 14 Feb) | 20 universities, 33 spots; grant €330–390 per month |
 | Erasmus+ ICM (non-EU) | February 2027 (TBD) | Published early 2027; tuition waiver, some grants; needs faculty nomination |
 | Free mover | own arrangement | You pay tuition at the host; **no grants**; extra fees possible |
 | Internship + courses | 1 April 2027 (recommended) | NL or abroad; BoEx approval and an internship plan |
 | Personal minor (NL) / University minor or pre-master | 1 April 2027 / May–July 2027 | University minors need no BoEx approval |
 
-### The other 11 Marco Polo partners
+### The other 12 Marco Polo partners
 
 "Fit" is my read of what I found. Most course lists are not published until summer 2027.
 
 | University | Spots | Term and language | Fit for biology / ecology / health | Watch out for |
 |---|---|---|---|---|
+| **Monash** (Melbourne, Australia) — *added after the slide list* | **not given** | Semester 2 runs roughly July–November (search excerpt; exact 2027 dates not read). Apply by **1 April 2027** for Semester 2 per Monash's key-dates page (excerpt). English | Science and health courses exist, but I found **no confirmed biology or global health unit** open to exchange students. A third-party list names BIO3021 Marine Biology (third year; exchange availability **unconfirmed**). Each Monash unit has an "open to exchange" flag in the handbook; 4th-year honours units are usually closed | Monash's pages return 403 to my tools, so nothing here is from the 2027 fact sheet. **On-campus housing is not guaranteed**: Clayton halls were closed for Semester 2 2026 because of demand (a Monash Google Sites page, not the official page); contract about 9 Jul – 6 Dec; Monash's cost-of-living page gives A$350–450 per week on campus (undated). That is about 7,350–9,450 A$ for 21 weeks, roughly 20,000–25,700 zł for housing alone, **before** visa, OSHC and living. Cost level is likely close to Newcastle (my guess) |
 | **Dalhousie** (Canada) | 1 | Fall about 8 Sep – 11 Dec (2026 pattern), English | **Marine biology: strong.** Courses include BIOL 3761 Marine Ecology (fall) and OCEA 2002 The Blue Planet (no prerequisite) | **Fall-only exchange students are not eligible for residence**. Biology majors need six core 2000-level courses; check prerequisites. Dalhousie's own deadline: 1 May |
 | **National Taiwan University** | 3 | Fall Sep–Dec. Most courses in Mandarin, but 1,800+ English-taught classes | **Biology: good.** College of Life Science offers "a diverse" set of English bio-related courses | Dorm: **not guaranteed** (NTU's own exchange page). NTU's engineering faculty says English-taught courses are mostly graduate level, so check the undergraduate list. English: about TOEFL 72 / IELTS 5.5 |
 | **Gadjah Mada** (Indonesia) | 4 | Fall Aug–Dec. English programmes | English offer: economics, management, international relations, public policy, **environmental geography**. No biology or public health found | Medicine and dentistry are not open. Most spots of any partner |
@@ -517,6 +518,7 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 
 ### Quick verdict
 
+- **Monash** is the fifth Australian-or-NZ option, but I could not confirm any biology or global health course for exchange students, so it is not ranked. Read its 2027 fact sheet and handbook "open to exchange" flags first.
 - **Best alternatives to the four for your interests:**
   1. **National Taiwan University** (3 spots, English life-science courses).
   2. **Dalhousie** (marine biology, but you would need to find your own housing).
@@ -526,19 +528,20 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 
 ## Questions to bring to the CF exchange team (Q&A, 10 December)
 
-1. **Which of the four are central MFE places and which are CF agreements?** It changes who
+1. **How many places does Monash have, and is it a central MFE place or a CF agreement?** It was added after the slide list.
+2. **Which of the four are central MFE places and which are CF agreements?** It changes who
    nominates you and possibly the deadlines.
-2. **How many host credits count as 30 EC** at each partner? For example 40 UON units,
+3. **How many host credits count as 30 EC** at each partner? For example 40 UON units,
    60 VUW points (if 1 point = 0.5 EC), 15 HKUST credits, and ? Fudan credits.
-3. **Wellington's Trimester 2 starts around 5 July 2027, but UG resits run to 9 July 2027.** Can I
+4. **Wellington's Trimester 2 starts around 5 July 2027, but UG resits run to 9 July 2027.** Can I
    leave before CF's year-2 resits, and does CF accept a minor that ends in early November?
-4. **Can the CEFR B2 letter for Newcastle come from CF,** and is the Netherlands on UON's list?
-5. **Has any CF student recently been housed by Wellington?** Its guarantee is not confirmed.
-6. **Will Marco Polo grant amounts be known before 3 January?**
-7. **How does CF express my grade average on a 4.0 scale?** Fudan requires GPA 3.0, Newcastle 2.0.
-8. **Can I apply to Marco Polo and Erasmus+ in the same year?** The Erasmus+ window opens 25 January, a week after Marco Polo results.
-9. **Will CF cover or reimburse any visa costs?** Newcastle's visa alone is about 5,600–6,800 zł.
-10. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
+5. **Can the CEFR B2 letter for Newcastle come from CF,** and is the Netherlands on UON's list?
+6. **Has any CF student recently been housed by Wellington?** Its guarantee is not confirmed.
+7. **Will Marco Polo grant amounts be known before 3 January?**
+8. **How does CF express my grade average on a 4.0 scale?** Fudan requires GPA 3.0, Newcastle 2.0.
+9. **Can I apply to Marco Polo and Erasmus+ in the same year?** The Erasmus+ window opens 25 January, a week after Marco Polo results.
+10. **Will CF cover or reimburse any visa costs?** Newcastle's visa alone is about 5,600–6,800 zł.
+11. **Does the BoEx accept 1000-level host courses** (e.g. HKUST OCES 1001, LIFS 1020) in a
    third-year minor, or does it expect a minimum level?
 
 ## Gaps in this note
@@ -560,6 +563,7 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 - Not researched: Thapar, NTUST, Åbo Akademi, Graz, Poitiers, Eötvös Loránd; Korea University and
   Gadjah Mada have no biology or housing detail.
 - Global health at the other partners (Geneva, Yonsei, NTU) was not verified.
+- **Monash** was added after the slide list: its number of spots, term dates, English test, housing rules and courses are **not verified** (its pages return 403 to my tools; the facts above are search excerpts).
 
 ## Verification log (second pass + independent review, 3 December 2026)
 
@@ -594,3 +598,4 @@ Jena, Heidelberg, Köln, Würzburg and Iași. The more English-friendly ones are
 | Newcastle has no undergraduate global health course | ⚠️ Not found (absence of evidence) | UON course pages via search |
 | NTU: housing not guaranteed; English TOEFL 72 / IELTS 5.5 | ✅ Confirmed (corrected after review) | isss.ntu.edu.tw |
 | Other partners (Dalhousie, Gadjah Mada, Yonsei, Korea, Tohoku, Presidency, Colombia, Turku, Jagiellonian, Geneva) | ⚠️ Partial, search excerpts and partner fact sheets; Gadjah Mada, Korea, Presidency, Antioquia, Javeriana, Thapar, NTUST and the Erasmus+ grant amount were not independently checked | see the table |
+| Monash: Semester 2 exchange deadline 1 Apr 2027; on-campus about 9 Jul – 6 Dec; A$350–450 per week | ⚠️ Search excerpts only; official pages blocked (403); spots unknown | Monash key-dates and cost-of-living pages via search |
