@@ -55,7 +55,9 @@ Answer the open questions in section 9 first, because they can reorder this.
 
 **Rates:** NBP mid rates of 23 December 2026 ([api.nbp.pl](https://api.nbp.pl/)). Currency moves, so treat
 every zł figure as about ±10%. All figures are **one semester, excluding flights**, assuming an **EU passport**.
-UG tuition is paid regardless; none of the hosts below charge you tuition (CF slides).
+**No tuition is included anywhere in this note.** You told me you do not pay tuition, and under Marco Polo the host
+universities waive theirs (CF slides). The CF slides say UG tuition is still paid in general; that does not apply to you
+by your own statement.
 
 | Country | University | Est. cost (zł) | What is inside | How solid |
 |---|---|---|---|---|
@@ -349,7 +351,7 @@ needs a check with your programme (my inference).
 | Route | Deadline | What it is |
 |---|---|---|
 | Erasmus+ ICM (non-EU) | February 2027 (to be published) | Tuition waiver, some grants; needs faculty nomination |
-| Free mover | own arrangement | You pay tuition at the host, **no grants**; extra fees possible. Any university, so also any with a better biology match |
+| Free mover | own arrangement | You pay tuition at the host (the one route here where tuition would come back), **no grants**; extra fees possible. Any university, so also any with a better biology match |
 | Internship + courses | 1 April 2027 (recommended) | In the Netherlands or abroad; BoEx approval and an internship plan |
 | Personal minor (NL) | 1 April 2027 | Courses chosen with CF and the BoEx |
 | University minor or pre-master | May–July 2027 | University minors need no BoEx approval |
