@@ -11,6 +11,11 @@ per country, whether student housing exists, and what an exchange student gets b
 field trips and labs, student life and support, travel and culture). **New Zealand, Australia and Hong Kong
 get the depth; the rest get a quick scan.** Monash (1 spot) is included.
 
+**Your latest answers (applied in this update).** Guaranteed housing is **not a must**; easier first-year
+courses are fine (you have some basics); you want **all semester start dates** and **all options** listed, and a
+**short flight price**. I read "all options" as every CF route: all 16 Marco Polo universities, all 20 Erasmus+
+partners, ICM, free mover, internship and personal minor (section 7). Tell me if you meant something narrower.
+
 **Evidence labels.** ✅ read in an official document or handbook (a partner university's hosted copy of an official
 sheet still counts). ⚠️ seen only in a search excerpt or a third-party page. ❓ not found or not researched.
 Nothing marked ❓ is guessed. An independent reviewer re-checked this note on 26 December and its corrections are applied.
@@ -26,16 +31,20 @@ not only on how good it sounds.
 | Rank | University | Why | What could sink it |
 |---|---|---|---|
 | 1 | **Wellington** (NZ) | I could confirm, from the 2027 catalogue, a full **biology + disease + biodiversity + climate** set running in the right term with **no prerequisites** (section 3) | Classes start ~5 July 2027, overlapping UG resits to 9 July. Housing guarantee disputed. Visa about NZ$950. Exchange eligibility per course not confirmed |
-| 2 | **HKUST** (HK) | Widest catalogue: marine biology, ecology, **energy** and **climate** courses, health courses. **Housing guaranteed**; HKUST publishes its fees and a living-cost range | I could not confirm **which term** each course runs in. Some marine courses are closed to non-majors. The Fall 2027 course list appears only ~1 month before the start |
-| 3 | **Monash** (AU) | Its 2027 handbook shows **Semester 2 Clayton units flagged open to exchange students**: *Life on Earth* and *Life in the environment* (biology), *Changing environments and climates* and *Impacts and adaptations* (climate), *Microbes in health and disease* (section 4) | Housing **not guaranteed**. Higher English bar (IELTS 6.5). The only epidemiology and global-health units run at the Caulfield campus. No energy unit in Semester 2. Full costs not computed |
+| 2 | **Monash** (AU) | Its 2027 handbook shows **Semester 2 Clayton units flagged open to exchange students**: *Life on Earth* and *Life in the environment* (biology), *Changing environments and climates* and *Impacts and adaptations* (climate), *Microbes in health and disease* (section 4). Classes start about **26 July**, after UG resits end | Housing **not guaranteed**. Higher English bar (IELTS 6.5). The only epidemiology and global-health units run at the Caulfield campus. No energy or marine unit in Semester 2. Full costs not computed |
+| 3 | **HKUST** (HK) | Widest catalogue: marine biology, ecology, **energy** and **climate** courses, health courses. Housing guaranteed (no longer decisive); HKUST publishes its fees and a living-cost range | I could not confirm **which term** each course runs in. Some marine courses are closed to non-majors. The Fall 2027 course list appears only ~1 month before the start |
 | 4 | **Newcastle** (AU) | Climate and energy courses exist (one online); estuarine ecology with a field trip | Everything is from older course pages (2019–2025), none read in the 2027 handbook. Biology list thin, no undergraduate health course found. Housing not guaranteed |
 | — | The other 12 | Quick scan in section 6 | National Taiwan University is the best of them for biology |
 
-HKUST versus Monash is **close**. HKUST wins on housing and on breadth; Monash wins on how well its course list
-is confirmed. The order depends on how much the housing guarantee matters to you (question 2 in section 7).
+**What changed after your answers.** Since housing is not a must, HKUST lost its main edge and Monash moved from
+3rd to 2nd. Monash and HKUST are still **close**: Monash wins on how well its course list is confirmed (and starts
+after UG resits); HKUST wins on breadth (marine, energy, ecology, health) and on cost certainty. Because you accept
+first-year courses, the "no prerequisite" lists at Wellington and Monash are enough for you, and HKUST's
+introductory courses (LIFS 1010, ENVR 1150) count as well. Any order of these three is defensible.
 
-CF lets you list **up to three** choices. My suggestion is **Wellington, HKUST and Monash**, with Newcastle as the
-fallback. Answer the open questions in section 7 first, because they can reorder this.
+CF lets you list **up to three** choices. My suggestion is **Wellington, Monash and HKUST**, with Newcastle as the
+fallback. I do not know whether the order of your three choices matters to CF (question for CF in section 9).
+Answer the open questions in section 9 first, because they can reorder this.
 
 ## 2. Costs per country
 
@@ -123,8 +132,10 @@ New Zealand are an extra cost.
 
 ### Newcastle (1 spot)
 
-**Term.** Semester 2: classes from about mid-August to mid-November, exams to late November
-(2026 pattern; 2027 not published). **Entry:** GPA 2.0 of 4.0; apply by 30 April; IELTS 6.0 (each band) or a
+**Term.** Semester 2 2027: classes most likely from **16 August** (Welcome Week 9–13 August), teaching to 12 November,
+exams 15–26 November (⚠️ a third-party guide and an older UON page; another search excerpt of UON's 2027 calendar
+transcript shows teaching weeks of 21 June – 8 November, which I could not reconcile because the official PDF
+blocks my tools, so **check it with UON**). **Entry:** GPA 2.0 of 4.0; apply by 30 April; IELTS 6.0 (each band) or a
 CEFR B2 letter, if the Netherlands is on UON's list (❓). Details in [README.md](README.md).
 
 **Courses.** I could not read UON's 2027 handbook (the site blocks my tools), so the list comes from course pages dated
@@ -156,7 +167,9 @@ Monash's study-abroad pages block my tools (403), but its **2027 unit handbook i
 list below is ✅ from the handbook, including the "study abroad unit" flag that marks a unit as open to
 exchange students. The term, deadline, English and housing statements are ⚠️ search excerpts.
 
-**Term and entry.** Semester 2 runs roughly July to November. The exchange application deadline for
+**Term and entry.** Semester 2 2027 teaching runs **26 July – 19 November 2027**, census date 1 September
+([official census-dates page](https://www.monash.edu/students/admin/enrolments/dates/census/tabs-census-dates-and-teaching-periods/2027-census-dates-and-teaching-periods)
+via search excerpt ⚠️; I did not find the exam dates). The exchange application deadline for
 Semester 2 2027 is **1 April 2027**; on-campus contract about 9 July – 6 December. English: IELTS Academic 6.5
 with no band below 6.0, or a C1 certificate from the home institution (higher than Newcastle). Units are **6
 credit points** each; I did not confirm the exchange load (ask Monash Abroad; it is in the 2027 exchange fact
@@ -196,8 +209,10 @@ open to exchange students, but it has no marine or energy course and no guarante
 
 ## 5. Hong Kong: HKUST (2 spots), in depth
 
-**Term.** Fall term 1 September – 19 December in 2026, 13 teaching weeks plus exams (2027 not published);
-arrival 27 August in 2026. The term starts a few days before UG's 6 September 2027 start, which should not matter because the minor replaces that semester. **Load:** 12–18 credits, mostly 3-credit courses, so 4–6 courses.
+**Term.** Fall 2027 is **provisionally 1 September – 18 December 2027**, 13 teaching weeks (HKUST registry's
+[2026–27 calendar PDF](https://registry.hkust.edu.hk/calendar_dates/dates26-27confirmed.pdf) lists it as
+"Academic Year 2027-28 (Provisional)", via search ⚠️); in 2026 the term was 1 September – 19 December with arrival
+on 27 August. The term starts a few days before UG's 6 September 2027 start, which should not matter because the minor replaces that semester. **Load:** 12–18 credits, mostly 3-credit courses, so 4–6 courses.
 **Eligibility:** two completed years of study and nomination by CF. HKUST's Office of Global Learning assists with the visa. **English:** expected level IELTS 6.0, or TOEFL iBT 80 for tests before 21 January 2026 and 4.5 on the new scale
 after it; proof not normally required. **Open schools:** Science, Engineering, Business and Management,
 Humanities and Social Science, Interdisciplinary Studies. The course list is confirmed about **one month before
@@ -258,28 +273,117 @@ does not exist.
 | **Thapar** (India) | 1 | ❓ not researched | ❓ | |
 | **NTUST** (Taiwan) | 2 | ❓ not researched; a science and technology university, likely engineering-heavy (unverified) | ❓ | |
 
-**Erasmus+ (Europe), one paragraph.** CF's slides list 20 Erasmus+ partners with 33 spots, and warn that
-courses in Spain, Portugal, Italy, Germany and Romania are often not in English (that is 11 partners and 19
-spots). I did not re-research Erasmus+ for this version; the earlier note has Jagiellonian (Kraków) and Turku as
+**Erasmus+ (Europe).** The 20 partners and their start dates are in section 7. I did not research their biology
+or global-health courses for this version; the earlier [README.md](README.md) has Jagiellonian (Kraków) and Turku as
 the more English-friendly picks.
 
-## 7. What I could not verify, and what I need from you
+## 7. All options and fall 2027 start dates
+
+You asked for every semester start date so you can check them yourself. **None of the 2027 dates below is a
+CF-confirmed date**; most partners have not published 2027/28 calendars yet. How to read the labels: ⚠️ a 2027 date
+from a search excerpt, a third-party page or a single faculty; "2026 pattern" means I only found last year's date
+and assume a similar one (my inference); ❓ nothing found. Check each against the partner's own calendar.
+
+### 7a. Marco Polo (16 universities, 25 spots)
+
+| University | Spots | Fall 2027 start | Ends | Notes and source |
+|---|---|---|---|---|
+| **Wellington** | 1 | Orientation 28 Jun, classes **~5 Jul 2027** | exams to ~5–6 Nov | ✅ VUW 2027 trimester dates (see [README.md](README.md)). Overlaps UG resits until 9 Jul |
+| **Monash** | 1 | **26 Jul 2027** | 19 Nov 2027 (teaching) | ⚠️ official census-dates table via search; exam dates not found |
+| **Newcastle** | 1 | **~16 Aug 2027**, Welcome Week 9–13 Aug | teaching to 12 Nov, exams 15–26 Nov | ⚠️ conflicting sources (section 4); check with UON |
+| **HKUST** | 2 | **1 Sep 2027** (provisional) | 18 Dec 2027 | ⚠️ HKUST registry calendar PDF, marked provisional |
+| **Fudan** | 1 | ❓ 2027 not published. 2026 pattern: 30 Aug 2026 | 2026: 9 Jan 2027 | ⚠️ 2026–27 exchange fact sheet |
+| **NTU** | 3 | ❓ 2027 not found. Usually late Aug to early Sep | usually late Dec | ⚠️ NTU's international office describes the first semester only in general terms; Taiwan's academic year 117 is fall 2027 |
+| **NTUST** | 2 | ❓ 2027 not found. 2026 pattern: first semester starts in August 2026 | about Jan 2027 | ⚠️ NTUST's 2026–27 calendar PDF via search, not read |
+| **Gadjah Mada** | 4 | ❓ 2027/28 calendar not found. 2026 pattern: odd semester in August; exchange welcome ceremony 14 Aug 2026 | December | ⚠️ UGM 2026–27 factsheet |
+| **Yonsei** | 1 | **1 Sep 2027** (tentative); arrival late Aug | 21 Dec 2027 | ⚠️ Yonsei exchange factsheet, tentative |
+| **Korea University** | 1 | **1 Sep 2027**; housing move-in 22 Aug | last teaching 3 Dec, finals 10–17 Dec | ⚠️ a US provider's (USAC) 2027–28 KU calendar, **third-party**; KU's own 2026 fall ran 1 Sep – 18 Dec |
+| **Tohoku** | 2 | **1 Oct 2027** (fall semester start); orientation late Sep | fall semester formally to 31 Mar | ⚠️ Tohoku exchange page and an older orientation date. Overlaps CF's spring semester |
+| **Dalhousie** | 1 | **~7 Sep 2027** | ❓ | My inference from Dalhousie's policy (classes start the Tuesday after Labour Day, which is 6 Sep 2027); 2026's start was 8 Sep. **Not published** |
+| **Presidency** (Kolkata) | 1 | ❓ 2027 not found. 2026 pattern: one department's odd-semester timetable from 13 Jul 2026 | ❓ | ⚠️ single department timetable; international-student dates ❓. A July start would overlap UG resits |
+| **Thapar** | 1 | ❓ 2027 not found. 2026–27 odd-semester calendars exist (July–Aug start) | ❓ | ⚠️ I did not open them |
+| **Antioquia** | 1 | ❓ not found | ❓ | |
+| **Javeriana** | 2 | "**July – November 2027**" (second semester 2027); exact day ❓ | Nov or Dec (excerpts differ) | ⚠️ Javeriana factsheet via search. Nominations 1 Feb – 4 Apr 2027, student applications 1 Feb – 11 Apr 2027 |
+
+### 7b. Erasmus+ (20 partners, 33 spots; window 25 Jan – 14 Feb 2027, grant €330–390 per month)
+
+"Language risk" is CF's own warning: partners in Spain, Portugal, Italy, Germany and Romania often teach mostly in
+the local language (11 partners, 19 spots). CF does not flag the other nine; I did not verify English availability for any partner.
+European winter semesters often end in **February**, which can collide with UG semester 2 (starts 7 Feb 2028) and
+needs a check with your programme (my inference).
+
+| University | Spots | Winter/autumn 2027 start | Ends | Language risk (CF) | Source |
+|---|---|---|---|---|---|
+| Graz (AT) | 1 | **1 Oct 2027** is the formal term start; first lectures ❓ | ❓ | | ⚠️ 2025/26 and 2026/27 pattern; Graz's 2027/28 notice not read |
+| Turku (FI) | 2 | Orientation **23–25 Aug 2027**; main teaching from **30 Aug** | Period II ends 17 Dec 2027 | | ⚠️ University of Turku academic-year and orientation pages via search |
+| Åbo Akademi (FI) | 2 | ❓ 2027 not found. 2026: arrival 21–24 Aug, classes from 28–31 Aug (sources conflict) | December | | ⚠️ ÅAU 2026 pages. Own application deadline 29 Jan 2027 |
+| Poitiers (FR) | 1 | ❓ 2027 not found. 2026 pattern: 1 Sep 2026 (pre-start 24–27 Aug) | | | ⚠️ one partner-hosted document |
+| Jena (DE) | 2 | **18 Oct 2027** (lectures) | 11 Feb 2028 | **Yes** | ⚠️ Jena semester-dates pages via search |
+| Heidelberg (DE) | 2 | **11 Oct 2027** (lectures) | 5 Feb 2028 | **Yes** | ⚠️ Heidelberg dates page via search |
+| Köln (DE) | 1 | **11 Oct 2027** (lectures) | 4 Feb 2028 | **Yes** | ⚠️ one faculty page, not the central calendar |
+| Würzburg (DE) | 2 | **18 Oct 2027** (lectures) | 11 Feb 2028 | **Yes** | ⚠️ one department page, not the central calendar |
+| Eötvös Loránd (HU) | 1 | **6 Sep 2027** (expected) | 11 Dec 2027 | | ⚠️ ELTE central calendar, marked "expected" |
+| Trinity College Dublin (IE) | 1 | ❓ 2027/28 not found. 2026 pattern: Michaelmas term from week of 31 Aug, teaching 14 Sep 2026 | 20 Dec 2026 | | ⚠️ TCD 2026–27 structure |
+| Padova (IT) | 2 | ❓ 2027/28 not found. 2026 pattern: lectures from 28 Sep 2026 | 16 Jan 2027 (exams to 20 Feb) | **Yes** | ⚠️ UniPD 2026/27 calendar via search |
+| Pavia (IT) | 2 | ❓ 2027/28 not found. 2026 pattern: 21 Sep 2026 (one department) | 18 Dec 2026 | **Yes** | ⚠️ |
+| Siena (IT) | 2 | ❓ 2027/28 not found. 2025 pattern: official lessons from 29 Sep 2025 (one department) | 16 Jan 2026 | **Yes** | ⚠️ |
+| Vilnius (LT) | 2 | ❓ official 2027/28 not found. Pattern: **~1 Sep** | | | ⚠️ VU exchange calendar 2025/26 and one 2027 faculty schedule |
+| Jagiellonian (PL) | 2 | ❓ not found. 2025 pattern: 2 Oct 2025; UJ reserves 16–30 Sep 2027 for start-of-year organisation | | | ⚠️ UJ international-students calendar |
+| Coimbra (PT) | 2 | ❓ 2027/28 not found | | **Yes** | The 2025/26 calendar exists, I did not extract its dates |
+| Iași (RO) | 2 | ❓ 2027/28 not found. Pattern: 29 Sep 2025, 30 Sep 2024 | | **Yes** | ⚠️ Romanian news reports on UAIC |
+| Granada (ES) | 1 | ❓ 2027/28 not found. 2026 pattern: 14 Sep 2026 | | **Yes** | ⚠️ UGR 2026/27 calendar |
+| Salamanca (ES) | 1 | ❓ 2027/28 not found. 2026 pattern: undergraduate classes 7 Sep 2026 (faculties vary) | | **Yes** | ⚠️ USAL 2026/27 calendar |
+| Geneva (CH) | 2 | **20 Sep 2027** (Faculty of Science only); 2026 was 14 Sep | | Main language French | ⚠️ UNIGE science-faculty calendar via search |
+
+### 7c. Other CF routes (not tied to a partner university)
+
+| Route | Deadline | What it is |
+|---|---|---|
+| Erasmus+ ICM (non-EU) | February 2027 (to be published) | Tuition waiver, some grants; needs faculty nomination |
+| Free mover | own arrangement | You pay tuition at the host, **no grants**; extra fees possible. Any university, so also any with a better biology match |
+| Internship + courses | 1 April 2027 (recommended) | In the Netherlands or abroad; BoEx approval and an internship plan |
+| Personal minor (NL) | 1 April 2027 | Courses chosen with CF and the BoEx |
+| University minor or pre-master | May–July 2027 | University minors need no BoEx approval |
+
+From [README.md](README.md) (the CF slides, deadlines as I recorded them there).
+
+## 8. Flights, rough price
+
+Return economy, **from-prices on airline pages and aggregators** for dates mostly in 2026, so only an order of
+magnitude for July–August 2027 (⚠️ search excerpts, not dated 2027 quotes). **From the Netherlands (Amsterdam)**,
+converted at 4.4388 zł per euro:
+
+| Route | Return economy (EUR) | In zł |
+|---|---|---|
+| Amsterdam – Hong Kong | about €1,000–1,300 (some pages show €650–1,050, Cathay €1,228–1,283) | about 4,400–5,800 |
+| Amsterdam – Melbourne | about €1,050–1,550 (Etihad €1,046, Lufthansa €1,176, Cathay €1,544) | about 4,600–6,900 |
+| Amsterdam – Wellington | about €1,300–1,750 (KLM to New Zealand from €1,302; one Dutch site's 12-month average for Wellington is €1,733) | about 5,800–7,800 |
+
+**From Warsaw:** Hong Kong from about 2,500–2,900 zł; Melbourne from about 5,300–6,700 zł (Etihad, Turkish, KLM and
+Singapore pages). I found no Warsaw–Wellington figure. I did not search Shanghai, Taipei, Seoul or Halifax. Flights
+are not in the section 2 totals. Add about 4,500–7,500 zł for a return ticket to any of the three focus cities.
+
+## 9. What I could not verify, and what I need from you
 
 **Not verified.**
+- Every 2027 start date in section 7 except the ones marked ✅ (see the labels there).
 - Whether each Wellington, HKUST and Newcastle course is **open to exchange students** and runs in **fall 2027**.
-- Monash: the exchange load, the term dates, the English requirement and the housing statements (search excerpts only); the course list itself is ✅ from the handbook.
+- Monash: the exchange load, the English requirement and the housing statements (search excerpts only); the course list itself is ✅ from the handbook.
 - The Marco Polo grant amount and which places are central MFE places versus CF agreements.
-- Flights, Wellington insurance, the Fudan X2 visa, living costs for Newcastle and Wellington (my assumptions),
-  and the full costs for Thapar, NTUST, Antioquia and Presidency.
+- The Fudan X2 visa, living costs for Newcastle and Wellington (my assumptions), and the full costs for Thapar,
+  NTUST, Antioquia and Presidency. Flights are only rough from-prices (section 8).
 - How UON classifies exchange students for the visa charge (A$2,050 versus A$2,500).
+- Biology or global-health courses at the 20 Erasmus+ partners (not researched in this version).
 
-**Questions for you** (these change the ranking):
-1. Would you accept an **overlap with UG resits in July** for Wellington, or must you be at UG until 9 July?
-2. Is **not having guaranteed housing** (Wellington, Newcastle, Monash) acceptable, or is HKUST's guarantee decisive?
-3. A 100-level (first-year) course may be the only option at some hosts. Are you fine with that, or do you want 200-level and above?
-4. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
-5. Do you want me to price **flights** (Europe–Hong Kong, Auckland/Wellington, Sydney/Melbourne) with dated searches?
-6. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit?
+**Answered by you:** guaranteed housing is not a must; first-year courses are fine; list all options and start dates; add rough flights.
+
+**Questions for you** (these change the ranking or the numbers):
+1. **Where would you fly from**: Amsterdam or Groningen, or Poland (Warsaw)? I priced both and assumed the Netherlands for the zł ranges.
+2. Would you accept an **overlap with UG resits in July** for Wellington, or must you be at UG until 9 July? (Monash starts 26 July and avoids it.)
+3. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
+4. Should I rank the **Erasmus+ partners** too (no visa, cheaper, but the window opens only on 25 January, after the Marco Polo deadline), or keep them as a fallback list?
+5. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit?
+6. Did "all options" and "all start dates" mean what I assumed (all 36 partners plus the other CF routes)?
 
 **Questions for CF / the BoEx.**
 1. Is Monash a central MFE place or a CF agreement, and how many places does each of the four have?
