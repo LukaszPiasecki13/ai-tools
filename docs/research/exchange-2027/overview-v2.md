@@ -11,7 +11,11 @@ per country, whether student housing exists, and what an exchange student gets b
 field trips and labs, student life and support, travel and culture). **New Zealand, Australia and Hong Kong
 get the depth; the rest get a quick scan.** Monash (1 spot) is included.
 
-**Your latest answers (applied in this update).** Guaranteed housing is **not a must**; easier first-year
+**Your latest replies.** You fly from **Poland**, you want **only the Marco Polo list for now** (Erasmus+ stays parked
+and is not ranked), and you **accept Wellington's July overlap with UG resits**. Section 8 now leads with Warsaw
+prices; sections 7b and 7c are kept as reference only.
+
+**Your earlier answers (applied in the previous update).** Guaranteed housing is **not a must**; easier first-year
 courses are fine (you have some basics); you want **all semester start dates** and **all options** listed, and a
 **short flight price**. I read "all options" as every CF route: all 16 Marco Polo universities, all 20 Erasmus+
 partners, ICM, free mover, internship and personal minor (section 7). Tell me if you meant something narrower.
@@ -31,7 +35,7 @@ exchange students is unconfirmed; Monash's list is smaller but confirmed open.
 
 | Rank | University | Why | What could sink it |
 |---|---|---|---|
-| 1 | **Wellington** (NZ) | I could confirm, from the 2027 catalogue, a full **biology + disease + biodiversity + climate** set running in the right term with **no prerequisites** (section 3) | Classes start ~5 July 2027, overlapping UG resits to 9 July. Housing guarantee disputed. Visa about NZ$950. Exchange eligibility per course not confirmed |
+| 1 | **Wellington** (NZ) | I could confirm, from the 2027 catalogue, a full **biology + disease + biodiversity + climate** set running in the right term with **no prerequisites** (section 3) | Classes start ~5 July 2027, overlapping UG resits to 9 July (you accept this). Housing guarantee disputed. Visa about NZ$950. Exchange eligibility per course not confirmed |
 | 2 | **Monash** (AU) | Its 2027 handbook shows **Semester 2 Clayton units flagged open to exchange students**: *Life on Earth* and *Life in the environment* (biology), *Changing environments and climates* and *Impacts and adaptations* (climate), *Microbes in health and disease* (section 4). Classes start about **26 July**, after UG resits end | Housing **not guaranteed**. Higher English bar (IELTS 6.5). The only epidemiology and global-health units run at the Caulfield campus. No energy or marine unit in Semester 2. Full costs not computed |
 | 3 | **HKUST** (HK) | Widest catalogue: marine biology, ecology, **energy** and **climate** courses, health courses. Housing guaranteed (no longer decisive); HKUST publishes its fees and a living-cost range | I could not confirm **which term** each course runs in. Some marine courses are closed to non-majors. The Fall 2027 course list appears only ~1 month before the start |
 | 4 | **Newcastle** (AU) | Climate and energy courses exist (one online); estuarine ecology with a field trip | Everything is from older course pages (2019–2025), none read in the 2027 handbook. Biology list thin, no undergraduate health course found. Housing not guaranteed |
@@ -282,6 +286,8 @@ the more English-friendly picks.
 
 ## 7. All options and fall 2027 start dates
 
+*You asked for the Marco Polo list for now, so 7a is the working table. 7b and 7c are reference material, not part of the ranking.*
+
 You asked for every semester start date so you can check them yourself. **None of the 2027 dates below is a
 CF-confirmed date**; most partners have not published 2027/28 calendars yet. How to read the labels: ⚠️ a 2027 date
 from a search excerpt, a third-party page or a single faculty; "2026 pattern" means I only found last year's date
@@ -350,21 +356,22 @@ needs a check with your programme (my inference).
 
 From [README.md](README.md) (the CF slides, deadlines as I recorded them there).
 
-## 8. Flights, rough price
+## 8. Flights, rough price (from Poland)
 
-Return economy, **from-prices on airline pages and aggregators** for dates mostly in 2026, so only an order of
-magnitude for July–August 2027 (⚠️ search excerpts, not dated 2027 quotes). **From the Netherlands (Amsterdam)**,
-converted at 4.4388 zł per euro:
+Return economy **from-prices** on airline pages for mostly 2026 dates (a few for February 2027), so only an order of
+magnitude for July–August 2027 (⚠️ search excerpts, not dated 2027 quotes). Warsaw is my assumption for "Poland";
+other airports will differ.
 
-| Route | Return economy (EUR) | In zł |
+| Route from Warsaw | Return economy | Source |
 |---|---|---|
-| Amsterdam – Hong Kong | about €1,000–1,300 (Cathay €1,228–1,283; a few pages show €650–1,050 for other dates, probably off-peak) | about 4,400–5,800 |
-| Amsterdam – Melbourne | about €1,050–1,550 (Etihad €1,046, Lufthansa €1,176, Cathay €1,544) | about 4,600–6,900 |
-| Amsterdam – Wellington | about €1,300–1,750 (KLM to New Zealand from €1,302; one Dutch site's 12-month average for Wellington is €1,733) | about 5,800–7,800 |
+| Hong Kong | from about **2,500–2,900 zł** | Etihad and Turkish Airlines pages |
+| Melbourne | from about **5,300–6,700 zł** | KLM, Turkish Airlines, Singapore Airlines pages |
+| Wellington | **no price found**. Auckland: about **5,900–7,500 zł** (Lufthansa Group sites from about 5,900–6,300; Singapore Airlines 7,366–7,513 for February 2027 dates) | Wellington adds a domestic leg; page dates unclear |
 
-**From Warsaw:** Hong Kong from about 2,500–2,900 zł; Melbourne from about 5,300–6,700 zł (Etihad, Turkish, KLM and
-Singapore pages). I found no Warsaw–Wellington figure. I did not search Shanghai, Taipei, Seoul or Halifax. Flights
-are not in the section 2 totals. Add about 4,400–7,800 zł for a return ticket to any of the three focus cities.
+Rule of thumb: **about 2,500–2,900 zł for Hong Kong and 5,500–7,500 zł for Australia or New Zealand**, before
+baggage and peak-season (July–August) uplift. Flights are not in the section 2 totals. I did not search Shanghai,
+Taipei, Seoul or Halifax. For comparison, the same routes from Amsterdam were about €1,000–1,300 (Hong Kong),
+€1,050–1,550 (Melbourne) and €1,300–1,750 (New Zealand), roughly 4,400–7,800 zł.
 
 ## 9. What I could not verify, and what I need from you
 
@@ -378,15 +385,12 @@ are not in the section 2 totals. Add about 4,400–7,800 zł for a return ticket
 - How UON classifies exchange students for the visa charge (A$2,050 versus A$2,500).
 - Biology or global-health courses at the 20 Erasmus+ partners (not researched in this version).
 
-**Answered by you:** guaranteed housing is not a must; first-year courses are fine; list all options and start dates; add rough flights.
+**Answered by you:** guaranteed housing is not a must; first-year courses are fine; flights from Poland; Marco Polo only for now (Erasmus+ not ranked); Wellington's July overlap with UG resits is acceptable.
 
 **Questions for you** (these change the ranking or the numbers):
-1. **Where would you fly from**: Amsterdam or Groningen, or Poland (Warsaw)? I priced both and assumed the Netherlands for the zł ranges.
-2. Would you accept an **overlap with UG resits in July** for Wellington, or must you be at UG until 9 July? (Monash starts 26 July and avoids it.)
-3. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
-4. Should I rank the **Erasmus+ partners** too (no visa, cheaper, but the window opens only on 25 January, after the Marco Polo deadline), or keep them as a fallback list?
-5. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit?
-6. Did "all options" and "all start dates" mean what I assumed (all 36 partners plus the other CF routes)?
+1. Which **Polish airport** do you fly from? I assumed Warsaw.
+2. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
+3. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit? (Erasmus+ is parked for now.)
 
 **Questions for CF / the BoEx.**
 1. Is Monash a central MFE place or a CF agreement, and how many places does each of the four have?
