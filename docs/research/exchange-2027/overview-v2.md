@@ -368,6 +368,11 @@ other airports will differ.
 | Melbourne | from about **5,300–6,700 zł** | KLM, Turkish Airlines, Singapore Airlines pages |
 | Wellington | **no price found**. Auckland: about **5,900–7,500 zł** (Lufthansa Group sites from about 5,900–6,300; Singapore Airlines 7,366–7,513 for February 2027 dates) | Wellington adds a domestic leg; page dates unclear |
 
+**From Kraków** (you said you can use it): Hong Kong from about **3,200–5,100 zł** (Turkish Airlines 3,181–3,939; Etihad 5,072 for mid-August),
+Melbourne from about **5,300–5,400 zł** (Lufthansa 5,346 for May 2027, Brussels Airlines 5,406). I found no Kraków
+price for Auckland or Wellington. So Kraków looks similar to Warsaw for Australia and somewhat dearer for Hong
+Kong; compare both airports on the dates you pick.
+
 Rule of thumb: **about 2,500–2,900 zł for Hong Kong and 5,500–7,500 zł for Australia or New Zealand**, before
 baggage and peak-season (July–August) uplift. Flights are not in the section 2 totals. I did not search Shanghai,
 Taipei, Seoul or Halifax. For comparison, the same routes from Amsterdam were about €1,000–1,300 (Hong Kong),
@@ -388,7 +393,7 @@ Taipei, Seoul or Halifax. For comparison, the same routes from Amsterdam were ab
 **Answered by you:** guaranteed housing is not a must; first-year courses are fine; flights from Poland; Marco Polo only for now (Erasmus+ not ranked); Wellington's July overlap with UG resits is acceptable.
 
 **Questions for you** (these change the ranking or the numbers):
-1. Which **Polish airport** do you fly from? I assumed Warsaw.
+1. Warsaw or Kraków as your departure airport? Both are priced above; this only matters for the final budget.
 2. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
 3. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit? (Erasmus+ is parked for now.)
 
