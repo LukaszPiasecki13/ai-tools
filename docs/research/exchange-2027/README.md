@@ -9,6 +9,10 @@ Researched 3 December 2026; re-verified the same day (see the verification log a
 be confirmed on an official page and needs checking before you rely on it. Next year's dates are
 mostly not published yet, so most dates below are the **2026 pattern** and are labelled that way.
 
+> **Superseded in part (26 December 2026).** [overview-v2.md](overview-v2.md) re-ranks the destinations for a
+> biology-first goal with global health, energy and climate. In particular, the Monash section and ranking below
+> are **out of date**: Monash's 2027 handbook later showed several Semester 2 units open to exchange students.
+
 > This is a personal research note, not a toolkit component. Nothing under `docs/research/` is
 > shipped by the plugin.
 

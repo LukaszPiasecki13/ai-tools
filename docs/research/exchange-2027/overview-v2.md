@@ -11,8 +11,9 @@ per country, whether student housing exists, and what an exchange student gets b
 field trips and labs, student life and support, travel and culture). **New Zealand, Australia and Hong Kong
 get the depth; the rest get a quick scan.** Monash (1 spot) is included.
 
-**Evidence labels.** ✅ read on an official page or document. ⚠️ seen only in a search excerpt, a partner
-university's copy or a third-party page. ❓ not found or not researched. Nothing marked ❓ is guessed.
+**Evidence labels.** ✅ read in an official document or handbook (a partner university's hosted copy of an official
+sheet still counts). ⚠️ seen only in a search excerpt or a third-party page. ❓ not found or not researched.
+Nothing marked ❓ is guessed. An independent reviewer re-checked this note on 26 December and its corrections are applied.
 
 **Deadline.** The Marco Polo window closes **3 January 2027** (CF slides), a week from now. The slides also
 say the Board of Examiners (BoEx) course approval can take up to 6 weeks.
@@ -24,14 +25,17 @@ not only on how good it sounds.
 
 | Rank | University | Why | What could sink it |
 |---|---|---|---|
-| 1 | **Wellington** (NZ) | The only place where I could confirm, from the 2027 catalogue, a full **biology + disease + biodiversity + climate** set running in the right term with **no prerequisites** (see section 3) | Classes start ~5 July 2027, overlapping UG resits to 9 July. Housing guarantee disputed. Visa about NZ$950 |
-| 2 | **HKUST** (HK) | Widest catalogue: marine biology, ecology, **energy** and **climate** courses, health courses, field courses. Housing guaranteed, costs fully documented, no visa to sort out yourself | I could not confirm **which term** each course runs in. Biology intro courses have exclusion rules. Fall 2027 course list appears only ~1 month before the start |
-| 3 | **Newcastle** (AU) | Climate and energy courses exist (one online), plus estuarine ecology with a field trip | Biology list is thin and based on 2024–25 listings. No undergraduate health course found. Housing not guaranteed |
-| 4 | **Monash** (AU) | Large science faculty, a Semester 2 climate-impacts unit that touches biodiversity | I confirmed **no** biology or global-health unit open to exchange students. Housing not guaranteed. Its pages block my tools |
+| 1 | **Wellington** (NZ) | I could confirm, from the 2027 catalogue, a full **biology + disease + biodiversity + climate** set running in the right term with **no prerequisites** (section 3) | Classes start ~5 July 2027, overlapping UG resits to 9 July. Housing guarantee disputed. Visa about NZ$950. Exchange eligibility per course not confirmed |
+| 2 | **HKUST** (HK) | Widest catalogue: marine biology, ecology, **energy** and **climate** courses, health courses. **Housing guaranteed**; HKUST publishes its fees and a living-cost range | I could not confirm **which term** each course runs in. Some marine courses are closed to non-majors. The Fall 2027 course list appears only ~1 month before the start |
+| 3 | **Monash** (AU) | Its 2027 handbook shows **Semester 2 Clayton units flagged open to exchange students**: *Life on Earth* and *Life in the environment* (biology), *Changing environments and climates* and *Impacts and adaptations* (climate), *Microbes in health and disease* (section 4) | Housing **not guaranteed**. Higher English bar (IELTS 6.5). The only epidemiology and global-health units run at the Caulfield campus. No energy unit in Semester 2. Full costs not computed |
+| 4 | **Newcastle** (AU) | Climate and energy courses exist (one online); estuarine ecology with a field trip | Everything is from older course pages (2019–2025), none read in the 2027 handbook. Biology list thin, no undergraduate health course found. Housing not guaranteed |
 | — | The other 12 | Quick scan in section 6 | National Taiwan University is the best of them for biology |
 
-CF lets you list **up to three** choices. My suggestion is Wellington, HKUST and Newcastle, with Monash as the
-swap if you prefer it for city or reputation reasons. Fill in the open questions in section 7 first.
+HKUST versus Monash is **close**. HKUST wins on housing and on breadth; Monash wins on how well its course list
+is confirmed. The order depends on how much the housing guarantee matters to you (question 2 in section 7).
+
+CF lets you list **up to three** choices. My suggestion is **Wellington, HKUST and Monash**, with Newcastle as the
+fallback. Answer the open questions in section 7 first, because they can reorder this.
 
 ## 2. Costs per country
 
@@ -41,27 +45,27 @@ UG tuition is paid regardless; none of the hosts below charge you tuition (CF sl
 
 | Country | University | Est. cost (zł) | What is inside | How solid |
 |---|---|---|---|---|
-| **Hong Kong** | HKUST | **22,300–30,200** | HKD 17,000 exchange fee (hall, visa, compulsory insurance) + living HKD 25,000–40,000 | ✅ HKUST's [2026–27 information sheet](https://international.tau.ac.il/sites/english.register.tau.ac.il/files/media_server/TAU%20international/Out%20Exchange/Fact%20Sheets/spring%202027/HKUST%20Fact%20Sheet%202026-27%20%281%29.pdf) and [living matters](https://studyabroad.hkust.edu.hk/inbound/arrival/living-matters) |
+| **Hong Kong** | HKUST | **22,300–30,200** | HKD 17,000 exchange fee (hall, visa, compulsory insurance) + living HKD 25,000–40,000 | ✅ HKUST's [2026–27 information sheet](https://international.tau.ac.il/sites/english.register.tau.ac.il/files/media_server/TAU%20international/Out%20Exchange/Fact%20Sheets/spring%202027/HKUST%20Fact%20Sheet%202026-27%20%281%29.pdf) (hosted by a partner; living cost there is HKD 25,000) and [living matters](https://studyabroad.hkust.edu.hk/inbound/arrival/living-matters) (HKD 25,000–40,000) |
 | **New Zealand** | Wellington, flatting | **16,200–28,400** | Room NZ$150–350 + utilities NZ$30–50 + groceries NZ$100–150 + personal NZ$70–105, all per week for 18 weeks, + visa and levy NZ$950. **No insurance** | Visa ✅ ([INZ](https://www.immigration.govt.nz/visas/fee-paying-student-visa/): "from NZD $850", plus the NZ$100 [levy](https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/fees-processing-times-and-refunds/paying-the-international-visitor-levy/) that applies to student visas). Rents ⚠️ (asking prices). Groceries and personal spending are my assumptions |
-| | Wellington, university hall | **24,200–27,400** | Hall NZ$480–524 per week + personal NZ$70–105 per week + visa NZ$950, 18 weeks | ⚠️ The hall prices came from a reviewer's reading of VUW pages and I did not re-read them. Catered halls may not be offered to exchange students |
-| **Australia** | Newcastle | **23,900–38,200** | On-campus A$249–478 per week for 16 weeks + OSHC A$430–480 + student visa **A$2,050** + living A$150–250 per week (my assumption). With the full A$2,500 visa add about 1,200 zł | Rents ✅ (UON room types and fees, 2026), OSHC ✅ (UON guide). Visa: A$2,500 is the general charge from 1 July 2026, but [Study Australia](https://www.studyaustralia.gov.au/en/Agent-Hub/agent-news-index/student-visa-application-charge-increase) says **Non-Award** study keeps the old charge plus CPI; the A$2,050 is my estimate and **I do not know how UON classifies exchange students** |
+| | Wellington, university hall | **25,700–30,300** | Hall NZ$518–598 per week + personal NZ$70–105 per week + visa NZ$950, 18 weeks | ⚠️ 2027 rates from search excerpts of VUW and a comparison table (VUW's own pages block my tools). One-trimester contracts "may incur an additional 10 percent fee" (a Weir House excerpt), not included |
+| **Australia** | Newcastle | **23,900–38,200** | On-campus A$249–478 per week for 16 weeks + OSHC A$430–480 + student visa **A$2,050** + living A$150–250 per week (my assumption). With the full A$2,500 visa add about 1,200 zł | Rents ✅ ([UON room types and fees](https://www.newcastle.edu.au/study/student-living/how-much-does-it-cost/room-types-and-fees), 2026), OSHC ✅ ([UON guide 2026–27](https://intl.hkbu.edu.hk/f/partner/518/UON_Information_Sheet_2026_27.pdf__updated_.pdf), partner-hosted). Visa: A$2,500 is the general charge from 1 July 2026, but [Study Australia](https://www.studyaustralia.gov.au/en/Agent-Hub/agent-news-index/student-visa-application-charge-increase) says **Non-Award** study keeps the old charge plus CPI; the A$2,050 is my estimate and **I do not know how UON classifies exchange students** |
 | | Monash | **housing only 19,800–25,500** | About 21 weeks on campus at A$350–450 per week. **Visa, OSHC and living not added** | ⚠️ Undated Monash cost-of-living page via search; contract dates from a Monash page via search. A full total is not computed |
-| **China** | Fudan | **15,400–25,200**, plus the X2 visa fee | Private housing RMB 3,000–6,500 per month, food RMB 6,000 per semester, personal RMB 1,000 per month, books RMB 500, insurance RMB 400, 4.5 months | ✅ Fudan 2026–27 sheet and its off-campus list (Sept 2025). X2 fee ❓ |
-| **Taiwan** | NTU | **10,500–14,200** | NTU's own estimate TWD 84,000–113,000 per semester incl. housing, books, insurance, living | ⚠️ Search excerpt of NTU's OIA page. Dorm double TWD 5,620 per month (a 2026–27 faculty fact sheet) |
+| **China** | Fudan | **15,400–25,200**, plus the X2 visa fee | Private housing RMB 3,000–6,500 per month, food RMB 6,000 per semester, personal RMB 1,000 per month, books RMB 500, insurance RMB 400, 4.5 months | ✅ Fudan's 2026–27 sheet ([copy](https://studyabroad.hse.ru/mirror/pubs/share/1182796240)) and its [off-campus list (Sept 2025)](https://iss.fudan.edu.cn/OffCampusHousingList.pdf). X2 fee ❓ |
+| **Taiwan** | NTU | **10,500–14,200** | NTU's own estimate TWD 84,000–113,000 per semester incl. housing, books, insurance, living | ⚠️ Search excerpt of NTU's OIA page; the total may include a health-insurance item that applies only to degree students, so it may be slightly high. Dorm double TWD 5,620 per month (a 2026–27 faculty fact sheet) |
 | | NTUST | ❓ | Not researched | |
-| **Indonesia** | Gadjah Mada | **7,300–10,300** | Accommodation IDR 1.5–3M + meals IDR 2–3.5M + transport IDR 2M per month for 4.5 months, plus a visa of IDR 7.6M | ⚠️ UGM's 2026–27 factsheet via search |
-| **South Korea** | Korea University | **18,100–19,800** | International House double KRW 1,844,500 or single KRW 2,380,000 per semester + at least KRW 4M living | ⚠️ KU's Fall 2026 dorm notice and a KU factsheet, via search |
-| | Yonsei | **about 14,600** | One partner university's estimate of KRW 4.7M per semester, excluding visa, insurance and flights | ⚠️ Third-party estimate; I found no current official Yonsei figure |
-| **Japan** | Tohoku | **11,900–14,600** for 5 months | Dorm ¥13,000–33,900 per month + living ¥80,000 per month | ⚠️ Tohoku student-services page via search; the term length is my assumption |
+| **Indonesia** | Gadjah Mada | **7,300–10,300** | Accommodation IDR 1.5–3M + meals IDR 2–3.5M + transport IDR 2M per month for 4.5 months, plus a visa of IDR 7.6M | ✅ UGM's [2026–27 factsheet](https://admissions.ugm.ac.id/v26/wp-content/uploads/sites/3/2026/08/Factsheet-Academic-Year-2026-2027.pdf), confirmed by the reviewer |
+| **South Korea** | Korea University | **18,100–19,800** (Frontier House instead: about 17,700) | International House double KRW 1,844,500 or single KRW 2,380,000 per semester + at least KRW 4M living | Dorm fees ✅ ([KU Fall 2026 notice](https://dorm.korea.ac.kr/front/attach/preview/33711c26-c5ad-4583-a782-f4fd2414743b), priority for exchange students from agreement universities). The KRW 4M living figure ⚠️ (a KU graduate-school factsheet) |
+| | Yonsei | **about 16,100** | Yonsei's Fall 2026 estimate: housing KRW 2.0M (SK Global House double), meals 2.4M, books 0.4M, transport 0.4M = KRW 5.2M. Insurance about USD 50–60 per month on top | ✅ Yonsei's [Fall 2026 factsheet](https://com.doshisha.ac.jp/files/shojm/page/Yonsei%20Factsheet_Fall%202026.pdf) (partner-hosted). It says on-campus housing is **not guaranteed** |
+| **Japan** | Tohoku | **11,900–14,600** for 5 months (a **lower bound**) | Dorm ¥13,000–33,900 per month + living ¥80,000 per month | Dorm fee ✅. Tohoku's [living-cost page](https://sup.bureau.tohoku.ac.jp/en/life-e/cost-e/) gives ¥80,000–150,000 per month *including private rent*, so the ¥80,000 figure may be low. Term length is my assumption |
 | **Canada** | Dalhousie | **19,000–24,200 for rent alone** (4 months, one-bedroom) | CAD 1,640–2,095 per month | ⚠️ A March 2023 Dalhousie page and a third-party guide; a shared room costs less. Fall-only exchange students are not eligible for residence |
-| **Colombia** | Javeriana | **8,400–14,000** | Housing USD 200–500 + food ~USD 180 + other ~USD 70 per month for 4.5 months | ⚠️ University factsheets via search |
+| **Colombia** | Javeriana | **9,700–15,300** | Housing USD 250–550 + food ~USD 200 + other ~USD 70 per month for 4.5 months | ⚠️ A search excerpt of the Fall 2027 factsheet (the PDF would not open). No university housing |
 | | Antioquia | ❓ | Not researched | |
 | **India** | Presidency, Thapar | ❓ | I found no published hostel rate for international students (Presidency) and nothing on Thapar | |
 
 **Reading the table.**
 - **The cheap options** are Indonesia, Taiwan, Japan and Colombia. They are also the ones with the weakest biology match for you, apart from NTU.
-- **The three you care about cost about the same** at the middle of their ranges (HKUST about 26,000 zł, Wellington about 22,000 zł flatting, Newcastle about 31,000 zł). HKUST has the narrowest range because everything is published.
-- **Newcastle is the most expensive** mainly because of housing (A$249–478 per week) and the visa.
+- **HKUST and Wellington cost about the same** at the middle of their ranges (HKUST about 26,000 zł, Wellington about 22,000 zł flatting or 28,000 zł in a hall). HKUST has the narrowest range because it publishes its fee and a living-cost range.
+- **Newcastle is about 40% above Wellington** at the midpoint (about 31,000 zł), mainly because of housing (A$249–478 per week) and the visa. Monash's housing alone is already near Newcastle's total.
 - **For comparison, Erasmus+ pays a grant of €330–390 per month** (CF slides), about 1,460–1,730 zł per month at today's rate. Marco Polo grant amounts are not published ("significantly lower than before").
 
 ## 3. Wellington, New Zealand (1 spot): in depth
@@ -87,16 +91,20 @@ list in README.md names only nursing, midwifery, some law and teaching courses a
 | **Climate** | GEOS 102 | Earth Science for a Changing Planet | 15 | none | Climate change, sea-level rise, natural hazards; includes fieldwork |
 | **Climate** | GEOS 206 | Climate Change and New Zealand's Future | 20 | 30 pts | For science and non-science students; scenarios, adaptation, mitigation |
 | Climate / Earth | GEOS 103 | Antarctica: Unfreezing the Continent | 15 | none | Antarctica's role in the climate system; for non-science majors |
-| **Energy** | CHEM 122 | Chemistry of Matter, Energy and the Environment | 15 | CHEM 113 or NCEA Level 3 chemistry | Energy and environmental chemistry |
+| **Energy** | CHEM 122 | Chemistry of Matter, Energy and the Environment | 15 | CHEM 113 or Level 3 chemistry credits, **plus** a first-year maths requirement (MATH 132 or equivalent) | Energy and environmental chemistry |
 | Global health | HLWB 109 | Digital Health | 15 | none | Online |
 | Global health | HLWB 204 | Systems Thinking in Health Policy and Innovation | 15 | 15 pts of HLWB 101–110 or PUBL 113 | |
 
 **Not available in your term.** HLWB 201 *Global Health and Wellbeing* is **Trimester 1 only** and needs 30 pts
 of HLWB 101–110. SCIS 212 *Energy, Society and the Future* is marked **"Not offered in 2027"**.
 
-**A 60-point package with no prerequisites** (my construction): BIOL 114 + BIOL 132 + BMSC 117 + HLWB 103.
-Swap BIOL 132 for GEOS 102 if you want climate in place of biodiversity. All are first-year courses, so ask
-the BoEx whether 100-level courses count towards a minor (question 2 for CF in section 7).
+**A 60-point package with no prerequisites** (my construction): BIOL 114 + BIOL 132 + BMSC 117 + GEOS 102.
+That is animal biology, biodiversity, disease biology and climate-and-Earth-systems. **Do not combine BMSC 117 with
+HLWB 103**: both have a lecture on Monday 10–11 in the catalogue (BMSC 117 Mon/Wed/Thu 10–11; HLWB 103 Mon
+10–11 and Thu 11–12). The other lecture times in this package do not overlap (BIOL 114 Mon 12–1, Tue 11–12, Fri
+1–2; GEOS 102 Mon 1–2, Wed 12–1, Thu 1–2; BIOL 132 online), but the catalogue lines show lectures only, not
+labs or tutorials. HLWB 109 (online) can replace a course if a lab clashes. All are first-year courses, so ask the
+BoEx whether 100-level courses count towards a minor (question 2 for CF in section 7).
 
 **Student housing.** Halls exist, but the guarantee is **disputed**: VUW's study-abroad page says it is
 guaranteed for study-abroad students, while the partner page is silent and some partner universities say it
@@ -119,15 +127,15 @@ New Zealand are an extra cost.
 (2026 pattern; 2027 not published). **Entry:** GPA 2.0 of 4.0; apply by 30 April; IELTS 6.0 (each band) or a
 CEFR B2 letter, if the Netherlands is on UON's list (❓). Details in [README.md](README.md).
 
-**Courses.** I could not read UON's 2027 handbook (the site blocks my tools), so the list comes from 2024–25
-course pages and **every offering and requisite is ⚠️ and needs a check**. Courses whose code starts with `EP`
+**Courses.** I could not read UON's 2027 handbook (the site blocks my tools), so the list comes from course pages dated
+from 2019 to 2025 and **every offering and requisite is ⚠️ and needs a check**. Courses whose code starts with `EP`
 are closed to exchange students and some health courses are restricted.
 
 | Interest | Code | Title | Note |
 |---|---|---|---|
-| **Climate / energy** | PHYS2300 | Climate and Energy | Online in Semester 1 and 2 in 2024 (10 units); climate science and routes to an emissions-free energy sector |
-| **Climate** | GEOS3340 | Climate Change and Resource Management | 10 units, 3000-level, Callaghan Semester 2 in 2024; requisites not found |
-| Environment | ENVS1002 | Physical and Chemical Environmental Systems (older title; the page may differ) | 1000-level; covers nutrient cycling, energy and climate; Callaghan Semester 2 in 2024 |
+| **Climate / energy** | PHYS2300 | Climate and Energy | A 2024 Semester 1 online outline exists (10 units); Semester 2 not confirmed; climate science and routes to an emissions-free energy sector |
+| **Climate** | GEOS3340 | Climate Change and Resource Management | 10 units, 3000-level; the course page I saw is headed "Available in 2019"; requisites not found |
+| Environment | ENVS1002 | Physical and Chemical Environmental Systems (older title; the page may differ) | 1000-level; covers nutrient cycling, energy and climate; the page I saw is headed "Available in 2022" |
 | Marine / ecology | MARI3300 | Estuarine and coastal ecology | Includes a compulsory field trip. Ecology 2nd-year knowledge is "assumed" but advisory |
 | Ecology | ENVS3003 | Conservation Biology | Advisory assumed knowledge: ecology |
 | Earth systems | ENVS2009 | Catchment and Water Resource Management | Semester 2, 2025 outline |
@@ -139,39 +147,59 @@ is the weak point here.
 **Housing.** On-campus housing exists but is **not guaranteed**; places are limited. Contact
 `accommodationsupport@newcastle.edu.au`. **Opportunities:** an orientation week before each semester, an
 international-student ambassador programme with local excursions (⚠️ I could not confirm exchange students are
-eligible), a free shuttle between the two campuses. I found **no buddy programme** and no exchange-specific
-trips.
+eligible), a free shuttle between the two campuses. I did **not find** a buddy programme or exchange-specific
+trips (that is an absence in the pages I could read, not proof there is none).
 
 ### Monash (1 spot, Melbourne)
 
-**⚠️ All of this is from search excerpts; Monash's pages return 403 to my tools and I did not read the 2027
-exchange fact sheet.**
+Monash's study-abroad pages block my tools (403), but its **2027 unit handbook is readable**, so the course
+list below is ✅ from the handbook, including the "study abroad unit" flag that marks a unit as open to
+exchange students. The term, deadline, English and housing statements are ⚠️ search excerpts.
 
-- **Term and deadline.** Semester 2 runs roughly July to November. The exchange application deadline for
-  Semester 2 2027 is **1 April 2027**; on-campus contract about 9 July – 6 December.
-- **English.** IELTS Academic 6.5 with no band below 6.0, or a C1 certificate from the home institution.
-  That is higher than Newcastle.
-- **Courses.** **CLI1200 Climate Change: Impacts and Adaptations** is a Science elective offered at Clayton in
-  Semester 2 (2025 handbook; a 2027 course map also places it in Semester 2); it covers impacts on
-  biodiversity, food and water. **SCI1300 Climate change: From science to society** is a first-year science unit
-  (2021 handbook). **BIO3021 Marine Biology** runs in **Semester 1** with a February field course, so it is not a
-  fall option. I found **no undergraduate global-health unit** (the global health units found are postgraduate)
-  and **no confirmed Semester 2 biology unit**. Each handbook unit has an "open to exchange" flag, and 4th-year
-  honours units are usually closed. Prerequisites for CLI1200 were not found.
-- **Housing.** On-campus **not guaranteed** (Clayton halls were closed for Semester 2 2026 because of demand,
-  per a Monash Google Sites page). A$350–450 per week on campus (undated cost-of-living page).
-- **What exchange students get.** A dedicated Monash Abroad orientation, pre-arrival webinars through the
-  "Goin' Community", drop-in advising. **I found no buddy programme** for Clayton exchange students.
+**Term and entry.** Semester 2 runs roughly July to November. The exchange application deadline for
+Semester 2 2027 is **1 April 2027**; on-campus contract about 9 July – 6 December. English: IELTS Academic 6.5
+with no band below 6.0, or a C1 certificate from the home institution (higher than Newcastle). Units are **6
+credit points** each; I did not confirm the exchange load (ask Monash Abroad; it is in the 2027 exchange fact
+sheet that I could not open).
 
-**Verdict:** Monash is a weaker fit for "mostly biology" on the evidence I could find. It could be a better
-fit than Newcastle if Monash's handbook shows biology units marked open to exchange; that needs a browser.
+**Courses open to exchange students in Semester 2 at Clayton** (handbook 2027 ✅, "study abroad unit: Yes"):
+
+| Interest | Code | Title | Level | Rules |
+|---|---|---|---|---|
+| Biology | BIO1022 | Life on Earth | 1 | No prerequisite; prohibited with BIO1711 and BMS1021 |
+| Biology / ecology | BIO1042 | Life in the environment | 1 | No rules listed |
+| **Climate** | CLI1200 | Climate change: Impacts and adaptations | 1 | No rules listed; synopsis covers biodiversity, food and water |
+| **Climate** | EAE1022 | The Earth system: Changing environments and climates | 1 | Prohibited with ATS1301, ENV1022, ESC1022 |
+| **Climate** | EAE3132 | Future climates: Projections, impacts and adaptation | 3 | Prerequisite: one of EAE2011, EAE2111, EAE2122, EAE2322 |
+| **Global health / biology** | MIC2022 | Microbes in health and disease | 2 | Recommended (not required): MOL2022 or MCB2022 |
+| Biology | BIO3132 | Biology of Australian vertebrates | 3 | 12 cp of level 2–3 BIO units, or the unit coordinator's permission |
+
+**Global health.** *Foundations of epidemiology* (PBH2001, level 2, Semester 2) and *Health data in practice*
+(PBH3010) are flagged open to exchange but run at the **Caulfield** campus. *Global health* (ATS3618, level 3)
+is Semester 1 at Caulfield, so not a fall option. Their rule "must be enrolled in an undergraduate degree" may or
+may not include exchange students; ask.
+
+**Not in your term.** *Marine biology* (BIO3021), *Ecology and biodiversity* (BIO2011), *Energy and the
+environment* (ENE2021) and *Climate change: A wicked problem* (CLI1100) run in **Semester 1 only**. *SCI1300*
+no longer appears in the 2024–2027 handbooks. So Monash gives you biology, climate and microbiology but **no
+marine biology and no energy course** in the fall.
+
+**Housing.** On-campus **not guaranteed** (Clayton halls were closed for Semester 2 2026 because of demand, per
+a Monash Google Sites page ⚠️). A$350–450 per week on campus (undated cost-of-living page ⚠️).
+
+**What exchange students get.** A dedicated Monash Abroad orientation, pre-arrival webinars through the
+"Goin' Community", drop-in advising (⚠️ search excerpts). I did not find a buddy programme for Clayton exchange
+students (an absence in the pages I could read).
+
+**Verdict.** On the evidence, Monash beats Newcastle for biology, climate and microbiology and is confirmed
+open to exchange students, but it has no marine or energy course and no guaranteed housing.
 
 ## 5. Hong Kong: HKUST (2 spots), in depth
 
 **Term.** Fall term 1 September – 19 December in 2026, 13 teaching weeks plus exams (2027 not published);
 arrival 27 August in 2026. The term starts a few days before UG's 6 September 2027 start, which should not matter because the minor replaces that semester. **Load:** 12–18 credits, mostly 3-credit courses, so 4–6 courses.
-**Eligibility:** two completed years of study and nomination by CF. **English:** IELTS 6.0 / TOEFL iBT 80
-expected, proof not normally required. **Open schools:** Science, Engineering, Business and Management,
+**Eligibility:** two completed years of study and nomination by CF. HKUST's Office of Global Learning assists with the visa. **English:** expected level IELTS 6.0, or TOEFL iBT 80 for tests before 21 January 2026 and 4.5 on the new scale
+after it; proof not normally required. **Open schools:** Science, Engineering, Business and Management,
 Humanities and Social Science, Interdisciplinary Studies. The course list is confirmed about **one month before
 the term**, and not every catalogue course runs every term. **Have backups.**
 
@@ -179,15 +207,15 @@ the term**, and not every catalogue course runs every term. **Have backups.**
 
 | Interest | Code | Title | Cr | Prerequisite or exclusion |
 |---|---|---|---|---|
-| Biology | LIFS 1010 | Introduction to Biological Sciences | 3 | No prerequisite; excluded for students with HKDSE Biology level 3+; instructor approval likely for non-HKDSE students |
+| Biology | LIFS 1010 | Introduction to Biological Sciences | 3 | No prerequisite; excluded with LIFS 1901 and LIFS 1902 and for students with HKDSE Biology level 3+ |
 | Biology | LIFS 2060 | Biodiversity | 3 | none listed |
-| Biology / health | LIFS 3060 | Microbiology | 3 | LIFS 2040 |
+| Biology / health | LIFS 3060 | Microbiology | 3 | **Corequisite** LIFS 2040 or LIFS 2060 |
 | Marine | OCES 2130 | Marine Biology | 3 | none listed |
-| Marine | OCES 2005 | Coastal Marine Habitats | 3 | none listed |
+| Marine | OCES 2005 | Coastal Marine Habitats | 3 | **"For OST students only"**, so probably closed to you |
 | Marine / field | OCES 3003 | Field Methods in Marine Studies | 4 | none listed |
-| Marine / field | OCES 2100 | Conservation Field Trips | 1 | none listed |
-| Ecology | OCES 3160 | Ecology | 3 | OCES 2004 (or OCES 2001 before 2025–26) |
-| Ecology / field | LIFS 2011 | A Practicum on Wetland Conservation | 3 | LIFS 2060 |
+| Marine / field | OCES 2100 | Conservation Field Trips | 1 | Instructor's approval required |
+| Ecology | OCES 3160 | Ecology | 3 | none listed |
+| Ecology / field | LIFS 2011 | A Practicum on Wetland Conservation | 3 | LIFS 2060; "for LIFS, ENVS and OST students only", coordinator approval; probably closed to you |
 | **Climate** | ENVR 1150 | Climate Change Impacts and Extreme Weather Events | 3 | none listed |
 | **Climate** | SUST 1030 | Climate Change and Sustainability: An Interdisciplinary Perspective | 3 | none listed |
 | **Climate** | OCES 4001 | Ocean and Climate Change | 3 | OCES 2002 (or 2001) **and** OCES 2003 (physics and maths) |
@@ -197,8 +225,8 @@ the term**, and not every catalogue course runs every term. **Have backups.**
 | **Global health** | SOSC 3400 | Population Health | 3 | none listed |
 | **Global health** | PPOL 1120 | Public Policy for a Healthy Society | 3 | none listed |
 
-A plausible fall pack that matches your interests, **with no prerequisites listed**: LIFS 1010 or LIFS 2060,
-OCES 2130, ENVR 1030 and ENVR 3220 or ENVR 1150, i.e. 12 credits. Whether each runs in Fall 2027 is unknown.
+A plausible fall pack that matches your interests, **with no prerequisites listed and no "majors only" note**: LIFS 1010
+or LIFS 2060, OCES 2130, ENVR 1030 and ENVR 3220 or ENVR 1150, i.e. 12 credits. Whether each runs in Fall 2027 is unknown.
 
 **Housing.** **Guaranteed and expected**: a double room in a student hall; you cannot choose the hall or the
 roommate; bedding is not provided. Opting out needs a justification and special approval (✅ official sheet).
@@ -206,8 +234,8 @@ roommate; bedding is not provided. Opting out needs a justification and special 
 **What exchange students get.** An **Exchange Buddy Program** pairing you with a HKUST student, with sign-up
 about two months before arrival; orientation events (some mandatory); free outpatient care at the campus
 clinic and dental clinic (✅ the 2026–27 information sheet). Student societies and sports clubs exist (⚠️
-older pages and testimonials). **Field courses:** OCES 3003, OCES 2100 and LIFS 2011 above are field courses, but
-their availability for exchange students in Fall 2027 is unconfirmed. **Travel:** Hong Kong is a regional air
+older pages and testimonials). **Field courses:** OCES 3003 and OCES 2100 are field courses (OCES 2100 needs instructor approval; LIFS 2011 and
+OCES 2005 look restricted to majors), and availability in Fall 2027 is unconfirmed. **Travel:** Hong Kong is a regional air
 hub (⚠️ an MBA factsheet), so trips to neighbouring countries are practical; I did not price them.
 
 ## 6. The other 12 Marco Polo universities: quick scan
@@ -219,11 +247,11 @@ does not exist.
 |---|---|---|---|---|
 | **Fudan** (Shanghai) | 1 | Weak for biology: no English marine or ecology course on the Fall 2026 list; related courses include *Air Pollution, Climate Change and Health* (1 credit), *Health for All: Public Health Practices in China* (2), *Global Environmental Governance* | **None on campus**, private housing only | GPA 3.0 required; X2 visa fee not found |
 | **National Taiwan University** | 3 | Best of the rest: English-taught life-science courses at the College of Life Science (⚠️) | Dorms exist, **not guaranteed** (NTU's own page) | NTU's engineering faculty says English courses are mostly graduate level; check undergraduate options |
-| **Dalhousie** (Halifax) | 1 | Strong in marine biology (e.g. marine ecology, an oceanography course with no prerequisite) | **Fall-only exchange students are not eligible for residence** | Own deadline 1 May; Halifax rents are high |
+| **Dalhousie** (Halifax) | 1 | Strong in marine biology (e.g. marine ecology, an oceanography course with no prerequisite) | **Fall-only exchange students are not eligible for residence** (✅ Dalhousie's international-exchange page) | Own deadline 1 May; Halifax rents are high |
 | **Gadjah Mada** (Yogyakarta) | 4 | English programmes in economics, management, public policy and environmental geography; no biology or public health found | On-campus option exists (guarantee ❓) | Medicine and dentistry not open |
-| **Yonsei** (Seoul) | 1 | Life Science and Biotechnology open to exchange students; global health not found | Dorms exist (SK Global House, International House; guarantee ❓) | Medicine, nursing, pharmacy, law, dentistry restricted |
+| **Yonsei** (Seoul) | 1 | Life Science and Biotechnology open to exchange students; global health not found | Dorms exist (SK Global House, International House); **not guaranteed** (Yonsei's Fall 2026 factsheet) | Medicine, nursing, pharmacy, law, dentistry restricted |
 | **Korea University** (Seoul) | 1 | Life sciences not found; about 40% of courses in English (2025 partner guide) | International House and Frontier House (fees in section 2) | The university "cannot guarantee any courses" |
-| **Tohoku** (Sendai) | 2 | English programmes exist; life science not found | Dorms with **priority for exchange students**; private apartments generally not available | Its fall term runs to February or March, **overlapping CF's spring semester** |
+| **Tohoku** (Sendai) | 2 | English programmes exist; life science not found | Dorms exist; one Tohoku page (about 2014) gives exchange students priority and says they generally cannot rent private apartments, so check the current rules | Its fall term runs to February or March, **overlapping CF's spring semester** |
 | **Presidency** (Kolkata) | 1 | No biology listing found | Hostel; international rate ❓ | Needs nomination; English test may apply |
 | **Antioquia** (Medellín) | 1 | Spanish B1 (preferably B2) needed | ❓ | Poor fit without Spanish |
 | **Javeriana** (Bogotá) | 2 | Mostly Spanish (B1); medicine excluded | **No university housing** | Poor fit without Spanish |
@@ -239,7 +267,7 @@ the more English-friendly picks.
 
 **Not verified.**
 - Whether each Wellington, HKUST and Newcastle course is **open to exchange students** and runs in **fall 2027**.
-- Monash: everything beyond the search excerpts above (spots confirmed by you only).
+- Monash: the exchange load, the term dates, the English requirement and the housing statements (search excerpts only); the course list itself is ✅ from the handbook.
 - The Marco Polo grant amount and which places are central MFE places versus CF agreements.
 - Flights, Wellington insurance, the Fudan X2 visa, living costs for Newcastle and Wellington (my assumptions),
   and the full costs for Thapar, NTUST, Antioquia and Presidency.
@@ -249,7 +277,7 @@ the more English-friendly picks.
 1. Would you accept an **overlap with UG resits in July** for Wellington, or must you be at UG until 9 July?
 2. Is **not having guaranteed housing** (Wellington, Newcastle, Monash) acceptable, or is HKUST's guarantee decisive?
 3. A 100-level (first-year) course may be the only option at some hosts. Are you fine with that, or do you want 200-level and above?
-4. Should I treat **Monash** as a real third choice if its handbook cannot be confirmed before 3 January?
+4. Do you want **marine biology** more than climate or microbiology? Monash and Newcastle have little marine in the fall; Wellington and HKUST have more.
 5. Do you want me to price **flights** (Europe–Hong Kong, Auckland/Wellington, Sydney/Melbourne) with dated searches?
 6. Are you flexible on **spring 2028 (Erasmus+ ICM or free mover)** if none of the fall options fit?
 
