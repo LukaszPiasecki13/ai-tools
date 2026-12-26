@@ -25,8 +25,9 @@ say the Board of Examiners (BoEx) course approval can take up to 6 weeks.
 
 ## 1. The short answer
 
-My ranking for your goal is **judgement, not a CF rule**. It rests on how well each course list is confirmed,
-not only on how good it sounds.
+My ranking for your goal is **judgement, not a CF rule**. It weighs biology breadth, courses with no prerequisite,
+and how well each course list is confirmed. Wellington's list is the broadest, but whether its courses are open to
+exchange students is unconfirmed; Monash's list is smaller but confirmed open.
 
 | Rank | University | Why | What could sink it |
 |---|---|---|---|
@@ -132,10 +133,12 @@ New Zealand are an extra cost.
 
 ### Newcastle (1 spot)
 
-**Term.** Semester 2 2027: classes most likely from **16 August** (Welcome Week 9–13 August), teaching to 12 November,
-exams 15–26 November (⚠️ a third-party guide and an older UON page; another search excerpt of UON's 2027 calendar
-transcript shows teaching weeks of 21 June – 8 November, which I could not reconcile because the official PDF
-blocks my tools, so **check it with UON**). **Entry:** GPA 2.0 of 4.0; apply by 30 April; IELTS 6.0 (each band) or a
+**Term.** Semester 2 2027: classes from **16 August** (Welcome Week 9–13 August), teaching to 12 November,
+exams 15–26 November. The 16 August start comes from a search summary of UON's official
+[2027 Academic Calendar](https://www.newcastle.edu.au/__data/assets/pdf_file/0005/1137173/Academic-Calendar-2027.pdf)
+("Start: 22 February | 1 June | 16 August" for Semester 1, Midyear and Semester 2), which blocks my tools, so I did
+not read it myself ⚠️. The end dates are from a third-party guide ⚠️. A "21 June" start that appeared in another
+excerpt is probably a different term. **Entry:** GPA 2.0 of 4.0; apply by 30 April; IELTS 6.0 (each band) or a
 CEFR B2 letter, if the Netherlands is on UON's list (❓). Details in [README.md](README.md).
 
 **Courses.** I could not read UON's 2027 handbook (the site blocks my tools), so the list comes from course pages dated
@@ -290,7 +293,7 @@ and assume a similar one (my inference); ❓ nothing found. Check each against t
 |---|---|---|---|---|
 | **Wellington** | 1 | Orientation 28 Jun, classes **~5 Jul 2027** | exams to ~5–6 Nov | ✅ VUW 2027 trimester dates (see [README.md](README.md)). Overlaps UG resits until 9 Jul |
 | **Monash** | 1 | **26 Jul 2027** | 19 Nov 2027 (teaching) | ⚠️ official census-dates table via search; exam dates not found |
-| **Newcastle** | 1 | **~16 Aug 2027**, Welcome Week 9–13 Aug | teaching to 12 Nov, exams 15–26 Nov | ⚠️ conflicting sources (section 4); check with UON |
+| **Newcastle** | 1 | **16 Aug 2027**, Welcome Week 9–13 Aug | teaching to 12 Nov, exams 15–26 Nov | ⚠️ start from a search summary of UON's official 2027 calendar, end dates from a third-party guide (section 4) |
 | **HKUST** | 2 | **1 Sep 2027** (provisional) | 18 Dec 2027 | ⚠️ HKUST registry calendar PDF, marked provisional |
 | **Fudan** | 1 | ❓ 2027 not published. 2026 pattern: 30 Aug 2026 | 2026: 9 Jan 2027 | ⚠️ 2026–27 exchange fact sheet |
 | **NTU** | 3 | ❓ 2027 not found. Usually late Aug to early Sep | usually late Dec | ⚠️ NTU's international office describes the first semester only in general terms; Taiwan's academic year 117 is fall 2027 |
@@ -355,13 +358,13 @@ converted at 4.4388 zł per euro:
 
 | Route | Return economy (EUR) | In zł |
 |---|---|---|
-| Amsterdam – Hong Kong | about €1,000–1,300 (some pages show €650–1,050, Cathay €1,228–1,283) | about 4,400–5,800 |
+| Amsterdam – Hong Kong | about €1,000–1,300 (Cathay €1,228–1,283; a few pages show €650–1,050 for other dates, probably off-peak) | about 4,400–5,800 |
 | Amsterdam – Melbourne | about €1,050–1,550 (Etihad €1,046, Lufthansa €1,176, Cathay €1,544) | about 4,600–6,900 |
 | Amsterdam – Wellington | about €1,300–1,750 (KLM to New Zealand from €1,302; one Dutch site's 12-month average for Wellington is €1,733) | about 5,800–7,800 |
 
 **From Warsaw:** Hong Kong from about 2,500–2,900 zł; Melbourne from about 5,300–6,700 zł (Etihad, Turkish, KLM and
 Singapore pages). I found no Warsaw–Wellington figure. I did not search Shanghai, Taipei, Seoul or Halifax. Flights
-are not in the section 2 totals. Add about 4,500–7,500 zł for a return ticket to any of the three focus cities.
+are not in the section 2 totals. Add about 4,400–7,800 zł for a return ticket to any of the three focus cities.
 
 ## 9. What I could not verify, and what I need from you
 
